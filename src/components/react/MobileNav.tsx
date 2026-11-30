@@ -35,7 +35,7 @@ export default function MobileNav({ items, currentPath }: Props) {
         aria-expanded={open}
         aria-controls="mobile-menu"
         onClick={() => setOpen((value) => !value)}
-        className="border border-grid px-3 py-1 font-heading text-sm aria-expanded:border-graphite aria-expanded:bg-graphite aria-expanded:text-sheet"
+        className="border border-frame px-3 py-1 font-heading text-sm aria-expanded:border-blueline aria-expanded:bg-blueline aria-expanded:text-sheet"
       >
         Menu
       </button>
@@ -49,7 +49,7 @@ export default function MobileNav({ items, currentPath }: Props) {
             {items.map(({ label, href }) => {
               const active = normalize(currentPath) === normalize(href);
               return (
-                <li key={href} className="border-b border-frame">
+                <li key={href} className="border-b border-rule">
                   <a
                     href={href}
                     aria-current={active ? 'page' : undefined}

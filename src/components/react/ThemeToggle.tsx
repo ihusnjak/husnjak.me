@@ -66,7 +66,7 @@ export default function ThemeToggle() {
   };
 
   return (
-    <div role="group" aria-label="Colour theme" className="inline-flex">
+    <div role="group" aria-label="Colour theme" className="theme-group">
       {OPTIONS.map(({ value, label }) => (
         <button
           key={value}
