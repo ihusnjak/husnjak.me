@@ -2,9 +2,9 @@
 
 Portfolio site of Ivan Husnjak, an infrastructure, DevOps and security engineer: <https://husnjak.me>
 
-## What this is
+## About
 
-A static site for recruiters and hiring managers: a short bio, CV and experience, and case studies of my work. It is styled as an engineering drawing sheet. Everything is in English.
+My personal site: who I am, what I work on, and case studies of infrastructure and security projects I've built. The design is based on an engineering drawing sheet, with a title block, revision table and detail callouts.
 
 ## Stack
 
@@ -43,4 +43,4 @@ The design system, layout grid, spacing scale and content rules are in [`CLAUDE.
 
 ## Content
 
-The code may be reused. The text, the photo and the CV are mine: all rights reserved.
+The code is under the [MIT licence](LICENSE), and the licence covers the code only. The text, the photo and the CV are mine: all rights reserved.
