@@ -16,6 +16,7 @@ Static portfolio for an Infrastructure, DevOps & Security Engineer. Audience: re
 - npm run dev / build / preview
 - npm run check — astro check (types + content schemas), then the unit tests (`npm test`, Node's built-in runner on `src/**/*.test.ts`)
 - npm run format — prettier --write .
+- npm run contrast — token pairs, then every built page in both themes (headless Chrome in Docker; run `npm run build` first)
 - npm run todos — list open TODO(hus) placeholders
 
 Non-interactive shells (e.g. Claude Code) don't load ~/.bashrc, so prefix commands with
