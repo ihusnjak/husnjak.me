@@ -254,7 +254,7 @@ Steps 1 to 4 are done. Order was: DNS, then the Pages project and domain, then t
 - The lesson's wording ("hardware passed through to a VM ties it to one host...") is my summary of the facts supplied; Ivan should read it.
 - The public-safe rule still applies: no hostnames, addresses, device names or room names beyond the generic ones above. The roadmap now has three items (second backup copy, agent VM in the weekly backup, tighter allow-list).
 
-## Layout pass (`feat/standard-footer`)
+## Layout pass (`feat/layout-pass`)
 
 - [x] Layout rules written into CLAUDE.md ("Layout and spacing"); tokens in global.css (`--space-1..7`, `--gutter`, `--sheet-max`, `--measure`, breakpoints); every margin, padding, gap and width in components and pages uses them.
 - [x] `npm run visual` (playwright-core over CDP to the Docker Chrome): 56 screenshots plus edge, 8px-scale, measure and overflow assertions; runs in CI after the build.

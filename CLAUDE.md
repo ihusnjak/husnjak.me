@@ -66,6 +66,7 @@ Reference: GOV.UK Design System spacing and Material 3 layout grid. Copy their d
 - Never commit to main. Feature branches (feat/…, fix/…, docs/…, chore/…), one PR per reviewable step.
 - Small, focused commits, imperative messages. Run `npm run check && npm run build` before committing.
 - Ask before any git push or PR creation.
+- Before pushing to an existing branch, check with `gh pr view` whether its PR is still open. If it is merged or closed, branch from main and open a new PR instead.
 - Every PR updates docs/PLAN.md in the same branch: tick finished items, add a short Notes line for anything that differed, and add new TODOs that came up.
 - Never commit secrets (.env*, tokens, keys, Cloudflare credentials); deploy secrets live in GitHub Actions secrets only.
 
