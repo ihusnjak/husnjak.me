@@ -40,7 +40,8 @@ own connectivity check, so write scaffold files by hand.
 
 - Content reads as a normal CV first; drawing language stays subtle.
 - Type: B612 (headings, nav, title block), Atkinson Hyperlegible Next (body). Sentence case; no ALL-CAPS or mono labels.
-- Tokens in global.css: sheet, graphite, blueline, grid, frame, redline (light = drafting film, dark = cyanotype).
+- Tokens in global.css: desk, sheet, graphite, blueline, muted, grid, frame, rule, redline (light = drafting film, dark = cyanotype). The sheet is paper on a desk; it fits its content and its frame must stay continuous.
+- blueline is the single accent (current page, section rules and markers, primary action). Red is only for TODO placeholders and must never be the loudest element. Show the name once (header wordmark is `husnjak.me`).
 - Desktop: thin low-contrast frame + decorative zone refs (aria-hidden). Mobile: no frame/grid, title block stacked at bottom.
 - Title block shows real git short SHA + build date (`__BUILD_SHA__` / `__BUILD_DATE__`), never fake data.
 - No gradients, shadows, glassmorphism, emoji bullets, centered hero + cards, stock imagery, numbering on non-sequences.

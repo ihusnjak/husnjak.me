@@ -1,0 +1,67 @@
+---
+// Drafting "revision cloud": a scalloped outline marking an area that is still changing.
+// Use on at most ONE element per page (the most important open TODO). The wrapped content
+// must carry its own text (e.g. <Todo>), so the meaning never relies on colour alone.
+---
+
+<div class="cloud">
+  <span class="edge top" aria-hidden="true"></span>
+  <span class="edge bottom" aria-hidden="true"></span>
+  <span class="edge left" aria-hidden="true"></span>
+  <span class="edge right" aria-hidden="true"></span>
+  <slot />
+</div>
+
+<style>
+  /* Scallops are a repeating mask, so they keep their size at any width. */
+  .cloud {
+    position: relative;
+    margin: 7px;
+    padding: 0.5rem 0.875rem;
+  }
+  .edge {
+    position: absolute;
+    background-color: var(--redline);
+    pointer-events: none;
+  }
+  .top,
+  .bottom {
+    left: 0;
+    right: 0;
+    height: 6px;
+    -webkit-mask-repeat: repeat-x;
+    mask-repeat: repeat-x;
+    -webkit-mask-size: 14px 6px;
+    mask-size: 14px 6px;
+  }
+  .left,
+  .right {
+    top: 0;
+    bottom: 0;
+    width: 6px;
+    -webkit-mask-repeat: repeat-y;
+    mask-repeat: repeat-y;
+    -webkit-mask-size: 6px 14px;
+    mask-size: 6px 14px;
+  }
+  .top {
+    top: -6px;
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 6'%3E%3Cpath d='M0 5.6 Q7 -2.6 14 5.6' fill='none' stroke='black' stroke-width='1'/%3E%3C/svg%3E");
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 6'%3E%3Cpath d='M0 5.6 Q7 -2.6 14 5.6' fill='none' stroke='black' stroke-width='1'/%3E%3C/svg%3E");
+  }
+  .bottom {
+    bottom: -6px;
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 6'%3E%3Cpath d='M0 0.4 Q7 8.6 14 0.4' fill='none' stroke='black' stroke-width='1'/%3E%3C/svg%3E");
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 6'%3E%3Cpath d='M0 0.4 Q7 8.6 14 0.4' fill='none' stroke='black' stroke-width='1'/%3E%3C/svg%3E");
+  }
+  .left {
+    left: -6px;
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 6 14'%3E%3Cpath d='M5.6 0 Q-2.6 7 5.6 14' fill='none' stroke='black' stroke-width='1'/%3E%3C/svg%3E");
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 6 14'%3E%3Cpath d='M5.6 0 Q-2.6 7 5.6 14' fill='none' stroke='black' stroke-width='1'/%3E%3C/svg%3E");
+  }
+  .right {
+    right: -6px;
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 6 14'%3E%3Cpath d='M0.4 0 Q8.6 7 0.4 14' fill='none' stroke='black' stroke-width='1'/%3E%3C/svg%3E");
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 6 14'%3E%3Cpath d='M0.4 0 Q8.6 7 0.4 14' fill='none' stroke='black' stroke-width='1'/%3E%3C/svg%3E");
+  }
+</style>

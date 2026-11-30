@@ -1,15 +1,49 @@
 ---
-import '../styles/global.css';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Todo from '@/components/Todo.astro';
+import RevisionCloud from '@/components/RevisionCloud.astro';
+import DetailCallout from '@/components/DetailCallout.astro';
+import { site } from '@/config/site';
 ---
 
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width" />
-    <title>husnjak.me</title>
-  </head>
-  <body>
-    <h1>husnjak.me</h1>
-    <p>TODO(hus): placeholder until the design system lands in PR2.</p>
-  </body>
-</html>
+<BaseLayout title="Home">
+  <div class="max-w-measure">
+    <h1 class="text-hero">{site.name}</h1>
+    <p class="mt-3 font-heading text-lg text-blueline md:text-xl">{site.role}</p>
+
+    <div class="mt-8">
+      <RevisionCloud>
+        <p>
+          <Todo>two or three sentences on what you build and operate, in your own words</Todo>
+        </p>
+      </RevisionCloud>
+    </div>
+
+    <p class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+      <a
+        href="/projects/"
+        class="inline-block bg-blueline px-5 py-2.5 font-heading font-bold text-sheet no-underline hover:bg-graphite"
+      >
+        View projects
+      </a>
+      <a href="/experience/">Experience and CV</a>
+      <a href="/contact/">Contact</a>
+    </p>
+
+    <section class="section mt-16" aria-labelledby="selected-work">
+      <h2 id="selected-work" class="section-title text-xl">
+        Selected work
+      </h2>
+      <div class="mt-6">
+        <DetailCallout
+          label="Detail 1"
+          title="Homelab case study"
+          href="/projects/homelab/"
+          linkText="Read the case study"
+        >
+          <Todo>one-line summary of your homelab case study</Todo>
+        </DetailCallout>
+      </div>
+    </section>
+  </div>
+</BaseLayout>
