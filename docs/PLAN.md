@@ -142,7 +142,7 @@ src/
 - [ ] Placeholder project entry, marked `draft`, replaced in PR4
 - [ ] Verify: check and build, every route returns 200 in `preview`, sitemap present, at most one revision cloud per page, `npm run todos` lists the open placeholders
 
-**Notes:** none yet. Fixes the nav 404s from PR2.
+**Notes:** fixes the nav 404s from PR2. Role line uses muted, not blue.
 
 ## PR4 — homelab case study (`feat/homelab-case-study`)
 
