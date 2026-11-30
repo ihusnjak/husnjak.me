@@ -173,7 +173,7 @@ src/
 
 ## CV content (merged, #6, `feat/cv-content`)
 
-- [x] **Experience:** five positions, no customer names. Eviden title is "Security Engineer & Integration Team Lead"; the audio work is for MCX. Highlights run: team lead, the 4G backpack with KVM, Buildroot and FFmpeg for MCX, high availability, then the rest.
+- [x] **Experience:** five positions, no customer names. Eviden title is "Security Engineer & Integration Team Lead"; the audio work is for MCX. Highlights run: team lead, Buildroot and FFmpeg for MCX, high availability, then the rest, with the KVM-on-a-partner's-4G-core line after virtualization (no partner or product names).
 - [x] **Education and courses:** two new collections sharing one credential schema, shown as sections on the Experience page (TVZ degree, electrical engineering technician, CCNA program, MATHOS bootcamp).
 - [x] **About:** skills grouped as in the CV. Bio, focus and "what I'm looking for" are two options each in a code comment, not rendered; the `TODO(hus)` placeholders stay visible until Ivan picks.
 - [x] **Ordering and tests:** experience, education and courses are sorted newest first by start date in `src/lib/chronology.ts`, not by file order; the newest entry gets the highest revision letter. `npm run check` now also runs `node --test` on `src/**/*.test.ts` (8 tests: the sort, the letters, the real content files, and that the page uses the sort).
