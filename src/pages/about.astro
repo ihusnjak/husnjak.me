@@ -1,0 +1,48 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Todo from '@/components/Todo.astro';
+import RevisionCloud from '@/components/RevisionCloud.astro';
+---
+
+<BaseLayout title="About" description="About Ivan Husnjak, infrastructure and DevOps engineer.">
+  <div class="max-w-measure">
+    <h1 class="text-3xl">About</h1>
+
+    <div class="mt-8">
+      <RevisionCloud>
+        <p>
+          <Todo>a short bio in your own words: who you are and what you do</Todo>
+        </p>
+      </RevisionCloud>
+    </div>
+
+    <section class="section mt-12" aria-labelledby="working-on">
+      <h2 id="working-on" class="section-title text-xl">
+        What I work on
+      </h2>
+      <p class="mt-4">
+        <Todo>the kinds of systems you build and operate, and the problems you like to solve</Todo>
+      </p>
+    </section>
+
+    <section class="section mt-12" aria-labelledby="skills">
+      <h2 id="skills" class="section-title text-xl">
+        Skills and tools
+      </h2>
+      <p class="mt-4">
+        <Todo>
+          the skills and tools you want recruiters to see, grouped the way you think of them
+        </Todo>
+      </p>
+    </section>
+
+    <section class="section mt-12" aria-labelledby="looking-for">
+      <h2 id="looking-for" class="section-title text-xl">
+        What I'm looking for
+      </h2>
+      <p class="mt-4">
+        <Todo>roles, location and remote preferences, availability</Todo>
+      </p>
+    </section>
+  </div>
+</BaseLayout>

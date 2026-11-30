@@ -1,0 +1,45 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Todo from '@/components/Todo.astro';
+import RevisionCloud from '@/components/RevisionCloud.astro';
+import ProjectCard from '@/components/ProjectCard.astro';
+
+// Drafts are shown while developing and left out of the built site.
+const projects = (
+  await getCollection('projects', ({ data }) => import.meta.env.DEV || !data.draft)
+).sort(
+  (a, b) =>
+    Number(b.data.featured) - Number(a.data.featured) ||
+    (a.data.order ?? 99) - (b.data.order ?? 99),
+);
+---
+
+<BaseLayout title="Projects" description="Selected projects by Ivan Husnjak.">
+  <div class="max-w-measure">
+    <h1 class="text-3xl">Projects</h1>
+
+    {projects.length > 0 ? (
+      <ul class="mt-8 space-y-8">
+        {projects.map((project, i) => (
+          <li>
+            <ProjectCard
+              label={`Detail ${i + 1}`}
+              title={project.data.title}
+              summary={project.data.summary}
+              href={`/projects/${project.id}/`}
+            />
+          </li>
+        ))}
+      </ul>
+    ) : (
+      <div class="mt-8">
+        <RevisionCloud>
+          <p>
+            <Todo>no published projects yet. The homelab case study arrives in the next step</Todo>
+          </p>
+        </RevisionCloud>
+      </div>
+    )}
+  </div>
+</BaseLayout>
