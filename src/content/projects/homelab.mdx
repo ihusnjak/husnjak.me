@@ -111,11 +111,13 @@ Besides the infrastructure guests, the cluster runs a few services for the house
 
 ## Automation
 
-Nothing in the lab is infrastructure as code: there is no Ansible or Terraform, and it is configured by hand and documented. What is automated:
+Routine operations run without manual work:
 
 - **Certificates:** renewal through the DNS-01 challenge (see Security).
 - **Backups:** a scheduled weekly backup job, with pruning and garbage collection run by the backup server.
 - **Health checks:** a health-check script for the lab.
+
+Next: bringing the configuration under version control with Ansible and Terraform, so the lab can be rebuilt from code.
 
 ## Security
 
@@ -168,21 +170,21 @@ This site was built inside that VM.
 
 ## Decisions and trade-offs
 
-| Decision                                                 | Why                                                                                                    |
-| -------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
-| Separate trunk cable for the lab                         | A lab mistake cannot break the household network.                                                      |
-| ZFS replication plus HA, not shared storage              | Fewer moving parts. Cost: up to 15 minutes of data loss on node failure.                               |
-| DNS-01 instead of HTTP-01 for node certificates          | Nothing has to be opened to the internet.                                                              |
-| Headscale coordinator kept out of the management network | It is internet-facing, so routing from it would require opening the DMZ towards management.            |
-| Dedicated subnet router in the management network        | Headscale only coordinates; a client inside the target network has to forward the packets.             |
-| Two remote-access paths                                  | WireGuard works with the cluster down; the mesh is nicer day to day.                                   |
-| Separate Squid proxy for the agent                       | Allow-only lists are awkward in the firewall plugin, and a failure stays contained.                    |
-| Backup account that cannot delete                        | A compromised node cannot erase the backups.                                                           |
-| Home Assistant stays on the backup server's node         | Known limitation: its Zigbee USB dongle pins it there, so one node holds both the backups and that VM. |
+| Decision                                                 | Why                                                                                         |
+| -------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| Separate trunk cable for the lab                         | A lab mistake cannot break the household network.                                           |
+| ZFS replication plus HA, not shared storage              | Fewer moving parts. Cost: up to 15 minutes of data loss on node failure.                    |
+| DNS-01 instead of HTTP-01 for node certificates          | Nothing has to be opened to the internet.                                                   |
+| Headscale coordinator kept out of the management network | It is internet-facing, so routing from it would require opening the DMZ towards management. |
+| Dedicated subnet router in the management network        | Headscale only coordinates; a client inside the target network has to forward the packets.  |
+| Two remote-access paths                                  | WireGuard works with the cluster down; the mesh is nicer day to day.                        |
+| Separate Squid proxy for the agent                       | Allow-only lists are awkward in the firewall plugin, and a failure stays contained.         |
+| Backup account that cannot delete                        | A compromised node cannot erase the backups.                                                |
+| Home Assistant stays on the backup server's node         | Its Zigbee USB dongle pins it there, so one node holds both the backups and that VM.        |
 
-Known limits, stated plainly:
+Current boundaries:
 
-- **One copy of the backups,** on one disk. A second copy and a scheduled verify job are not done yet.
+- **One copy of the backups,** on one disk. A second copy and a scheduled verify job are the next additions.
 - **Tailnet access to the lab depends on three guests being up** (firewall, Headscale, subnet router). WireGuard is the fallback when any of them is down.
 
 ## Lessons
@@ -192,7 +194,7 @@ Problems I hit and how each was solved:
 - **A backup job that "failed" while the backups were fine.** Nightly jobs reported errors for days. The backups themselves succeeded; the job's own prune step lacked permission, because the backup account deliberately cannot delete. Setting the job to keep everything and letting the backup server prune on its own schedule removed the error and matched the security model. **Lesson:** a deliberately restricted account fails any step that needs the withheld permission, so give each task, here pruning, to the component that is allowed to do it.
 - **Hairpin NAT on a home network.** A logged-out VPN client on the home Wi-Fi resolved the coordinator's public address and tried to connect to it from inside the house. The port forward only matched traffic arriving from the internet, so the request hit the router itself and was refused. Logins worked from mobile data and other networks, which is what made it confusing. A hairpin rule that forwards internal traffic aimed at the public address fixed it, with a backup of the router configuration taken first. **Lesson:** a port forward that matches only traffic from the internet does not cover clients inside the network that use the public address, so internal clients need their own rule.
 - **DNS that a client rewrote under me.** The subnet router stopped reconnecting after a restart because the Tailscale client had replaced the container's DNS settings, so the coordinator's name resolved to the public address, which is unreachable from inside. Everything in the path was healthy; the fix was pinning the name locally. **Lesson:** when every component in the path is healthy, check which address the client actually resolves, and pin critical names where a client cannot overwrite them.
-- **A firewall rule I had not written yet.** The first join of the subnet router hung because the router had no rule from management to the DMZ. The symptoms were a hung join and a timed-out health check; the cause was a missing forward rule. **Lesson:** under default-deny every new flow needs its own explicit rule, and a timeout is what a missing rule looks like.
+- **A missing firewall rule.** The first join of the subnet router hung because the router had no rule from management to the DMZ. The symptoms were a hung join and a timed-out health check; the cause was a missing forward rule. **Lesson:** under default-deny every new flow needs its own explicit rule, and a timeout is what a missing rule looks like.
 - **A service in a container that would not start.** The backup server's web proxy failed on boot inside an unprivileged container. Two changes fixed it: enabling nesting, which the container's systemd expects, and a systemd drop-in that recreates its runtime directory with the right owner. **Lesson:** an unprivileged container needs the feature flags and file ownership its init system expects, and they have to be set explicitly.
 
 - **A Zigbee dongle that pinned a VM.** A NIC hang fenced the node that ran Home Assistant. The HA manager started the VM on a node without the Zigbee dongle, so every Zigbee device went offline. The fix was to pin the VM to the node with the dongle, restricting its HA rule to that node, and to apply a NIC offload workaround for the hang. **Lesson:** hardware passed through to a VM ties it to one host, so tell the HA manager and restrict the VM's rule to that node; failover to a host without the device only moves the outage.
