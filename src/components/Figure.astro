@@ -5,12 +5,14 @@
 // so whatever goes inside must label itself.
 interface Props {
   caption: string;
+  /** Optional CSS max-width for narrow drawings, e.g. "24rem". Default is the prose measure. */
+  maxWidth?: string;
 }
 
-const { caption } = Astro.props;
+const { caption, maxWidth = '34rem' } = Astro.props;
 ---
 
-<figure class="figure not-prose">
+<figure class="figure not-prose" style={`max-width: ${maxWidth}`}>
   <div class="figure-body">
     <slot />
   </div>
@@ -20,11 +22,17 @@ const { caption } = Astro.props;
 <style>
   .figure {
     margin: 2rem 0;
-    max-width: 34rem;
   }
+  /* A drawing that cannot shrink further scrolls inside its frame instead of overflowing the sheet. */
   .figure-body {
     border: 1px solid var(--frame);
-    padding: 1rem;
+    overflow-x: auto;
+    padding: 0.75rem;
+  }
+  @media (min-width: 600px) {
+    .figure-body {
+      padding: 1rem;
+    }
   }
   .figure-body :global(svg),
   .figure-body :global(img) {

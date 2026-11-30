@@ -44,7 +44,10 @@ Four paths show how the pieces fit together:
 - **Internet to the VPN coordinator:** public address, port forward on the edge router, a transit link, the DMZ firewall, then the DMZ. Replies take the same route back.
 - **Cluster heartbeat and backups:** these stay inside the switch and never pass through a router.
 
-<Figure caption="Simplified topology. The agent zone reaches the internet only through the egress proxy in the DMZ, via the firewall.">
+<Figure
+  maxWidth="24rem"
+  caption="Simplified topology. The agent zone reaches the internet only through the egress proxy in the DMZ, via the firewall."
+>
   <HomelabTopology />
 </Figure>
 

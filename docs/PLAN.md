@@ -166,7 +166,7 @@ src/
 - Hardware, motivation, automation (honestly: no Ansible or Terraform) and the Home Assistant / backup-server same-node limitation were supplied by Ivan; the lessons follow directly from the fixes recorded in his doc and are for him to review.
 - Still `TODO(hus)`: project date, what else runs on the cluster, reasoning behind each decision, what he would do differently, extra roadmap items.
 - `Callout` and `Spec` MDX components from the original plan were not needed and are not built.
-- The diagram labels are about 9px on a 390px screen; fine for orientation, revisit if it reads too small.
+- The topology diagram is drawn on a narrow 300-unit grid so labels render at 12px or more on phones (about 12.8px at 360px wide). The SVG never shrinks below 280px; narrower screens scroll inside the `Figure` frame. `Figure` takes an optional `maxWidth`.
 
 ## Working notes (for a fresh session)
 
