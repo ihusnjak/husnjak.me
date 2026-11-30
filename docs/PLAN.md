@@ -137,12 +137,21 @@ src/
 
 ## PR3 — remaining pages with placeholders (`feat/pages`)
 
-- [ ] `content.config.ts` with all three collections; `experience.yaml` with 1-2 entries made entirely of `TODO(hus)` fields; `site.ts` gets TODO contact fields
-- [ ] About, Experience (CV-style timeline with margin revision letters, "Download CV" link to `/cv/<filename>.pdf` with a TODO note until the PDF exists), Projects index and `[slug]`, Contact (mailto and LinkedIn, TODO until supplied), 404 ("Sheet not found", with links back)
-- [ ] Placeholder project entry, marked `draft`, replaced in PR4
-- [ ] Verify: check and build, every route returns 200 in `preview`, sitemap present, at most one revision cloud per page, `npm run todos` lists the open placeholders
+- [x] `content.config.ts` with all three collections; `experience.yaml` with 2 entries made entirely of `TODO(hus)` fields; `site.ts` gets a `contact` object (email, LinkedIn and CV are `null` until supplied)
+- [x] About, Experience (CV-style timeline with margin revision letters, CV download shown as a TODO until the PDF exists), Projects index and `[slug]`, Contact, 404 ("Sheet not found", with links back)
+- [x] Placeholder project entry (`homelab.md`), marked `draft`, replaced in PR4
+- [x] Verified: check and build, prettier, contrast; in `preview` all five nav routes return 200 and `/nope/` returns the 404 page; sitemap lists the five pages; exactly one revision cloud per page; `npm run todos` lists the open placeholders
+- [ ] Review and merge
 
-**Notes:** fixes the nav 404s from PR2. Role line uses muted, not blue.
+**Notes (differed from the plan)**
+
+- Role line on Home now uses `muted`, not blue.
+- **Drafts are dev-only.** `projects/index` and `[slug]` include drafts only when `import.meta.env.DEV`. The placeholder is a draft, so in the built site Projects shows an empty-state TODO and `/projects/homelab/` is a 404, including the Home "Read the case study" link, until PR4 publishes the real case study. The `[slug]` route itself was verified by building once with `draft: false` (200, title and TODOs render) and then restoring the flag.
+- Content strings are plain `string` fields (including dates), because they hold `TODO(hus): ...` text until real data arrives. New `Field.astro` renders a string starting with `TODO(hus):` as `<Todo>`. Tighten the date fields to real dates in a later PR.
+- The CV "download" is not a dead link: with `contact.cv` unset the page shows a TODO that says what to do. `contact.github` is derived from the repo owner (`github.com/ihusnjak`).
+- `astro check` prints a harmless warning: no files in `src/content/posts` (the collection has no entries by design).
+- Astro 7 `astro preview` runs as a background daemon (stop with `astro preview stop`) and listens on IPv6 `[::1]` only: curl `http://localhost:PORT`, not `127.0.0.1`. Only one `astro dev` can run per project.
+- A dev server started in your own terminal does not see new content collections until it restarts; restart it to view the new routes.
 
 ## PR4 — homelab case study (`feat/homelab-case-study`)
 
