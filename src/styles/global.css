@@ -29,7 +29,7 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 /*
- * "As-built" design tokens. Light = drafting film, dark = cyanotype.
+ * "As-built" design tokens. Light = vellum, dark = cyanotype.
  * The page is a sheet of paper (--sheet) lying on a desk (--desk).
  * Every pair below is checked by `node scripts/contrast.mjs`:
  *   graphite, blueline, muted, redline  -> text (>= 4.5:1 on sheet; muted and blueline also on desk)
@@ -40,16 +40,16 @@
  */
 :root {
   color-scheme: light;
-  --desk: #c3cbc7;
-  --sheet: #f8f9f7;
-  --graphite: #1b1f22;
+  --desk: #c9c2b4;
+  --sheet: #eeebe3;
+  --graphite: #1f2328;
   --blueline: #1a4b8c;
-  --muted: #485056;
-  --grid: #7a8187;
-  --frame: #80908a;
-  --rule: #b6c0bb;
+  --muted: #454b50;
+  --grid: #767c80;
+  --frame: #6f7c75;
+  --rule: #d2cdc0;
   --redline: #c8102e;
-  --graphite-rgb: 27 31 34; /* graphite as an RGB triplet, for the typography plugin */
+  --graphite-rgb: 31 35 40; /* graphite as an RGB triplet, for the typography plugin */
 }
 
 .dark {
