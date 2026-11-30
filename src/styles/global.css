@@ -1,1 +1,158 @@
 @import 'tailwindcss';
+@plugin '@tailwindcss/typography';
+
+/* Dark mode is a class on <html>, set before first paint by the inline script in BaseHead. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * "As-built" design tokens. Light = drafting film, dark = cyanotype.
+ * Every text/background pair is checked by `node scripts/contrast.mjs`:
+ *   graphite, blueline, muted, redline  -> text (>= 4.5:1 on sheet)
+ *   grid, blueline                      -> non-text: rules, focus ring (>= 3:1 on sheet)
+ *   frame                               -> decorative only (drawing frame lines)
+ */
+:root {
+  color-scheme: light;
+  --sheet: #eef0ee;
+  --graphite: #23272a;
+  --blueline: #1f4e8c;
+  --muted: #555c62;
+  --grid: #7a8187;
+  --frame: #c5cac8;
+  --redline: #c8102e;
+}
+
+.dark {
+  color-scheme: dark;
+  --sheet: #0e1b2c;
+  --graphite: #dce6f0;
+  --blueline: #8fb8e8;
+  --muted: #9db0c6;
+  --grid: #5e7590;
+  --frame: #243a55;
+  --redline: #ff7a7a;
+}
+
+@theme inline {
+  --color-sheet: var(--sheet);
+  --color-graphite: var(--graphite);
+  --color-blueline: var(--blueline);
+  --color-muted: var(--muted);
+  --color-grid: var(--grid);
+  --color-frame: var(--frame);
+  --color-redline: var(--redline);
+
+  --font-heading: 'B612', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Atkinson Hyperlegible Next Variable', ui-sans-serif, system-ui, sans-serif;
+
+  /* Type scale, ratio ~1.25 from the 18px body size. */
+  --text-sm: 0.8125rem;
+  --text-base: 1.125rem;
+  --text-lg: 1.40625rem;
+  --text-xl: 1.75rem;
+  --text-2xl: 2.1875rem;
+  --text-3xl: 2.75rem;
+
+  --container-measure: 72ch;
+}
+
+@layer base {
+  html {
+    background-color: var(--sheet);
+    color: var(--graphite);
+    font-family: var(--font-sans);
+    font-size: 100%;
+    line-height: 1.6;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    min-height: 100vh;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+
+  a {
+    color: var(--blueline);
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
+
+  a:hover {
+    text-decoration-thickness: 2px;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--blueline);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background-color: var(--blueline);
+    color: var(--sheet);
+  }
+}
+
+@layer components {
+  /* Theme toggle: pressed state follows <html data-theme>, which is set before first paint,
+     so it is correct even before the React island hydrates. */
+  .theme-btn {
+    border: 1px solid var(--grid);
+    padding: 0.125rem 0.625rem;
+    font-size: var(--text-sm);
+    color: var(--graphite);
+    background: transparent;
+    cursor: pointer;
+  }
+  .theme-btn + .theme-btn {
+    margin-left: -1px;
+  }
+  html[data-theme='light'] .theme-btn[data-value='light'],
+  html[data-theme='dark'] .theme-btn[data-value='dark'],
+  html[data-theme='system'] .theme-btn[data-value='system'] {
+    background-color: var(--graphite);
+    border-color: var(--graphite);
+    color: var(--sheet);
+  }
+
+  /* Typography plugin, mapped to the tokens (works in both themes). */
+  .prose-sheet {
+    --tw-prose-body: var(--graphite);
+    --tw-prose-headings: var(--graphite);
+    --tw-prose-lead: var(--muted);
+    --tw-prose-links: var(--blueline);
+    --tw-prose-bold: var(--graphite);
+    --tw-prose-counters: var(--muted);
+    --tw-prose-bullets: var(--grid);
+    --tw-prose-hr: var(--frame);
+    --tw-prose-quotes: var(--graphite);
+    --tw-prose-quote-borders: var(--grid);
+    --tw-prose-captions: var(--muted);
+    --tw-prose-code: var(--graphite);
+    --tw-prose-pre-code: var(--graphite);
+    --tw-prose-pre-bg: color-mix(in srgb, var(--graphite) 8%, var(--sheet));
+    --tw-prose-th-borders: var(--grid);
+    --tw-prose-td-borders: var(--frame);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
