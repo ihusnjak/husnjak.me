@@ -1,0 +1,22 @@
+# Newest first. Every value is a placeholder until Ivan supplies the real entry.
+# `id` is required by the file() loader. Strings starting with "TODO(hus):" render as <Todo>.
+- id: position-1
+  role: 'TODO(hus): job title'
+  company: 'TODO(hus): employer'
+  location: 'TODO(hus): city, country'
+  start: 'TODO(hus): start date'
+  end: 'TODO(hus): end date, or leave out if current'
+  highlights:
+    - 'TODO(hus): what you built or operated, and the result'
+  tech:
+    - 'TODO(hus): tools and platforms used'
+
+- id: position-2
+  role: 'TODO(hus): job title'
+  company: 'TODO(hus): employer'
+  start: 'TODO(hus): start date'
+  end: 'TODO(hus): end date'
+  highlights:
+    - 'TODO(hus): what you built or operated, and the result'
+  tech:
+    - 'TODO(hus): tools and platforms used'
