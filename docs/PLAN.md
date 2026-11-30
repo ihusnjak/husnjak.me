@@ -280,6 +280,17 @@ Steps 1 to 4 are done. Order was: DNS, then the Pages project and domain, then t
 - The lessons on the merged-PR push and the cache headers are my wording of facts from the doc and this plan; Ivan to read them.
 - Still open in Ivan's Claude Docs doc, not in this repo: the "GitHub fine-grained token" item under "Still to do" is now done (token exists, this repo only).
 
+## README, Wazuh bullet and CV refresh (`docs/readme-wazuh`)
+
+- [x] **README rewritten** as a project README: summary and link, what it is, stack, build and deploy (Cloudflare Pages builds from `main`, PR previews, CI as a required check, protected `main`), how it is developed (link to the agent VM case study), local development, design rules (points to `CLAUDE.md`) and a content note (code reusable; text, photo and CV all rights reserved). It said "deployed with GitHub Actions", which was wrong: Cloudflare Pages builds from GitHub itself. No internal addresses, hostnames or usernames.
+- [x] **Experience:** Eviden entry gets the Wazuh bullet after the Zabbix and ELK one.
+- [x] The "I review every draft before it is published." wording was already on `main` from #21; nothing to change.
+- [ ] **CV PDF.** The updated `public/cv/ivan-husnjak-cv.pdf` is not on the agent VM (the repo copy is unchanged since #11), so it is not in this branch. Ivan copies it in; then check extracted text, link annotations, metadata and raw bytes for a phone number and personal email before committing, as in the Phase: content note.
+
+**Notes**
+
+- There is no `LICENSE` file. The README says the code may be reused; add a licence (for example MIT for the code) if that should be explicit. Decision for Ivan.
+
 ## Working notes (for a fresh session)
 
 - Load nvm in every command (non-interactive shells skip `~/.bashrc`): `. ~/.nvm/nvm.sh && nvm use >/dev/null && ...`. Set `NODE_USE_ENV_PROXY=1` for tools using Node's `fetch` (already in `~/.claude/settings.json`).
