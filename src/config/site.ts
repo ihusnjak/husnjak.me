@@ -11,8 +11,8 @@ export const site = {
 // `github` is derived from the repo owner above.
 export const contact = {
   // Public address as two parts, so the full address is never in the HTML (see EmailLink.astro).
-  // e.g. { user: 'hello', domain: 'husnjak.me' }
-  email: null as { user: string; domain: string } | null,
+  // The link only works once Cloudflare Email Routing forwards this address.
+  email: { user: 'ivan', domain: 'husnjak.me' } as { user: string; domain: string } | null,
   linkedin: 'https://www.linkedin.com/in/ivan-husnjak/' as string | null, // full profile URL
   github: 'https://github.com/ihusnjak',
   cv: '/cv/ivan-husnjak-cv.pdf', // path under /cv/ (file in public/cv/)
