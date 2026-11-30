@@ -21,6 +21,10 @@ Static portfolio for an infrastructure / DevOps engineer. Audience: recruiters a
 Non-interactive shells (e.g. Claude Code) don't load ~/.bashrc, so prefix commands with
 `. ~/.nvm/nvm.sh && nvm use >/dev/null &&` or they will run the system Node 22.
 
+Tools that use Node's built-in `fetch` (e.g. `npx astro add`, `create-astro`) ignore the proxy env vars.
+Set `NODE_USE_ENV_PROXY=1` so they go through the allow-listed proxy. `create-astro` still fails its
+own connectivity check, so write scaffold files by hand.
+
 ## Structure
 
 - src/pages/ routes · src/layouts/ · src/components/ (.astro) · src/components/react/ (islands)
