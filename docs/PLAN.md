@@ -193,9 +193,9 @@ Only Ivan can supply these. `npm run todos` lists the open ones. Each is a small
 
 - [ ] **Bio.** Pick one of the two options in the About comment, or write your own, and render it.
 - [ ] **Focus and "what I'm looking for".** Same: pick an option on About.
-- [ ] **Public contact email.** Set `contact.email` in `src/config/site.ts`. Use a dedicated address, not the personal one; see email routing in the deploy phase.
+- [ ] **Public contact email.** Set `contact.email` in `src/config/site.ts` as `{ user, domain }`; `EmailLink` assembles the link in the browser so the full address is never in the HTML. Use a dedicated address, not the personal one; see email routing in the deploy phase.
 - [ ] **CV PDF without the phone number.** Add it to `public/cv/` and set `contact.cv`. Check the PDF text and metadata for the phone number before committing.
-- [ ] **LinkedIn URL**, if wanted (`contact.linkedin`).
+- [x] **LinkedIn URL** (`contact.linkedin`).
 - [ ] **Homelab project date** (`date` in `homelab.mdx`), plus the other open items in that case study: what else runs on the cluster, the reasoning behind each decision, what he would do differently, extra roadmap items. Lessons need his review.
 - [ ] Tighten the date fields to real dates once no placeholder is left.
 
