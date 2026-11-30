@@ -11,7 +11,7 @@ export const site = {
 // `github` is derived from the repo owner above.
 export const contact = {
   email: null as string | null, // public address, e.g. 'name@example.com'
-  linkedin: null as string | null, // full profile URL
+  linkedin: 'https://www.linkedin.com/in/ivan-husnjak/' as string | null, // full profile URL
   github: 'https://github.com/ihusnjak',
   cv: null as string | null, // path under /cv/, e.g. '/cv/ivan-husnjak.pdf', once the PDF is in public/cv/
 };
