@@ -1,0 +1,168 @@
+---
+// Simplified homelab topology. No addresses, VLAN numbers or hostnames on purpose.
+// Colours come from the theme tokens, so it follows light and dark mode.
+---
+
+<svg
+  viewBox="0 0 480 570"
+  role="img"
+  aria-labelledby="topo-title topo-desc"
+  xmlns="http://www.w3.org/2000/svg"
+>
+  <title id="topo-title">Homelab topology</title>
+  <desc id="topo-desc">
+    The internet reaches the household router, which also hosts the WireGuard VPN. Two cables join
+    the router to the lab switch: the household network and a lab trunk. The switch connects the
+    three-node Proxmox cluster. Inside the cluster, a management and lab zone sits beside the
+    firewall VM. A separate transit link joins the router directly to the firewall. The firewall
+    guards two zones: a DMZ with the VPN coordinator and the egress proxy, and an agent zone with
+    the coding agent. The agent reaches the internet only through the egress proxy.
+  </desc>
+
+  <defs>
+    <marker
+      id="topo-arrow"
+      viewBox="0 0 10 10"
+      refX="9"
+      refY="5"
+      markerWidth="7"
+      markerHeight="7"
+      orient="auto-start-reverse"
+    >
+      <path d="M0 0 L10 5 L0 10 z" fill="var(--graphite)"></path>
+    </marker>
+  </defs>
+
+  <style>
+    .box {
+      fill: var(--sheet);
+      stroke: var(--frame);
+      stroke-width: 1.5;
+    }
+    .zone {
+      fill: none;
+      stroke: var(--grid);
+      stroke-width: 1.5;
+      stroke-dasharray: 6 4;
+    }
+    .line {
+      fill: none;
+      stroke: var(--graphite);
+      stroke-width: 1.5;
+    }
+    .t {
+      fill: var(--graphite);
+      font-family: var(--font-sans);
+      font-size: 15px;
+    }
+    .t-sub {
+      fill: var(--muted);
+      font-family: var(--font-sans);
+      font-size: 13px;
+    }
+    .t-head {
+      fill: var(--graphite);
+      font-family: var(--font-heading);
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .mid {
+      text-anchor: middle;
+    }
+  </style>
+
+  <!-- Internet and household router -->
+  <rect class="box" x="170" y="8" width="140" height="36"></rect>
+  <text class="t mid" x="240" y="31">
+    Internet
+  </text>
+  <path class="line" d="M240 44 V78" marker-end="url(#topo-arrow)"></path>
+
+  <rect class="box" x="120" y="80" width="240" height="58"></rect>
+  <text class="t-head mid" x="240" y="104">
+    Household router
+  </text>
+  <text class="t-sub mid" x="240" y="124">
+    WireGuard VPN, port forward
+  </text>
+
+  <!-- Two cables to the switch -->
+  <path class="line" d="M190 138 V210"></path>
+  <path class="line" d="M290 138 V210"></path>
+  <text class="t-sub" x="182" y="178" text-anchor="end">
+    household
+  </text>
+  <text class="t-sub" x="298" y="178">
+    lab trunk
+  </text>
+
+  <rect class="box" x="120" y="210" width="240" height="40"></rect>
+  <text class="t-head mid" x="240" y="235">
+    Lab switch
+  </text>
+
+  <!-- Switch to cluster -->
+  <path class="line" d="M240 250 V290"></path>
+
+  <!-- Transit link from router to firewall -->
+  <path class="line" d="M360 109 H462 V424 H440" marker-end="url(#topo-arrow)"></path>
+  <text class="t-sub" x="368" y="102">
+    transit link
+  </text>
+
+  <!-- Cluster -->
+  <rect class="zone" x="16" y="290" width="440" height="270"></rect>
+  <text class="t-head" x="32" y="314">
+    Proxmox cluster
+  </text>
+
+  <rect class="box" x="32" y="328" width="124" height="38"></rect>
+  <text class="t mid" x="94" y="352">
+    Node 1
+  </text>
+  <rect class="box" x="178" y="328" width="124" height="38"></rect>
+  <text class="t mid" x="240" y="352">
+    Node 2
+  </text>
+  <rect class="box" x="324" y="328" width="124" height="38"></rect>
+  <text class="t mid" x="386" y="352">
+    Node 3
+  </text>
+
+  <!-- Guests -->
+  <rect class="box" x="32" y="396" width="190" height="56"></rect>
+  <text class="t-head mid" x="127" y="420">
+    Management and lab
+  </text>
+  <text class="t-sub mid" x="127" y="440">
+    backups, media, smart home
+  </text>
+
+  <rect class="box" x="262" y="396" width="178" height="56"></rect>
+  <text class="t-head mid" x="351" y="420">
+    Firewall VM
+  </text>
+  <text class="t-sub mid" x="351" y="440">
+    default deny
+  </text>
+
+  <!-- Firewall to zones -->
+  <path class="line" d="M351 452 V486" marker-end="url(#topo-arrow)"></path>
+  <path class="line" d="M300 452 V470 H127 V486" marker-end="url(#topo-arrow)"></path>
+
+  <rect class="box" x="32" y="488" width="190" height="56"></rect>
+  <text class="t-head mid" x="127" y="512">
+    Agent zone
+  </text>
+  <text class="t-sub mid" x="127" y="532">
+    coding agent, no DNS
+  </text>
+
+  <rect class="box" x="262" y="488" width="178" height="56"></rect>
+  <text class="t-head mid" x="351" y="512">
+    DMZ
+  </text>
+  <text class="t-sub mid" x="351" y="532">
+    VPN coordinator, proxy
+  </text>
+</svg>

@@ -1,0 +1,41 @@
+---
+// A figure styled as a drawing detail: an outlined box with a caption underneath.
+// Usage in MDX: <Figure caption="..."><SomeDiagram /></Figure>
+// The slot may hold an inline SVG component or an <img>; the figure itself adds no alt text,
+// so whatever goes inside must label itself.
+interface Props {
+  caption: string;
+}
+
+const { caption } = Astro.props;
+---
+
+<figure class="figure not-prose">
+  <div class="figure-body">
+    <slot />
+  </div>
+  <figcaption class="figure-caption">{caption}</figcaption>
+</figure>
+
+<style>
+  .figure {
+    margin: 2rem 0;
+    max-width: 34rem;
+  }
+  .figure-body {
+    border: 1px solid var(--frame);
+    padding: 1rem;
+  }
+  .figure-body :global(svg),
+  .figure-body :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .figure-caption {
+    margin-top: 0.5rem;
+    color: var(--muted);
+    font-size: var(--text-sm);
+    line-height: 1.5;
+  }
+</style>
