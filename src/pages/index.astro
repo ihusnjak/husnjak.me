@@ -10,39 +10,39 @@ const homelab = await getEntry('projects', 'homelab');
 ---
 
 <BaseLayout title="Home">
-  <div class="max-w-measure">
-    <div class="flex flex-col gap-6 md:flex-row md:items-start md:justify-between md:gap-8">
-      <div>
-        <h1 class="text-hero">{site.name}</h1>
-        <p class="mt-3 text-balance font-heading text-lg text-muted md:text-xl">{site.role}</p>
-      </div>
-      <div class="order-first md:order-last md:shrink-0">
+  <div>
+    <div class="grid gap-s3 md:grid-cols-[1fr_auto] md:gap-x-s4">
+      <div class="md:col-start-2 md:row-span-1 md:row-start-1">
         <Portrait size="small" />
+      </div>
+      <div class="md:col-start-1 md:row-start-1">
+        <h1 class="text-hero">{site.name}</h1>
+        <p class="mt-s2 text-balance font-heading text-lg text-muted md:text-xl">{site.role}</p>
+
+        <p class="mt-s4">
+          I'm an infrastructure engineer who keeps mission-critical systems running, from the
+          network and OS up through containers and CI/CD. I lead the integration team at Eviden and
+          like turning repetitive manual work into automation.
+        </p>
+
+        <p class="mt-s4 flex flex-wrap items-center gap-x-s3 gap-y-s2">
+          <a
+            href="/projects/"
+            class="inline-block bg-blueline px-s3 py-s1 font-heading font-bold text-sheet no-underline hover:bg-graphite"
+          >
+            View projects
+          </a>
+          <a href="/experience/">Experience and CV</a>
+          <a href="/contact/">Contact</a>
+        </p>
       </div>
     </div>
 
-    <p class="mt-8">
-      I'm an infrastructure engineer who keeps mission-critical systems running, from the network
-      and OS up through containers and CI/CD. I lead the integration team at Eviden and like turning
-      repetitive manual work into automation.
-    </p>
-
-    <p class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
-      <a
-        href="/projects/"
-        class="inline-block bg-blueline px-5 py-2.5 font-heading font-bold text-sheet no-underline hover:bg-graphite"
-      >
-        View projects
-      </a>
-      <a href="/experience/">Experience and CV</a>
-      <a href="/contact/">Contact</a>
-    </p>
-
-    <section class="section mt-16" aria-labelledby="selected-work">
+    <section class="section mt-s6" aria-labelledby="selected-work">
       <h2 id="selected-work" class="section-title text-xl">
         Selected work
       </h2>
-      <div class="mt-6">
+      <div class="mt-s3">
         <DetailCallout
           label="Detail 1"
           title="Homelab case study"

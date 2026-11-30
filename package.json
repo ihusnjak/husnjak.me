@@ -12,6 +12,7 @@
     "test": "node --test \"src/**/*.test.ts\"",
     "format": "prettier --write .",
     "todos": "grep -rn 'TODO(hus)' src || true",
+    "visual": "node scripts/visual.mjs",
     "contrast": "node scripts/contrast.mjs && node scripts/contrast-pages.mjs"
   },
   "dependencies": {
@@ -32,6 +33,7 @@
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
     "@tailwindcss/typography": "^0.5.20",
+    "playwright-core": "^1.65.1",
     "prettier": "^3.10.1",
     "prettier-plugin-astro": "^1.1.2",
     "prettier-plugin-tailwindcss": "^0.8.1",

@@ -18,15 +18,15 @@ interface Props {
 const { letter, role, company, location, remote, start, end, highlights, tech } = Astro.props;
 ---
 
-<article class="grid gap-x-8 md:grid-cols-[2rem_1fr]">
-  <p class="font-heading text-sm text-muted md:pt-1" aria-label={`Revision ${letter}`}>
+<article class="grid gap-x-s4 md:grid-cols-[var(--space-4)_1fr]">
+  <p class="font-heading text-sm text-muted md:pt-s1" aria-label={`Revision ${letter}`}>
     <span aria-hidden="true">{letter}</span>
   </p>
   <div>
     <h3 class="text-lg">
       <Field value={role} />
     </h3>
-    <p class="mt-1">
+    <p class="mt-s1">
       <Field value={company} />
       {location && (
         <>
@@ -36,13 +36,13 @@ const { letter, role, company, location, remote, start, end, highlights, tech } 
       )}
       {remote && ' · Remote'}
     </p>
-    <p class="mt-1 text-muted">
+    <p class="mt-s1 text-muted">
       <Field value={start} />
       {' – '}
       {end ? <Field value={end} /> : 'present'}
     </p>
     {highlights.length > 0 && (
-      <ul class="mt-4 list-disc space-y-2 pl-5 marker:text-grid">
+      <ul class="mt-s2 list-disc space-y-s1 pl-s3 marker:text-grid">
         {highlights.map((item) => (
           <li>
             <Field value={item} />
@@ -51,7 +51,7 @@ const { letter, role, company, location, remote, start, end, highlights, tech } 
       </ul>
     )}
     {tech.length > 0 && (
-      <p class="mt-4 text-muted">
+      <p class="mt-s2 text-muted">
         Tools:{' '}
         {tech.map((item, i) => (
           <>

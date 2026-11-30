@@ -16,14 +16,14 @@ const courses = byStart(await getCollection('courses'));
 ---
 
 <BaseLayout title="Experience" description="Work experience of Ivan Husnjak.">
-  <div class="max-w-measure">
+  <div>
     <h1 class="text-3xl">Experience</h1>
 
-    <p class="mt-6">
+    <p class="mt-s3">
       <a href={contact.cv}>Download CV (PDF)</a>
     </p>
 
-    <ol class="mt-12 space-y-12">
+    <ol class="mt-s5 space-y-s4">
       {entries.map(({ data }, i) => (
         <li>
           <TimelineItem letter={revisionLetter(i, entries.length)} {...data} />
@@ -31,11 +31,11 @@ const courses = byStart(await getCollection('courses'));
       ))}
     </ol>
 
-    <section class="section mt-16" aria-labelledby="education">
+    <section class="section mt-s6" aria-labelledby="education">
       <h2 id="education" class="section-title text-xl">
         Education
       </h2>
-      <ul class="mt-6 space-y-8">
+      <ul class="mt-s3 space-y-s4">
         {education.map(({ data }) => (
           <li>
             <CredentialItem {...data} />
@@ -44,11 +44,11 @@ const courses = byStart(await getCollection('courses'));
       </ul>
     </section>
 
-    <section class="section mt-16" aria-labelledby="courses">
+    <section class="section mt-s6" aria-labelledby="courses">
       <h2 id="courses" class="section-title text-xl">
         Courses and training
       </h2>
-      <ul class="mt-6 space-y-8">
+      <ul class="mt-s3 space-y-s4">
         {courses.map(({ data }) => (
           <li>
             <CredentialItem {...data} />

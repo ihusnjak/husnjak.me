@@ -28,14 +28,14 @@ export default function MobileNav({ items, currentPath }: Props) {
   }, [open]);
 
   return (
-    <div className="md:hidden">
+    <div className="lg:hidden">
       <button
         ref={buttonRef}
         type="button"
         aria-expanded={open}
         aria-controls="mobile-menu"
         onClick={() => setOpen((value) => !value)}
-        className="border border-frame px-3 py-1 font-heading text-sm aria-expanded:border-blueline aria-expanded:bg-blueline aria-expanded:text-sheet"
+        className="border border-frame px-s2 py-s1 font-heading text-sm aria-expanded:border-blueline aria-expanded:bg-blueline aria-expanded:text-sheet"
       >
         Menu
       </button>
@@ -53,7 +53,7 @@ export default function MobileNav({ items, currentPath }: Props) {
                   <a
                     href={href}
                     aria-current={active ? 'page' : undefined}
-                    className={`block px-5 py-3 font-heading ${
+                    className={`block px-s3 py-s2 font-heading ${
                       active ? 'font-bold text-blueline underline' : 'text-graphite no-underline'
                     }`}
                   >
@@ -64,7 +64,7 @@ export default function MobileNav({ items, currentPath }: Props) {
             })}
           </ul>
         </nav>
-        <div className="px-5 py-3">
+        <div className="px-s3 py-s2">
           <ThemeToggle />
         </div>
       </div>
