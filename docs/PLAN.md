@@ -13,7 +13,7 @@ Tone: calm, technical and precise, like good engineering documentation. Not a st
 - [x] **PR4** — homelab case study (merged, #5)
 - [x] **CV content** — experience, education, courses, About skills (merged, #6)
 - [ ] **Content** — remaining `TODO(hus)` items (see Phase: content)
-- [ ] **Deploy** — Cloudflare DNS, Pages, CI, email routing (see Phase: deploy)
+- [ ] **Deploy** — live on `husnjak.me`; only the live-site check is left (see Phase: deploy)
 
 ## Ground rules (all PRs)
 
@@ -193,20 +193,21 @@ Only Ivan can supply these. `npm run todos` lists the open ones. Each is a small
 
 - [x] **Bio.** Three paragraphs on About, in Ivan's own words (#10). The drafted options are removed.
 - [x] **Focus and "what I'm looking for".** "What I work on" is a five-item list; the looking-for line is the last bio paragraph, so that section is gone (#10).
-- [x] **Public contact email.** `contact.email` is `{ user: 'ivan', domain: 'husnjak.me' }`; `EmailLink` assembles the link in the browser so the full address is never in the HTML. **The link goes live before it works:** mail to it bounces until Email Routing is set up (deploy phase, step 4).
+- [x] **Public contact email.** `contact.email` is `{ user: 'ivan', domain: 'husnjak.me' }`; `EmailLink` assembles the link in the browser so the full address is never in the HTML. Email Routing is now set up (deploy phase, step 4), so the address works.
 - [x] **CV PDF without the phone number.** `public/cv/ivan-husnjak-cv.pdf` is a web version (two pages, LibreOffice export): header is location, site and LinkedIn only. Checked before committing: extracted text, link annotations, metadata and raw bytes have no phone number or email. `contact.cv` is set and the Experience page links it (the TODO branch is gone). Re-run that check on every new export.
 - [x] **LinkedIn URL** (`contact.linkedin`).
 - [ ] **Homelab project date** (`date` in `homelab.mdx`). The only `TODO(hus)` left in the case study. The lessons, including the new Zigbee one, are drafted from Ivan's notes and still need his review.
+- [ ] TODO(hus): review the footer text after go-live.
 - [ ] Tighten the date fields to real dates once no placeholder is left.
 
 ## Phase: deploy
 
-Do after the content phase, or in parallel with it. Order matters: DNS first, then the Pages project and domain, then the required check.
+Steps 1 to 4 are done. Order was: DNS, then the Pages project and domain, then the required check.
 
-1. [ ] **Move `husnjak.me` DNS to Cloudflare.** Add the zone, copy any existing records, change the nameservers at the registrar, wait for the zone to go active. Lower the TTL beforehand.
+1. [x] **`husnjak.me` DNS on Cloudflare.** The zone is active and the custom domain resolves to Pages.
 2. [x] **CI check** (`.github/workflows/ci.yml`, on pull requests and pushes to `main`): Node from `.nvmrc`, `npm ci`, `npm run check` (types and tests), `npm run build`, `prettier --check`. Permissions `contents: read`, actions pinned to major versions. Still to do by Ivan: set it as a **required status check** on `main` in the branch protection rules, so a failing PR can't be merged.
-3. [ ] **Cloudflare Pages builds from GitHub** (project `husnjak-me`, connected in the Cloudflare dashboard): build command `npm run build`, output `dist`, `NODE_VERSION=24`. No `deploy.yml`, no Wrangler, and no Cloudflare token or account ID in GitHub. Add the custom domain `husnjak.me` (and decide on `www`). Check that the build gets the real git SHA (the title block needs history; Pages clones the repo, so `git rev-parse` should work).
-4. [ ] **Email routing** (Cloudflare Email Routing) for `ivan@husnjak.me` (already set in `contact.email`), forwarding to Ivan's own mailbox. Needs MX and SPF records, and a verified destination. Then put the address in `contact.email`.
+3. [x] **Cloudflare Pages builds from GitHub** (project `husnjak-me`, connected in the Cloudflare dashboard): build command `npm run build`, output `dist`, `NODE_VERSION=24`. No `deploy.yml`, no Wrangler, and no Cloudflare token or account ID in GitHub. Custom domain `husnjak.me` is attached, and `www` redirects to it.
+4. [x] **Email routing** (Cloudflare Email Routing): `ivan@husnjak.me` forwards to Ivan's own mailbox. `contact.email` already holds the address.
 5. [ ] **Check the live site:** HTTPS, the 404 page, sitemap and `robots.txt` on the real domain, title-block SHA matches the deployed commit, Lighthouse once Chrome is available.
 
 **Open points**
