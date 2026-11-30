@@ -3,6 +3,7 @@
 Static portfolio for an infrastructure / DevOps engineer. Audience: recruiters and hiring managers. English only.
 
 ## Stack
+
 - Astro 7 (static output, no adapter), TypeScript strict
 - React islands only where client state is needed (ThemeToggle, MobileNav)
 - Tailwind CSS v4 via @tailwindcss/vite (config in src/styles/global.css) + @tailwindcss/typography
@@ -11,39 +12,45 @@ Static portfolio for an infrastructure / DevOps engineer. Audience: recruiters a
 - Deploy: Cloudflare Pages via GitHub Actions (not set up yet)
 
 ## Commands
+
 - npm run dev / build / preview
-- npm run check    — astro check (types + content schemas)
-- npm run format   — prettier --write .
-- npm run todos    — list open TODO(hus) placeholders
+- npm run check — astro check (types + content schemas)
+- npm run format — prettier --write .
+- npm run todos — list open TODO(hus) placeholders
 
 Non-interactive shells (e.g. Claude Code) don't load ~/.bashrc, so prefix commands with
 `. ~/.nvm/nvm.sh && nvm use >/dev/null &&` or they will run the system Node 22.
 
 ## Structure
+
 - src/pages/ routes · src/layouts/ · src/components/ (.astro) · src/components/react/ (islands)
 - src/content.config.ts schemas: projects, posts (no routes yet), experience
 - src/content/projects/*.md(x) · src/content/experience.yaml · src/config/site.ts · public/cv/
 
 ## Content rules
+
 - Never invent facts about Ivan (bio, jobs, dates, metrics, skills, homelab details).
   Use `TODO(hus): <what's needed>` via <Todo>; at most one <RevisionCloud> per page.
 
 ## Design rules — "As-built" (engineering drawing sheet)
+
 - Content reads as a normal CV first; drawing language stays subtle.
 - Type: B612 (headings, nav, title block), Atkinson Hyperlegible Next (body). Sentence case; no ALL-CAPS or mono labels.
 - Tokens in global.css: sheet, graphite, blueline, grid, frame, redline (light = drafting film, dark = cyanotype).
 - Desktop: thin low-contrast frame + decorative zone refs (aria-hidden). Mobile: no frame/grid, title block stacked at bottom.
-- Title block shows real git short SHA + build date (__BUILD_SHA__/__BUILD_DATE__), never fake data.
+- Title block shows real git short SHA + build date (`__BUILD_SHA__` / `__BUILD_DATE__`), never fake data.
 - No gradients, shadows, glassmorphism, emoji bullets, centered hero + cards, stock imagery, numbering on non-sequences.
 - WCAG AA contrast in both themes, visible focus, labelled controls, reduced motion respected.
 - Default to .astro; React only for client state. No third-party scripts, trackers or font CDNs.
 
 ## Git workflow
+
 - Never commit to main. Feature branches (feat/…, fix/…, docs/…, chore/…), one PR per reviewable step.
 - Small, focused commits, imperative messages. Run `npm run check && npm run build` before committing.
 - Ask before any git push or PR creation.
 - Never commit secrets (.env*, tokens, keys, Cloudflare credentials); deploy secrets live in GitHub Actions secrets only.
 
 ## Environment
+
 - Internet only via an allow-listed proxy. On 403/TCP_DENIED stop and report the domain; never bypass.
 - No sudo. Node via nvm in user space; ask before needing system packages.
