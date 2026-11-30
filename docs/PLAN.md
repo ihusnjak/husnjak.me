@@ -1,6 +1,6 @@
 # husnjak.me — plan and status
 
-Personal portfolio for Ivan Husnjak (Infrastructure, DevOps & Security Engineer). Static Astro 7 site with React islands, Tailwind v4 and TypeScript, English only, deployed later to Cloudflare Pages via GitHub Actions.
+Personal portfolio for Ivan Husnjak (Infrastructure, DevOps & Security Engineer). Static Astro 7 site with React islands, Tailwind v4 and TypeScript, English only, deployed to Cloudflare Pages, which builds from GitHub itself (no deploy workflow).
 Audience: recruiters and hiring managers for infra, DevOps and integration roles, including remote.
 
 Tone: calm, technical and precise, like good engineering documentation. Not a startup landing page.
@@ -20,7 +20,7 @@ Tone: calm, technical and precise, like good engineering documentation. Not a st
 - **Never invent facts about Ivan.** Every bio line, job, date, metric, skill claim and homelab detail is a visible placeholder `TODO(hus): <what's needed>` until he supplies it. `npm run todos` lists the open ones.
 - Each PR is on its own feature branch off up-to-date `main`. Small commits; each passes `npm run check` and `npm run build`.
 - Stop after each PR for review. Ask before every `git push` and `gh pr create`. The next PR starts only after the previous one is merged.
-- Never commit secrets (`.env*`, tokens, keys, Cloudflare credentials).
+- Never commit secrets (`.env*`, tokens, keys, Cloudflare credentials). Deploys need none in GitHub: Cloudflare Pages builds from the repo itself.
 
 ## Design direction: "As-built"
 
@@ -201,18 +201,18 @@ Only Ivan can supply these. `npm run todos` lists the open ones. Each is a small
 
 ## Phase: deploy
 
-Do after the content phase, or in parallel with it. Order matters: DNS first, then CI, then deploy, then the required check.
+Do after the content phase, or in parallel with it. Order matters: DNS first, then the Pages project and domain, then the required check.
 
 1. [ ] **Move `husnjak.me` DNS to Cloudflare.** Add the zone, copy any existing records, change the nameservers at the registrar, wait for the zone to go active. Lower the TTL beforehand.
-2. [ ] **CI check on pull requests** (`.github/workflows/ci.yml`): Node from `.nvmrc`, `npm ci`, `npm run check` (types and tests), `npm run build`. Then set it as a **required status check** on `main` in the branch protection rules, so a failing PR can't be merged.
-3. [ ] **Cloudflare Pages via GitHub Actions on push to `main`** (`deploy.yml`): build, then publish `dist` with Wrangler. Secrets (`CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`) live in GitHub Actions secrets only, with a token scoped to Pages edit. Add the custom domain `husnjak.me` (and decide on `www`).
+2. [x] **CI check** (`.github/workflows/ci.yml`, on pull requests and pushes to `main`): Node from `.nvmrc`, `npm ci`, `npm run check` (types and tests), `npm run build`, `prettier --check`. Permissions `contents: read`, actions pinned to major versions. Still to do by Ivan: set it as a **required status check** on `main` in the branch protection rules, so a failing PR can't be merged.
+3. [ ] **Cloudflare Pages builds from GitHub** (project `husnjak-me`, connected in the Cloudflare dashboard): build command `npm run build`, output `dist`, `NODE_VERSION=24`. No `deploy.yml`, no Wrangler, and no Cloudflare token or account ID in GitHub. Add the custom domain `husnjak.me` (and decide on `www`). Check that the build gets the real git SHA (the title block needs history; Pages clones the repo, so `git rev-parse` should work).
 4. [ ] **Email routing** (Cloudflare Email Routing) for `ivan@husnjak.me` (already set in `contact.email`), forwarding to Ivan's own mailbox. Needs MX and SPF records, and a verified destination. Then put the address in `contact.email`.
 5. [ ] **Check the live site:** HTTPS, the 404 page, sitemap and `robots.txt` on the real domain, title-block SHA matches the deployed commit, Lighthouse once Chrome is available.
 
 **Open points**
 
-- The VM's proxy allow-list has no Cloudflare domains yet. Wrangler and any Cloudflare API calls from here need `.cloudflare.com` and `.workers.dev` (or similar) added by Ivan; the Actions runners don't use the proxy.
-- The Cloudflare dashboard steps (zone, nameservers, Email Routing, token creation) are done by Ivan; Claude writes the workflows.
+- Nothing here needs Cloudflare access from the VM: Cloudflare pulls from GitHub, so the proxy allow-list needs no Cloudflare domains.
+- The Cloudflare dashboard steps (zone, nameservers, Pages project, Email Routing) are done by Ivan; Claude writes the CI workflow only.
 
 ## Dark-mode prose fix and page contrast check (`fix/dark-prose`)
 
@@ -223,7 +223,7 @@ Do after the content phase, or in parallel with it. Order matters: DNS first, th
 **Notes**
 
 - The first attempt (a more specific selector, `.prose.prose-sheet`) did not work because of the layer order. The comment in `global.css` explains why the block must stay outside `@layer`.
-- The page check needs Docker, so it is not part of `npm run check`. Add it to the CI check when CI exists (the runner has Docker).
+- The page check needs Docker, so it is not part of `npm run check`. Not added to the first CI workflow (kept minimal); add it later if wanted (the runner has Docker).
 - SVG text (the topology diagram) is checked against the filled shapes behind it; text in `aria-hidden` elements (zone references) is skipped. Non-text contrast (frame lines) is only checked at token level.
 
 ## Softer light theme (`fix/light-theme`)
