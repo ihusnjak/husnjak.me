@@ -175,7 +175,7 @@ src/
 
 - [x] **Experience:** five positions, no customer names. Eviden title is "Security Engineer & Integration Team Lead"; the audio work is for MCX. Highlights run: team lead, Buildroot and FFmpeg for MCX, high availability, then the rest, with the KVM-on-a-partner's-4G-core line after virtualization (no partner or product names).
 - [x] **Education and courses:** two new collections sharing one credential schema, shown as sections on the Experience page (TVZ degree, electrical engineering technician, CCNA program, MATHOS bootcamp).
-- [x] **About:** skills grouped as in the CV. Bio, focus and "what I'm looking for" are two options each in a code comment, not rendered; the `TODO(hus)` placeholders stay visible until Ivan picks.
+- [x] **About:** skills grouped as in the CV (bio and focus came later, see Phase: content). Bio, focus and "what I'm looking for" are two options each in a code comment, not rendered; the `TODO(hus)` placeholders stay visible until Ivan picks.
 - [x] **Ordering and tests:** experience, education and courses are sorted newest first by start date in `src/lib/chronology.ts`, not by file order; the newest entry gets the highest revision letter. `npm run check` now also runs `node --test` on `src/**/*.test.ts` (8 tests: the sort, the letters, the real content files, and that the page uses the sort).
 - [x] **Plain zero in body text** (`--font-sans` only).
 - [x] Merged (squash) as #6
@@ -191,10 +191,10 @@ src/
 
 Only Ivan can supply these. `npm run todos` lists the open ones. Each is a small `content/…` PR (or one PR for all of them).
 
-- [ ] **Bio.** Pick one of the two options in the About comment, or write your own, and render it.
-- [ ] **Focus and "what I'm looking for".** Same: pick an option on About.
+- [x] **Bio.** Three paragraphs on About, in Ivan's own words (#10). The drafted options are removed.
+- [x] **Focus and "what I'm looking for".** "What I work on" is a five-item list; the looking-for line is the last bio paragraph, so that section is gone (#10).
 - [ ] **Public contact email.** Set `contact.email` in `src/config/site.ts` as `{ user, domain }`; `EmailLink` assembles the link in the browser so the full address is never in the HTML. Use a dedicated address, not the personal one; see email routing in the deploy phase.
-- [ ] **CV PDF without the phone number.** Add it to `public/cv/` and set `contact.cv`. Check the PDF text and metadata for the phone number before committing.
+- [x] **CV PDF without the phone number.** `public/cv/ivan-husnjak-cv.pdf` is a web version (two pages, LibreOffice export): header is location, site and LinkedIn only. Checked before committing: extracted text, link annotations, metadata and raw bytes have no phone number or email. `contact.cv` is set and the Experience page links it (the TODO branch is gone). Re-run that check on every new export.
 - [x] **LinkedIn URL** (`contact.linkedin`).
 - [ ] **Homelab project date** (`date` in `homelab.mdx`), plus the other open items in that case study: what else runs on the cluster, the reasoning behind each decision, what he would do differently, extra roadmap items. Lessons need his review.
 - [ ] Tighten the date fields to real dates once no placeholder is left.
@@ -231,7 +231,7 @@ Do after the content phase, or in parallel with it. Order matters: DNS first, th
 
 ## Inputs Ivan supplies (any time)
 
-Bio and focus choices, CV PDF (no phone number), LinkedIn URL, public contact email, homelab project date and open case-study answers. The experience entries are done (#6).
+CV PDF (no phone number), LinkedIn URL, public contact email, homelab project date and open case-study answers. The experience entries are done (#6).
 
 ## Later (not v1)
 

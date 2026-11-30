@@ -53,6 +53,7 @@ own connectivity check, so write scaffold files by hand.
 - Never commit to main. Feature branches (feat/…, fix/…, docs/…, chore/…), one PR per reviewable step.
 - Small, focused commits, imperative messages. Run `npm run check && npm run build` before committing.
 - Ask before any git push or PR creation.
+- Every PR updates docs/PLAN.md in the same branch: tick finished items, add a short Notes line for anything that differed, and add new TODOs that came up.
 - Never commit secrets (.env*, tokens, keys, Cloudflare credentials); deploy secrets live in GitHub Actions secrets only.
 
 ## Environment
