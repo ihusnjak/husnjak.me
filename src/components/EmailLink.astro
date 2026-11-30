@@ -1,0 +1,28 @@
+---
+// A mailto link assembled in the browser from two parts, so the full address never appears in the
+// HTML source. Without JavaScript, the <noscript> fallback shows "user at domain" as plain text.
+interface Props {
+  user: string;
+  domain: string;
+}
+
+const { user, domain } = Astro.props;
+---
+
+<span class="email-link" data-user={user} data-domain={domain}>
+  <noscript>
+    {user} at {domain}
+  </noscript>
+</span>
+
+<script>
+  document.querySelectorAll<HTMLElement>('.email-link').forEach((el) => {
+    const { user, domain } = el.dataset;
+    if (!user || !domain) return;
+    const address = `${user}@${domain}`;
+    const a = document.createElement('a');
+    a.href = `mailto:${address}`;
+    a.textContent = address;
+    el.replaceChildren(a);
+  });
+</script>

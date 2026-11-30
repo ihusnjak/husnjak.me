@@ -10,8 +10,10 @@ export const site = {
 // Contact details only Ivan can supply. `null` renders a TODO(hus) placeholder instead of a link.
 // `github` is derived from the repo owner above.
 export const contact = {
-  email: null as string | null, // public address, e.g. 'name@example.com'
-  linkedin: null as string | null, // full profile URL
+  // Public address as two parts, so the full address is never in the HTML (see EmailLink.astro).
+  // e.g. { user: 'hello', domain: 'husnjak.me' }
+  email: null as { user: string; domain: string } | null,
+  linkedin: 'https://www.linkedin.com/in/ivan-husnjak/' as string | null, // full profile URL
   github: 'https://github.com/ihusnjak',
   cv: null as string | null, // path under /cv/, e.g. '/cv/ivan-husnjak.pdf', once the PDF is in public/cv/
 };

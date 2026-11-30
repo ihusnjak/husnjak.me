@@ -173,7 +173,7 @@ src/
 
 ## CV content (merged, #6, `feat/cv-content`)
 
-- [x] **Experience:** five positions, no customer names. Eviden title is "Security Engineer & Integration Team Lead"; the audio work is for MCX. Highlights run: team lead, the 4G backpack with KVM, Buildroot and FFmpeg for MCX, high availability, then the rest.
+- [x] **Experience:** five positions, no customer names. Eviden title is "Security Engineer & Integration Team Lead"; the audio work is for MCX. Highlights run: team lead, Buildroot and FFmpeg for MCX, high availability, then the rest, with the KVM-on-a-partner's-4G-core line after virtualization (no partner or product names).
 - [x] **Education and courses:** two new collections sharing one credential schema, shown as sections on the Experience page (TVZ degree, electrical engineering technician, CCNA program, MATHOS bootcamp).
 - [x] **About:** skills grouped as in the CV. Bio, focus and "what I'm looking for" are two options each in a code comment, not rendered; the `TODO(hus)` placeholders stay visible until Ivan picks.
 - [x] **Ordering and tests:** experience, education and courses are sorted newest first by start date in `src/lib/chronology.ts`, not by file order; the newest entry gets the highest revision letter. `npm run check` now also runs `node --test` on `src/**/*.test.ts` (8 tests: the sort, the letters, the real content files, and that the page uses the sort).
@@ -193,9 +193,9 @@ Only Ivan can supply these. `npm run todos` lists the open ones. Each is a small
 
 - [ ] **Bio.** Pick one of the two options in the About comment, or write your own, and render it.
 - [ ] **Focus and "what I'm looking for".** Same: pick an option on About.
-- [ ] **Public contact email.** Set `contact.email` in `src/config/site.ts`. Use a dedicated address, not the personal one; see email routing in the deploy phase.
+- [ ] **Public contact email.** Set `contact.email` in `src/config/site.ts` as `{ user, domain }`; `EmailLink` assembles the link in the browser so the full address is never in the HTML. Use a dedicated address, not the personal one; see email routing in the deploy phase.
 - [ ] **CV PDF without the phone number.** Add it to `public/cv/` and set `contact.cv`. Check the PDF text and metadata for the phone number before committing.
-- [ ] **LinkedIn URL**, if wanted (`contact.linkedin`).
+- [x] **LinkedIn URL** (`contact.linkedin`).
 - [ ] **Homelab project date** (`date` in `homelab.mdx`), plus the other open items in that case study: what else runs on the cluster, the reasoning behind each decision, what he would do differently, extra roadmap items. Lessons need his review.
 - [ ] Tighten the date fields to real dates once no placeholder is left.
 

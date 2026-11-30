@@ -1,7 +1,5 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import Todo from '@/components/Todo.astro';
-import RevisionCloud from '@/components/RevisionCloud.astro';
 import DetailCallout from '@/components/DetailCallout.astro';
 import Field from '@/components/Field.astro';
 import Portrait from '@/components/Portrait.astro';
@@ -23,13 +21,11 @@ const homelab = await getEntry('projects', 'homelab');
       </div>
     </div>
 
-    <div class="mt-8">
-      <RevisionCloud>
-        <p>
-          <Todo>two or three sentences on what you build and operate, in your own words</Todo>
-        </p>
-      </RevisionCloud>
-    </div>
+    <p class="mt-8">
+      I'm an infrastructure engineer who keeps mission-critical systems running, from the network
+      and OS up through containers and CI/CD. I lead the integration team at Eviden and like turning
+      repetitive manual work into automation.
+    </p>
 
     <p class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
       <a
