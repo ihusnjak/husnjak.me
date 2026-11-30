@@ -167,7 +167,7 @@ src/
 
 - **Public-safe rule.** Excluded: IPs, MACs, VM/CT IDs, node and service hostnames (only `huslab.dev` may appear), usernames, emails, account and zone IDs, token names, DDNS names, router backup names, the change log, customer names. Re-check before every edit of the page.
 - Hardware, motivation, automation (honestly: no Ansible or Terraform) and the Home Assistant / backup-server same-node limitation were supplied by Ivan; the lessons follow directly from the fixes recorded in his doc and are for him to review.
-- Still `TODO(hus)`: project date, what else runs on the cluster, reasoning behind each decision, what he would do differently, extra roadmap items.
+- Still `TODO(hus)`: project date only (the other open items were answered later, see Case study update).
 - `Callout` and `Spec` MDX components from the original plan were not needed and are not built.
 - The topology diagram is drawn on a narrow 300-unit grid so labels render at 12px or more on phones (about 12.8px at 360px wide). The SVG never shrinks below 280px; narrower screens scroll inside the `Figure` frame. `Figure` takes an optional `maxWidth`.
 
@@ -196,7 +196,7 @@ Only Ivan can supply these. `npm run todos` lists the open ones. Each is a small
 - [x] **Public contact email.** `contact.email` is `{ user: 'ivan', domain: 'husnjak.me' }`; `EmailLink` assembles the link in the browser so the full address is never in the HTML. **The link goes live before it works:** mail to it bounces until Email Routing is set up (deploy phase, step 4).
 - [x] **CV PDF without the phone number.** `public/cv/ivan-husnjak-cv.pdf` is a web version (two pages, LibreOffice export): header is location, site and LinkedIn only. Checked before committing: extracted text, link annotations, metadata and raw bytes have no phone number or email. `contact.cv` is set and the Experience page links it (the TODO branch is gone). Re-run that check on every new export.
 - [x] **LinkedIn URL** (`contact.linkedin`).
-- [ ] **Homelab project date** (`date` in `homelab.mdx`), plus the other open items in that case study: what else runs on the cluster, the reasoning behind each decision, what he would do differently, extra roadmap items. Lessons need his review.
+- [ ] **Homelab project date** (`date` in `homelab.mdx`). The only `TODO(hus)` left in the case study. The lessons, including the new Zigbee one, are drafted from Ivan's notes and still need his review.
 - [ ] Tighten the date fields to real dates once no placeholder is left.
 
 ## Phase: deploy
@@ -237,6 +237,21 @@ Do after the content phase, or in parallel with it. Order matters: DNS first, th
 - Headings use the same `graphite` as body text; there is no separate darker heading token.
 - "Cream backgrounds" was on the avoided list. The vellum is a grey-beige, not a saturated cream, and it was requested explicitly; the list now says "saturated cream or yellow".
 - The redline TODO text is 3.3:1 on the desk, but it never appears there (only on the sheet).
+
+## Case study update (`docs/case-study-workloads`)
+
+- [x] **Workloads** section replaces the "what runs on the cluster" TODO: Jellyfin, Home Assistant in a VM, and Zigbee (USB coordinator passed through, which pins the VM to one node and restricts its HA rule to it).
+- [x] New `HomelabZigbee.astro` diagram (coordinator at the centre, three temperature and humidity sensors and one presence sensor), in a `Figure`. Generic labels only ("Living room", "Bedroom", "Office", "Presence"); no names of people or rooms of children. Theme tokens only, so it follows both themes; same 300-unit grid as the topology diagram, labels 13px (about 12px at the 280px minimum width).
+- [x] New lesson: "A Zigbee dongle that pinned a VM" (a NIC hang fenced the node, the VM failed over to a node without the dongle, every Zigbee device went offline; fixed by pinning plus a NIC offload workaround).
+- [x] Removed: the "Upload speed" limit, the TODO about checking the wording of each "why" (approved), the roadmap TODO and the GitHub-token roadmap bullet.
+- [x] "What I would do differently": "Start it years earlier. And keep the router passwords somewhere more reliable than my memory." (as supplied, under its own heading in Lessons).
+- [x] `npm run contrast` passes with the new text and diagram (1878 text nodes).
+
+**Notes**
+
+- The Virtualisation section said no affinity rule is strict; it now names the Home Assistant VM as the one exception, to match the new pinning.
+- The lesson's wording ("hardware passed through to a VM ties it to one host...") is my summary of the facts supplied; Ivan should read it.
+- The public-safe rule still applies: no hostnames, addresses, device names or room names beyond the generic ones above. The roadmap now has three items (second backup copy, agent VM in the weekly backup, tighter allow-list).
 
 ## Working notes (for a fresh session)
 

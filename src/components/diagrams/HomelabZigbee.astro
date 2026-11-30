@@ -1,0 +1,115 @@
+---
+// Zigbee mesh of the homelab: one coordinator, four end devices. Generic labels only, no names of
+// people or private rooms. Colours come from the theme tokens, so it follows light and dark mode.
+// Drawn on the same narrow 300-unit grid as HomelabTopology: the SVG is never scaled below 280px
+// wide (about 12px labels on the smallest phones), narrower screens scroll inside the figure.
+---
+
+<svg
+  viewBox="0 0 300 316"
+  class="zigbee"
+  role="img"
+  aria-labelledby="zigbee-title zigbee-desc"
+  xmlns="http://www.w3.org/2000/svg"
+>
+  <title id="zigbee-title">Zigbee mesh</title>
+  <desc id="zigbee-desc">
+    A Zigbee coordinator, a USB dongle passed through to the Home Assistant VM, sits at the centre.
+    Four end devices connect to it: temperature and humidity sensors in the living room, the bedroom
+    and the office, and a presence sensor.
+  </desc>
+
+  <style>
+    .zigbee {
+      min-width: 280px;
+    }
+    .zg-box {
+      fill: var(--sheet);
+      stroke: var(--frame);
+      stroke-width: 1.5;
+    }
+    .zg-core {
+      fill: var(--sheet);
+      stroke: var(--blueline);
+      stroke-width: 2;
+    }
+    .zg-link {
+      fill: none;
+      stroke: var(--graphite);
+      stroke-width: 1.5;
+    }
+    .zg-head {
+      fill: var(--graphite);
+      font-family: var(--font-heading);
+      font-size: 14px;
+      font-weight: 700;
+      text-anchor: middle;
+    }
+    .zg-sub {
+      fill: var(--muted);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      text-anchor: middle;
+    }
+  </style>
+
+  <!-- Links first, so the boxes sit on top of the line ends -->
+  <path class="zg-link" d="M73 76 L100 125"></path>
+  <path class="zg-link" d="M227 76 L200 125"></path>
+  <path class="zg-link" d="M73 240 L100 191"></path>
+  <path class="zg-link" d="M227 240 L200 191"></path>
+
+  <!-- Coordinator -->
+  <rect class="zg-core" x="60" y="125" width="180" height="66"></rect>
+  <text class="zg-head" x="150" y="150">
+    Zigbee coordinator
+  </text>
+  <text class="zg-sub" x="150" y="167">
+    USB dongle on the
+  </text>
+  <text class="zg-sub" x="150" y="183">
+    Home Assistant VM
+  </text>
+
+  <!-- End devices -->
+  <rect class="zg-box" x="14" y="14" width="118" height="62"></rect>
+  <text class="zg-head" x="73" y="37">
+    Living room
+  </text>
+  <text class="zg-sub" x="73" y="54">
+    temperature,
+  </text>
+  <text class="zg-sub" x="73" y="69">
+    humidity
+  </text>
+
+  <rect class="zg-box" x="168" y="14" width="118" height="62"></rect>
+  <text class="zg-head" x="227" y="37">
+    Bedroom
+  </text>
+  <text class="zg-sub" x="227" y="54">
+    temperature,
+  </text>
+  <text class="zg-sub" x="227" y="69">
+    humidity
+  </text>
+
+  <rect class="zg-box" x="14" y="240" width="118" height="62"></rect>
+  <text class="zg-head" x="73" y="263">
+    Office
+  </text>
+  <text class="zg-sub" x="73" y="280">
+    temperature,
+  </text>
+  <text class="zg-sub" x="73" y="295">
+    humidity
+  </text>
+
+  <rect class="zg-box" x="168" y="240" width="118" height="62"></rect>
+  <text class="zg-head" x="227" y="263">
+    Presence
+  </text>
+  <text class="zg-sub" x="227" y="280">
+    sensor
+  </text>
+</svg>
