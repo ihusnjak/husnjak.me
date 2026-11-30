@@ -35,17 +35,17 @@ An engineering drawing sheet, the as-built documentation an infra engineer produ
 
 The page is a sheet of paper (`sheet`) lying on a desk (`desk`). `blueline` is the single accent: current page, section key rules and markers, primary action, "Detail" tabs.
 
-| token      | light (drafting film) | dark (cyanotype) | use                                                       |
-| ---------- | --------------------- | ---------------- | --------------------------------------------------------- |
-| `desk`     | `#C3CBC7`             | `#050C16`        | page background behind the sheet; footer sits on it       |
-| `sheet`    | `#F8F9F7`             | `#14283F`        | the paper                                                 |
-| `graphite` | `#1B1F22`             | `#DCE6F0`        | text                                                      |
-| `blueline` | `#1A4B8C`             | `#8FB8E8`        | accent: links, focus ring, rules, markers, primary action |
-| `muted`    | `#485056`             | `#A3B5CA`        | secondary text (AA, also on the desk)                     |
-| `grid`     | `#7A8187`             | `#6B84A3`        | non-text: dashed underline, bullets (3:1)                 |
-| `frame`    | `#80908A`             | `#6F8CB0`        | sheet frame, title block lines, toggle outline (3:1)      |
-| `rule`     | `#B6C0BB`             | `#34506F`        | quiet hairlines inside the sheet (decorative)             |
-| `redline`  | `#C8102E`             | `#FF7A7A`        | TODO markers and the revision cloud                       |
+| token      | light (vellum) | dark (cyanotype) | use                                                       |
+| ---------- | -------------- | ---------------- | --------------------------------------------------------- |
+| `desk`     | `#C9C2B4`      | `#050C16`        | page background behind the sheet; footer sits on it       |
+| `sheet`    | `#EEEBE3`      | `#14283F`        | the paper                                                 |
+| `graphite` | `#1F2328`      | `#DCE6F0`        | text                                                      |
+| `blueline` | `#1A4B8C`      | `#8FB8E8`        | accent: links, focus ring, rules, markers, primary action |
+| `muted`    | `#454B50`      | `#A3B5CA`        | secondary text (AA, also on the desk)                     |
+| `grid`     | `#767C80`      | `#6B84A3`        | non-text: dashed underline, bullets (3:1)                 |
+| `frame`    | `#6F7C75`      | `#6F8CB0`        | sheet frame, title block lines, toggle outline (3:1)      |
+| `rule`     | `#D2CDC0`      | `#34506F`        | quiet hairlines inside the sheet (decorative)             |
+| `redline`  | `#C8102E`      | `#FF7A7A`        | TODO markers and the revision cloud                       |
 
 **Layout**
 
@@ -61,7 +61,7 @@ The page is a sheet of paper (`sheet`) lying on a desk (`desk`). `blueline` is t
 
 **Motion.** One moment: the title block wipes in on first load. Skipped under `prefers-reduced-motion`. Otherwise only state feedback.
 
-**Avoided on purpose:** gradients, shadows, glassmorphism, card kits, cream backgrounds, ALL-CAPS eyebrows, numbering on non-sequences, an arrow on every link, stock imagery, emoji bullets, a centred hero with three cards.
+**Avoided on purpose:** gradients, shadows, glassmorphism, card kits, saturated cream or yellow backgrounds, ALL-CAPS eyebrows, numbering on non-sequences, an arrow on every link, stock imagery, emoji bullets, a centred hero with three cards.
 
 ## Stack
 
@@ -225,6 +225,18 @@ Do after the content phase, or in parallel with it. Order matters: DNS first, th
 - The first attempt (a more specific selector, `.prose.prose-sheet`) did not work because of the layer order. The comment in `global.css` explains why the block must stay outside `@layer`.
 - The page check needs Docker, so it is not part of `npm run check`. Add it to the CI check when CI exists (the runner has Docker).
 - SVG text (the topology diagram) is checked against the filled shapes behind it; text in `aria-hidden` elements (zone references) is skipped. Non-text contrast (frame lines) is only checked at token level.
+
+## Softer light theme (`fix/light-theme`)
+
+- [x] The near-white sheet was too bright. Light tokens retuned to a warm vellum: `sheet` `#EEEBE3`, `desk` `#C9C2B4` (the sheet still reads as paper: 1.49:1 against the desk), `graphite` `#1F2328` (13.3:1 on the sheet), `muted` `#454B50`, `grid` `#767C80`, `frame` `#6F7C75`, `rule` `#D2CDC0`. `blueline` (`#1A4B8C`) and `redline` (`#C8102E`) are unchanged and still pass on the new sheet (7.3:1 and 4.9:1) and `blueline` on the desk (4.9:1). Dark tokens are untouched.
+- [x] `npm run contrast`: all token pairs pass in both themes, and all 1806 rendered text nodes across 7 pages, 2 themes and 2 widths pass.
+
+**Notes**
+
+- **Why the desk is only a little darker.** `muted` and `blueline` also sit on the desk (footer), so the desk can't go much darker without failing AA there. At `#C9C2B4` they have 5.0:1 and 4.9:1.
+- Headings use the same `graphite` as body text; there is no separate darker heading token.
+- "Cream backgrounds" was on the avoided list. The vellum is a grey-beige, not a saturated cream, and it was requested explicitly; the list now says "saturated cream or yellow".
+- The redline TODO text is 3.3:1 on the desk, but it never appears there (only on the sheet).
 
 ## Working notes (for a fresh session)
 
