@@ -8,7 +8,7 @@ Tone: calm, technical and precise, like good engineering documentation. Not a st
 ## Status
 
 - [x] **PR1** — scaffold, tooling, Node via nvm (merged, #1)
-- [ ] **PR2** — design system on the Home page (**in review**, `feat/design-system`)
+- [x] **PR2** — design system on the Home page (merged, #2)
 - [ ] **PR3** — remaining pages with placeholders (`feat/pages`)
 - [ ] **PR4** — homelab case study (`feat/homelab-case-study`)
 
@@ -112,7 +112,7 @@ src/
 - Prettier rewrote `__BUILD_SHA__` in `CLAUDE.md` as bold text; fixed with backticks.
 - `npm audit` reports 2 moderate findings via `postcss-selector-parser` inside `@tailwindcss/typography` (build-time only, parses our own CSS). `npm audit fix --force` would downgrade the plugin, so it is left as is.
 
-## PR2 — design system on the Home page (in review)
+## PR2 — design system on the Home page (merged, #2)
 
 - [x] Fonts, tokens, `@custom-variant dark`, base styles, focus rings, typography mapping, reduced-motion rule
 - [x] Build-time `__BUILD_SHA__` / `__BUILD_DATE__` injection
@@ -122,7 +122,7 @@ src/
 - [x] Home page only, all copy `TODO(hus)`, one revision cloud
 - [x] Verified: check, build, contrast table (both themes), keyboard tab order, no theme flash, 375px layout, real SHA and date in the title block
 - [x] Review round 1 (design feedback): sheet fits content with a continuous frame, desk tone, one blue accent, name once, compact toggle, "Selected work" as a detail callout
-- [ ] Review and merge
+- [x] Merged (squash) as #2
 
 **Notes (differed from the plan)**
 
@@ -142,7 +142,7 @@ src/
 - [ ] Placeholder project entry, marked `draft`, replaced in PR4
 - [ ] Verify: check and build, every route returns 200 in `preview`, sitemap present, at most one revision cloud per page, `npm run todos` lists the open placeholders
 
-**Notes:** none yet. Fixes the nav 404s from PR2.
+**Notes:** fixes the nav 404s from PR2. Role line uses muted, not blue.
 
 ## PR4 — homelab case study (`feat/homelab-case-study`)
 
@@ -152,6 +152,14 @@ src/
 - [ ] Verify: check and build, renders in both themes, prose readable on mobile
 
 **Notes:** none yet.
+
+## Working notes (for a fresh session)
+
+- Load nvm in every command (non-interactive shells skip `~/.bashrc`): `. ~/.nvm/nvm.sh && nvm use >/dev/null && ...`. Set `NODE_USE_ENV_PROXY=1` for tools using Node's `fetch` (already in `~/.claude/settings.json`).
+- `gh pr edit` fails with a GraphQL "Projects (classic)" error. Edit descriptions with `gh api -X PATCH repos/ihusnjak/husnjak.me/pulls/<n> -F body=@file.md`.
+- Visual checks without a local browser: build, serve `dist` with `python3 -I -m http.server --directory <copy> --bind 127.0.0.1`, then screenshot with `docker run --rm --network host -v /tmp/shots:/out zenika/alpine-chrome:latest --no-sandbox --disable-gpu --hide-scrollbars --force-prefers-reduced-motion --window-size=W,H --screenshot=/out/x.png URL`. Dark mode: serve a copy of `dist` with `matchMedia('(prefers-color-scheme: dark)').matches` replaced by `true` in the inline theme script. Behaviour checks: same image with `--remote-debugging-port=9222` driven from Node over CDP (global `WebSocket`). The scripts lived in `/tmp` and are not in the repo.
+- Don't use `pkill -f` or `pgrep -f` with a pattern that appears in your own command line; it kills the shell. Kill by PID.
+- Process: one PR per step, ask before every push, stop after each PR for review, never invent facts about Ivan (`TODO(hus)`).
 
 ## Verification (every PR)
 
