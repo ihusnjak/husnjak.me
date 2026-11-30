@@ -1,0 +1,65 @@
+---
+// One job on the Experience page. Reads as a normal CV entry; the revision letter in the
+// margin (A = oldest) is the only drawing nod.
+import Field from './Field.astro';
+
+interface Props {
+  letter: string;
+  role: string;
+  company: string;
+  location?: string;
+  remote?: boolean;
+  start: string;
+  end?: string;
+  highlights: string[];
+  tech: string[];
+}
+
+const { letter, role, company, location, remote, start, end, highlights, tech } = Astro.props;
+---
+
+<article class="grid gap-x-8 md:grid-cols-[2rem_1fr]">
+  <p class="font-heading text-sm text-muted md:pt-1" aria-label={`Revision ${letter}`}>
+    <span aria-hidden="true">{letter}</span>
+  </p>
+  <div>
+    <h3 class="text-lg">
+      <Field value={role} />
+    </h3>
+    <p class="mt-1">
+      <Field value={company} />
+      {location && (
+        <>
+          {' · '}
+          <Field value={location} />
+        </>
+      )}
+      {remote && ' · Remote'}
+    </p>
+    <p class="mt-1 text-muted">
+      <Field value={start} />
+      {' – '}
+      {end ? <Field value={end} /> : 'present'}
+    </p>
+    {highlights.length > 0 && (
+      <ul class="mt-4 list-disc space-y-2 pl-5 marker:text-grid">
+        {highlights.map((item) => (
+          <li>
+            <Field value={item} />
+          </li>
+        ))}
+      </ul>
+    )}
+    {tech.length > 0 && (
+      <p class="mt-4 text-muted">
+        Tools:{' '}
+        {tech.map((item, i) => (
+          <>
+            {i > 0 && ', '}
+            <Field value={item} />
+          </>
+        ))}
+      </p>
+    )}
+  </div>
+</article>
