@@ -197,7 +197,7 @@ Only Ivan can supply these. `npm run todos` lists the open ones. Each is a small
 - [x] **CV PDF without the phone number.** `public/cv/ivan-husnjak-cv.pdf` is a web version (two pages, LibreOffice export): header is location, site and LinkedIn only. Checked before committing: extracted text, link annotations, metadata and raw bytes have no phone number or email. `contact.cv` is set and the Experience page links it (the TODO branch is gone). Re-run that check on every new export.
 - [x] **LinkedIn URL** (`contact.linkedin`).
 - [ ] **Homelab project date** (`date` in `homelab.mdx`). The only `TODO(hus)` left in the case study. The lessons, including the new Zigbee one, are drafted from Ivan's notes and still need his review.
-- [ ] TODO(hus): review the footer text after go-live.
+- [x] Footer replaced with a standard one: © year + Email, LinkedIn, GitHub, CV links.
 - [ ] Tighten the date fields to real dates once no placeholder is left.
 
 ## Phase: deploy

@@ -1,9 +1,32 @@
 ---
-import { site } from '@/config/site';
+import EmailLink from '@/components/EmailLink.astro';
+import { contact, site } from '@/config/site';
+
+const year = new Date().getFullYear();
 ---
 
-<footer class="px-5 py-6 text-sm text-muted md:px-2">
+<footer class="flex flex-col gap-2 px-5 py-6 text-sm text-muted md:flex-row md:items-baseline md:justify-between md:px-2">
   <p>
-    Built with Astro. <a href={site.repo}>Source on GitHub</a>.
+    © {year} {site.name}
   </p>
+  <nav aria-label="Footer">
+    <ul class="flex flex-wrap gap-x-5 gap-y-1">
+      {contact.email && (
+        <li>
+          <EmailLink user={contact.email.user} domain={contact.email.domain} label="Email" />
+        </li>
+      )}
+      {contact.linkedin && (
+        <li>
+          <a href={contact.linkedin}>LinkedIn</a>
+        </li>
+      )}
+      <li>
+        <a href={contact.github}>GitHub</a>
+      </li>
+      <li>
+        <a href={contact.cv}>CV</a>
+      </li>
+    </ul>
+  </nav>
 </footer>
