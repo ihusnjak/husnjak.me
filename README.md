@@ -15,7 +15,7 @@ My personal site: who I am, what I work on, and case studies of infrastructure a
 
 ## How it's built and deployed
 
-Cloudflare Pages builds the site from this repository and publishes every merge to `main`. Every pull request gets its own preview URL. A GitHub Actions workflow runs the checks (types and tests, build, visual layout checks, formatting) and is a required status check. `main` is protected: a pull request is required, history stays linear, and force pushes and deletion are blocked. A bad deploy is rolled back in Cloudflare Pages, then fixed with a revert PR.
+Cloudflare Pages builds the site from this repository and publishes every merge to `main`. Every pull request gets its own preview URL. A GitHub Actions workflow runs the checks (types and tests, build, visual layout checks, formatting) and is a required status check. `main` is protected: a pull request is required, history stays linear, and force pushes and deletion are blocked. A bad deploy is rolled back in Cloudflare Pages, then fixed with a revert PR. Security headers (HSTS, a strict Content-Security-Policy with build-time hashes, Permissions-Policy) are set in `public/_headers`, and there is a `security.txt`.
 
 ## How it's developed
 

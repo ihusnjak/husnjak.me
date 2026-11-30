@@ -322,6 +322,15 @@ Steps 1 to 4 are done. Order was: DNS, then the Pages project and domain, then t
 - Anything new that needs an inline script or style (a third-party widget, a `style=` attribute) will be blocked. That is the intent; add a file or a class instead.
 - `Expires` in `security.txt` is one year ahead and must be renewed by 2027-11-30.
 
+## Security headers in the write-ups (`docs/security-headers-results`)
+
+- [x] **AI agent VM case study:** new last bullet under Results with the security headers line, in Ivan's wording (A+ on securityheaders.com, strict CSP with build-time hashes, HSTS, Permissions-Policy, security.txt).
+- [x] **README:** one sentence added to "How it's built and deployed".
+
+**Notes**
+
+- The A+ grade is Ivan's own result from securityheaders.com; the agent VM cannot reach that site and did not check it.
+
 ## Working notes (for a fresh session)
 
 - Load nvm in every command (non-interactive shells skip `~/.bashrc`): `. ~/.nvm/nvm.sh && nvm use >/dev/null && ...`. Set `NODE_USE_ENV_PROXY=1` for tools using Node's `fetch` (already in `~/.claude/settings.json`).
