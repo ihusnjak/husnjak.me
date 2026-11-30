@@ -7,18 +7,18 @@
   start: 'Feb 2023'
   highlights:
     - 'Lead the integration team since 2025: coordinate daily work, run team meetings and onboard new members; support internal and client demo environments.'
-    - 'Earlier role at the company: Software Engineer.'
+    - 'Virtualized the application server with KVM inside a proprietary portable 4G core running on Fedora: a complete mobile network compact enough to fit in a backpack with two antennas.'
+    - 'Worked on a custom embedded Linux project (Buildroot), integrating FFmpeg to enable audio for MCX, a mission-critical push-to-talk application.'
+    - 'Built and maintained high-availability setups: PostgreSQL clusters with Patroni and etcd, Keepalived and HAProxy for VIP-based failover, Pacemaker/Corosync/DRBD, MongoDB replica sets, and 3-node Apache Cassandra and Redis deployments.'
     - 'Built and maintained Jenkins CI/CD pipelines and automated deployment and administration tasks with Ansible, Bash and Python.'
     - 'Containerized and deployed enterprise applications with Docker and Docker Compose, including container networking, persistent storage and service troubleshooting.'
     - 'Deployed and supported application stacks built on Quarkus and Angular, with Keycloak (OIDC) authentication, Nginx reverse proxy and TLS, PostgreSQL, MariaDB, MongoDB, Apache Kafka and Cassandra.'
-    - 'Built and maintained high-availability setups: PostgreSQL clusters with Patroni and etcd, Keepalived and HAProxy for VIP-based failover, Pacemaker/Corosync/DRBD, MongoDB replica sets, and 3-node Apache Cassandra and Redis deployments.'
     - 'Managed virtualization and cloud infrastructure on Proxmox VE, VMware ESXi, Microsoft Azure and Oracle Cloud.'
     - 'Configured networking and security: MikroTik routers with IPsec site-to-site VPNs, OPNsense/pfSense firewalls, OpenVPN and VLAN segmentation.'
     - 'Administered Linux (Rocky Linux 8/9, RHEL/CentOS, Debian, Ubuntu) and Windows Server, including system hardening and offline/air-gapped and proxy-restricted environments.'
-    - 'Virtualized the application server with KVM inside a proprietary portable 4G core running on Fedora: a complete mobile network compact enough to fit in a backpack with two antennas.'
-    - 'Worked on a custom embedded Linux project (Buildroot), integrating FFmpeg to enable audio for MCX, a mission-critical push-to-talk application.'
     - 'Monitored and troubleshot systems with Zabbix, ELK, Wireshark and tcpdump, performing root-cause analysis of incidents.'
     - 'Worked on Java development tasks during a short assignment within the development team.'
+    - 'Earlier role at the company: Software Engineer.'
   tech:
     - Linux
     - Windows Server
