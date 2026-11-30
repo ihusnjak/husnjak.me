@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { parse } from 'yaml';
-import { revisionLetter, sortNewestFirst, startKey } from './chronology.ts';
+import { sortNewestFirst, startKey } from './chronology.ts';
 
 test('startKey reads months, bare years and rejects everything else', () => {
   assert.ok(startKey('Feb 2023')! > startKey('Jan 2023')!);
@@ -38,11 +38,6 @@ test('sortNewestFirst keeps unfinished placeholders at the top', () => {
   assert.equal(sorted[0].id, 'todo');
 });
 
-test('the newest entry gets the highest revision letter', () => {
-  assert.equal(revisionLetter(0, 5), 'E');
-  assert.equal(revisionLetter(4, 5), 'A');
-});
-
 // The real content files: every list must come out newest first, however the file is ordered.
 for (const file of ['experience', 'education', 'courses']) {
   test(`${file}.yaml sorts newest first from any file order`, () => {
@@ -64,5 +59,4 @@ for (const file of ['experience', 'education', 'courses']) {
 test('the Experience page sorts through sortNewestFirst', () => {
   const page = readFileSync('src/pages/experience.astro', 'utf8');
   assert.match(page, /sortNewestFirst\(/);
-  assert.match(page, /revisionLetter\(/);
 });

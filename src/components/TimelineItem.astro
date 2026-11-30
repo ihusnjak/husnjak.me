@@ -1,10 +1,8 @@
 ---
-// One job on the Experience page. Reads as a normal CV entry; the revision letter in the
-// margin (A = oldest) is the only drawing nod.
+// One job on the Experience page. Reads as a normal CV entry.
 import Field from './Field.astro';
 
 interface Props {
-  letter: string;
   role: string;
   company: string;
   location?: string;
@@ -15,51 +13,46 @@ interface Props {
   tech: string[];
 }
 
-const { letter, role, company, location, remote, start, end, highlights, tech } = Astro.props;
+const { role, company, location, remote, start, end, highlights, tech } = Astro.props;
 ---
 
-<article class="grid gap-x-s4 md:grid-cols-[var(--space-4)_1fr]">
-  <p class="font-heading text-sm text-muted md:pt-s1" aria-label={`Revision ${letter}`}>
-    <span aria-hidden="true">{letter}</span>
+<article>
+  <h3 class="text-lg">
+    <Field value={role} />
+  </h3>
+  <p class="mt-s1">
+    <Field value={company} />
+    {location && (
+      <>
+        {' · '}
+        <Field value={location} />
+      </>
+    )}
+    {remote && ' · Remote'}
   </p>
-  <div>
-    <h3 class="text-lg">
-      <Field value={role} />
-    </h3>
-    <p class="mt-s1">
-      <Field value={company} />
-      {location && (
+  <p class="mt-s1 text-muted">
+    <Field value={start} />
+    {' – '}
+    {end ? <Field value={end} /> : 'present'}
+  </p>
+  {highlights.length > 0 && (
+    <ul class="mt-s2 list-disc space-y-s1 pl-s3 marker:text-grid">
+      {highlights.map((item) => (
+        <li>
+          <Field value={item} />
+        </li>
+      ))}
+    </ul>
+  )}
+  {tech.length > 0 && (
+    <p class="mt-s2 text-muted">
+      Tools:{' '}
+      {tech.map((item, i) => (
         <>
-          {' · '}
-          <Field value={location} />
+          {i > 0 && ', '}
+          <Field value={item} />
         </>
-      )}
-      {remote && ' · Remote'}
+      ))}
     </p>
-    <p class="mt-s1 text-muted">
-      <Field value={start} />
-      {' – '}
-      {end ? <Field value={end} /> : 'present'}
-    </p>
-    {highlights.length > 0 && (
-      <ul class="mt-s2 list-disc space-y-s1 pl-s3 marker:text-grid">
-        {highlights.map((item) => (
-          <li>
-            <Field value={item} />
-          </li>
-        ))}
-      </ul>
-    )}
-    {tech.length > 0 && (
-      <p class="mt-s2 text-muted">
-        Tools:{' '}
-        {tech.map((item, i) => (
-          <>
-            {i > 0 && ', '}
-            <Field value={item} />
-          </>
-        ))}
-      </p>
-    )}
-  </div>
+  )}
 </article>

@@ -23,9 +23,3 @@ export function sortNewestFirst<T extends { start: string }>(items: readonly T[]
   const key = (item: T) => startKey(item.start) ?? Number.POSITIVE_INFINITY;
   return [...items].sort((a, b) => key(b) - key(a));
 }
-
-/** Drawing convention: the newest sheet carries the highest revision letter (A = oldest). */
-export function revisionLetter(index: number, total: number): string {
-  if (total > 26) throw new Error('Revision letters only go up to Z');
-  return String.fromCharCode(65 + total - 1 - index);
-}
