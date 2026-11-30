@@ -1,9 +1,9 @@
 export const site = {
   name: 'Ivan Husnjak',
   domain: 'husnjak.me',
-  role: 'Infrastructure and DevOps engineer',
+  role: 'Infrastructure, DevOps & Security Engineer',
   url: 'https://husnjak.me',
-  description: 'Portfolio of Ivan Husnjak, infrastructure and DevOps engineer.',
+  description: 'Portfolio of Ivan Husnjak, Infrastructure, DevOps & Security Engineer.',
   repo: 'https://github.com/ihusnjak/husnjak.me',
 } as const;
 

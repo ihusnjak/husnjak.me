@@ -1,6 +1,6 @@
 # husnjak.me — plan and status
 
-Personal portfolio for Ivan Husnjak (infrastructure / DevOps engineer). Static Astro 7 site with React islands, Tailwind v4 and TypeScript, English only, deployed later to Cloudflare Pages via GitHub Actions.
+Personal portfolio for Ivan Husnjak (Infrastructure, DevOps & Security Engineer). Static Astro 7 site with React islands, Tailwind v4 and TypeScript, English only, deployed later to Cloudflare Pages via GitHub Actions.
 Audience: recruiters and hiring managers for infra, DevOps and integration roles, including remote.
 
 Tone: calm, technical and precise, like good engineering documentation. Not a startup landing page.
