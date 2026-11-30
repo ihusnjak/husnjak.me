@@ -15,7 +15,7 @@ export const contact = {
   email: null as { user: string; domain: string } | null,
   linkedin: 'https://www.linkedin.com/in/ivan-husnjak/' as string | null, // full profile URL
   github: 'https://github.com/ihusnjak',
-  cv: null as string | null, // path under /cv/, e.g. '/cv/ivan-husnjak.pdf', once the PDF is in public/cv/
+  cv: '/cv/ivan-husnjak-cv.pdf', // path under /cv/ (file in public/cv/)
 };
 
 // Order matters: a page's position here is its sheet number in the title block.
