@@ -4,12 +4,14 @@
 interface Props {
   user: string;
   domain: string;
+  /** Link text; defaults to the address itself. */
+  label?: string;
 }
 
-const { user, domain } = Astro.props;
+const { user, domain, label } = Astro.props;
 ---
 
-<span class="email-link" data-user={user} data-domain={domain}>
+<span class="email-link" data-user={user} data-domain={domain} data-label={label}>
   <noscript>
     {user} at {domain}
   </noscript>
@@ -17,12 +19,12 @@ const { user, domain } = Astro.props;
 
 <script>
   document.querySelectorAll<HTMLElement>('.email-link').forEach((el) => {
-    const { user, domain } = el.dataset;
+    const { user, domain, label } = el.dataset;
     if (!user || !domain) return;
     const address = `${user}@${domain}`;
     const a = document.createElement('a');
     a.href = `mailto:${address}`;
-    a.textContent = address;
+    a.textContent = label ?? address;
     el.replaceChildren(a);
   });
 </script>
