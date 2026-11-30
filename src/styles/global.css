@@ -49,6 +49,7 @@
   --frame: #80908a;
   --rule: #b6c0bb;
   --redline: #c8102e;
+  --graphite-rgb: 27 31 34; /* graphite as an RGB triplet, for the typography plugin */
 }
 
 .dark {
@@ -62,6 +63,7 @@
   --frame: #6f8cb0;
   --rule: #34506f;
   --redline: #ff7a7a;
+  --graphite-rgb: 220 230 240;
 }
 
 @theme inline {
@@ -186,26 +188,53 @@
     height: 0.5em;
     background-color: var(--blueline);
   }
+}
 
-  /* Typography plugin, mapped to the tokens (works in both themes). */
-  .prose-sheet {
-    --tw-prose-body: var(--graphite);
-    --tw-prose-headings: var(--graphite);
-    --tw-prose-lead: var(--muted);
-    --tw-prose-links: var(--blueline);
-    --tw-prose-bold: var(--graphite);
-    --tw-prose-counters: var(--muted);
-    --tw-prose-bullets: var(--grid);
-    --tw-prose-hr: var(--rule);
-    --tw-prose-quotes: var(--graphite);
-    --tw-prose-quote-borders: var(--grid);
-    --tw-prose-captions: var(--muted);
-    --tw-prose-code: var(--graphite);
-    --tw-prose-pre-code: var(--graphite);
-    --tw-prose-pre-bg: color-mix(in srgb, var(--graphite) 8%, var(--sheet));
-    --tw-prose-th-borders: var(--grid);
-    --tw-prose-td-borders: var(--rule);
-  }
+/* Typography plugin, mapped to the tokens, so every .prose page follows the theme.
+   This block is deliberately outside any @layer. The plugin sets its own gray defaults on .prose
+   in the utilities layer, and layered styles beat equally specific rules in lower layers, so a
+   mapping inside @layer components lost and left the case study almost invisible in dark mode.
+   Unlayered styles win over every layer. All --tw-prose-* variables are mapped, including the
+   -invert- ones, so `prose-invert` could not bring fixed colours back either. npm run contrast
+   checks the rendered pages in both themes. */
+.prose-sheet {
+  --tw-prose-body: var(--graphite);
+  --tw-prose-headings: var(--graphite);
+  --tw-prose-lead: var(--muted);
+  --tw-prose-links: var(--blueline);
+  --tw-prose-bold: var(--graphite);
+  --tw-prose-counters: var(--muted);
+  --tw-prose-bullets: var(--grid);
+  --tw-prose-hr: var(--rule);
+  --tw-prose-quotes: var(--graphite);
+  --tw-prose-quote-borders: var(--grid);
+  --tw-prose-captions: var(--muted);
+  --tw-prose-kbd: var(--graphite);
+  --tw-prose-kbd-shadows: var(--graphite-rgb);
+  --tw-prose-code: var(--graphite);
+  --tw-prose-pre-code: var(--graphite);
+  --tw-prose-pre-bg: color-mix(in srgb, var(--graphite) 8%, var(--sheet));
+  --tw-prose-th-borders: var(--grid);
+  --tw-prose-td-borders: var(--rule);
+
+  --tw-prose-invert-body: var(--graphite);
+  --tw-prose-invert-headings: var(--graphite);
+  --tw-prose-invert-lead: var(--muted);
+  --tw-prose-invert-links: var(--blueline);
+  --tw-prose-invert-bold: var(--graphite);
+  --tw-prose-invert-counters: var(--muted);
+  --tw-prose-invert-bullets: var(--grid);
+  --tw-prose-invert-hr: var(--rule);
+  --tw-prose-invert-quotes: var(--graphite);
+  --tw-prose-invert-quote-borders: var(--grid);
+  --tw-prose-invert-captions: var(--muted);
+  --tw-prose-invert-kbd: var(--graphite);
+  --tw-prose-invert-kbd-shadows: var(--graphite-rgb);
+  --tw-prose-invert-code: var(--graphite);
+  --tw-prose-invert-pre-code: var(--graphite);
+  --tw-prose-invert-pre-bg: color-mix(in srgb, var(--graphite) 8%, var(--sheet));
+  --tw-prose-invert-th-borders: var(--grid);
+  --tw-prose-invert-td-borders: var(--rule);
 }
 
 @media (prefers-reduced-motion: reduce) {
