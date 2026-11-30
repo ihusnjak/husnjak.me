@@ -9,7 +9,7 @@ Tone: calm, technical and precise, like good engineering documentation. Not a st
 
 - [x] **PR1** — scaffold, tooling, Node via nvm (merged, #1)
 - [x] **PR2** — design system on the Home page (merged, #2)
-- [ ] **PR3** — remaining pages with placeholders (`feat/pages`)
+- [x] **PR3** — remaining pages with placeholders (merged, #4)
 - [ ] **PR4** — homelab case study (`feat/homelab-case-study`)
 
 ## Ground rules (all PRs)
@@ -155,12 +155,18 @@ src/
 
 ## PR4 — homelab case study (`feat/homelab-case-study`)
 
-- [ ] `src/content/projects/homelab.mdx` with sections: Context and goals, Architecture (diagram placeholder), Network and segmentation, Virtualisation, Automation, Security, Decisions and trade-offs, Lessons, What's next. **Every section body is `TODO(hus)`.**
-- [ ] Small MDX components as needed: `Callout`, `Figure` (astro:assets image and caption, styled as a drawing detail), `Spec` (key/value table)
-- [ ] Featured on Home and first on Projects
-- [ ] Verify: check and build, renders in both themes, prose readable on mobile
+- [x] `src/content/projects/homelab.mdx` replaces the placeholder: Context and goals, Architecture, Network and segmentation, Virtualisation, Automation, Security, Decisions and trade-offs, Lessons, What's next. Drafted from Ivan's Claude Docs doc, public-safe only; open questions stay `TODO(hus)`
+- [x] `Figure` component (outlined box plus caption) and an inline SVG topology diagram (`src/components/diagrams/HomelabTopology.astro`), theme-aware, no addresses or VLAN numbers
+- [x] Home card shows the real summary from the collection; the case study is featured and first on Projects
+- [ ] Review and merge
 
-**Notes:** none yet.
+**Notes**
+
+- **Public-safe rule.** Excluded: IPs, MACs, VM/CT IDs, node and service hostnames (only `huslab.dev` may appear), usernames, emails, account and zone IDs, token names, DDNS names, router backup names, the change log, customer names. Re-check before every edit of the page.
+- Hardware, motivation, automation (honestly: no Ansible or Terraform) and the Home Assistant / backup-server same-node limitation were supplied by Ivan; the lessons follow directly from the fixes recorded in his doc and are for him to review.
+- Still `TODO(hus)`: project date, what else runs on the cluster, reasoning behind each decision, what he would do differently, extra roadmap items.
+- `Callout` and `Spec` MDX components from the original plan were not needed and are not built.
+- The diagram labels are about 9px on a 390px screen; fine for orientation, revisit if it reads too small.
 
 ## Working notes (for a fresh session)
 
