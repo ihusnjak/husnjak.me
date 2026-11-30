@@ -47,7 +47,7 @@ Four paths show how the pieces fit together:
 - **Cluster heartbeat and backups:** these stay inside the switch and never pass through a router.
 
 <Figure
-  maxWidth="24rem"
+  narrow
   caption="Simplified topology. The agent zone reaches the internet only through the egress proxy in the DMZ, via the firewall."
 >
   <HomelabTopology />
@@ -105,7 +105,7 @@ Besides the infrastructure guests, the cluster runs a few services for the house
 - **Zigbee.** A USB Zigbee coordinator is passed through to the Home Assistant VM, which pins the VM to the one node that has the dongle. Its HA rule is therefore restricted to that node. A NIC hang once fenced that node, the VM failed over to a node without the dongle, and every Zigbee device went offline. The fix was the pinning and a NIC offload workaround (see Lessons).
 
 <Figure
-  maxWidth="24rem"
+  narrow
   caption="The Zigbee mesh: the coordinator at the centre, with three temperature and humidity sensors and one presence sensor as end devices."
 >
   <HomelabZigbee />

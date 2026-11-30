@@ -3,6 +3,19 @@
 // Purely visual: hidden from assistive tech and hidden entirely below the md breakpoint.
 const columns = ['1', '2', '3', '4', '5'];
 const rows = ['A', 'B', 'C', 'D'];
+// Tick marks at 20/40/60/80 % across and 25/50/75 % down the content area. Literal class names so
+// Tailwind generates them and no inline style attribute is needed (the CSP forbids those).
+const colTicks = [
+  'left-[calc(var(--spacing-gutter)+(100%-2*var(--spacing-gutter))*0.2)]',
+  'left-[calc(var(--spacing-gutter)+(100%-2*var(--spacing-gutter))*0.4)]',
+  'left-[calc(var(--spacing-gutter)+(100%-2*var(--spacing-gutter))*0.6)]',
+  'left-[calc(var(--spacing-gutter)+(100%-2*var(--spacing-gutter))*0.8)]',
+];
+const rowTicks = [
+  'top-[calc(var(--spacing-s7)+(100%-2*var(--spacing-s7))*0.25)]',
+  'top-[calc(var(--spacing-s7)+(100%-2*var(--spacing-s7))*0.5)]',
+  'top-[calc(var(--spacing-s7)+(100%-2*var(--spacing-s7))*0.75)]',
+];
 ---
 
 <div
@@ -19,16 +32,10 @@ const rows = ['A', 'B', 'C', 'D'];
       <span>{r}</span>
     ))}
   </div>
-  {[20, 40, 60, 80].map((p) => (
-    <span
-      class="absolute top-0 h-s1 w-px bg-frame"
-      style={`left: calc(var(--spacing-gutter) + (100% - 2 * var(--spacing-gutter)) * ${p / 100})`}
-    />
+  {colTicks.map((pos) => (
+    <span class={`absolute top-0 h-s1 w-px bg-frame ${pos}`} />
   ))}
-  {[25, 50, 75].map((p) => (
-    <span
-      class="absolute left-0 h-px w-s1 bg-frame"
-      style={`top: calc(var(--spacing-s7) + (100% - 2 * var(--spacing-s7)) * ${p / 100})`}
-    />
+  {rowTicks.map((pos) => (
+    <span class={`absolute left-0 h-px w-s1 bg-frame ${pos}`} />
   ))}
 </div>

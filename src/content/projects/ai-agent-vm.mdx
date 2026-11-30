@@ -43,7 +43,7 @@ The agent runs in a dedicated virtual machine in its own network segment behind 
 These are layers. The instructions file is guidance the model can drift from. The permissions are enforced by Claude Code. The firewall and proxy are enforced by the network and hold even against root inside the VM.
 
 <Figure
-  maxWidth="24rem"
+  narrow
   caption="Left: the agent reaches the internet only through the allow-listing proxy. Right: every change goes through a pull request, required checks and my review before it is published."
 >
   <AgentWorkflow />
