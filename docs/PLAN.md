@@ -307,6 +307,21 @@ Steps 1 to 4 are done. Order was: DNS, then the Pages project and domain, then t
 - [x] Newest-first sort and its tests kept (the unit tests now total 11; the page-uses-the-sort guard no longer checks for letters).
 - [x] The faint A to D zone letters in the page margins are unchanged.
 
+## Security headers and security.txt (`chore/security-headers`)
+
+- [x] **Headers on `/*`** in `public/_headers` (the cache rules are unchanged): `Strict-Transport-Security` (`max-age=63072000; includeSubDomains`, no preload), `Content-Security-Policy`, `Permissions-Policy` (accelerometer, autoplay, camera, display-capture, geolocation, gyroscope, magnetometer, microphone, midi, payment and usb denied), `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`.
+- [x] **CSP:** `default-src 'self'; script-src 'self' <hashes>; style-src 'self' <hashes>; img-src 'self' data:; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'`. No `unsafe-inline`. Astro's own inline scripts (island hydration) and inline style (`astro-island`), plus the theme no-flash script, are allowed by sha256 hash. The hashes change with Astro upgrades, so the `cspHashes` integration in `astro.config.mjs` computes them from the built pages and fills the two placeholders in `dist/_headers`. `build.inlineStylesheets: 'never'` keeps Astro from inlining CSS.
+- [x] **Inline `style=` attributes removed** (the CSP blocks them): the zone tick marks in `SheetFrame` use literal Tailwind classes, and `Figure` takes a `narrow` flag (24rem) instead of a `maxWidth` string; the two MDX case studies were updated.
+- [x] **`public/.well-known/security.txt`** (RFC 9116): Contact `mailto:ivan@husnjak.me`, Expires 2027-11-30, Preferred-Languages en and hr, Canonical URL.
+- [x] **Verified in headless Chrome** (a throw-away script served `dist` with the `/*` headers, not in the repo): all 8 pages at 375 and 1440px, no CSP violations and no console errors; the theme buttons switch and the choice survives a reload; the mobile menu opens; the email link is built. A deliberate inline script and style attribute were blocked, so the check can see violations.
+
+**Notes**
+
+- Cloudflare Pages applies `_headers` only on the real deployment, so check the response headers (`curl -I`) and the browser console on the preview URL after the PR builds.
+- `interest-cohort` was left out of Permissions-Policy: Chrome warns that it is no longer a known feature.
+- Anything new that needs an inline script or style (a third-party widget, a `style=` attribute) will be blocked. That is the intent; add a file or a class instead.
+- `Expires` in `security.txt` is one year ahead and must be renewed by 2027-11-30.
+
 ## Working notes (for a fresh session)
 
 - Load nvm in every command (non-interactive shells skip `~/.bashrc`): `. ~/.nvm/nvm.sh && nvm use >/dev/null && ...`. Set `NODE_USE_ENV_PROXY=1` for tools using Node's `fetch` (already in `~/.claude/settings.json`).

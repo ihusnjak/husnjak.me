@@ -1,7 +1,15 @@
 # Cloudflare Pages merges headers from every matching rule (values are joined),
 # so the catch-all comes first and /_astro/* detaches it with "!" before setting its own.
+# The CSP value stays on one line. The script and style hash placeholders are replaced at build time
+# by the sha256 hashes of the inline scripts and styles in the built pages (see cspHashes in
+# astro.config.mjs; the placeholders are double-underscore SCRIPT_HASHES and STYLE_HASHES).
 /*
   Cache-Control: public, max-age=0, must-revalidate
+  Strict-Transport-Security: max-age=63072000; includeSubDomains
+  Content-Security-Policy: default-src 'self'; script-src 'self' __SCRIPT_HASHES__; style-src 'self' __STYLE_HASHES__; img-src 'self' data:; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'
+  Permissions-Policy: accelerometer=(), autoplay=(), camera=(), display-capture=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), midi=(), payment=(), usb=()
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
 
 /_astro/*
   ! Cache-Control

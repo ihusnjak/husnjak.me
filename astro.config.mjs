@@ -1,5 +1,8 @@
 // @ts-check
 import { execSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
+import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'astro/config';
 
 import react from '@astrojs/react';
@@ -19,10 +22,60 @@ function gitShortSha() {
   }
 }
 
+// The Content-Security-Policy in public/_headers forbids inline scripts and styles except by hash.
+// Astro emits a few (island hydration, the astro-island style, our theme no-flash script) and their
+// text changes with Astro upgrades, so the hashes are computed from the built pages and written
+// into dist/_headers in place of the __SCRIPT_HASHES__ and __STYLE_HASHES__ placeholders.
+function cspHashes() {
+  return {
+    name: 'csp-hashes',
+    hooks: {
+      /** @param {{ dir: URL }} ctx */
+      'astro:build:done': ({ dir }) => {
+        const root = fileURLToPath(dir);
+        /** @type {Record<string, Set<string>>} */
+        const found = { script: new Set(), style: new Set() };
+        /** @param {string} d */
+        const walk = (d) => {
+          for (const entry of readdirSync(d, { withFileTypes: true })) {
+            const path = `${d}/${entry.name}`;
+            if (entry.isDirectory()) walk(path);
+            else if (entry.name.endsWith('.html')) {
+              const html = readFileSync(path, 'utf8');
+              for (const tag of ['script', 'style']) {
+                const inline = new RegExp(
+                  `<${tag}(?![^>]*\\ssrc=)[^>]*>([\\s\\S]*?)</${tag}>`,
+                  'g',
+                );
+                for (const m of html.matchAll(inline)) {
+                  if (!m[1].trim()) continue;
+                  found[tag].add(`'sha256-${createHash('sha256').update(m[1]).digest('base64')}'`);
+                }
+              }
+            }
+          }
+        };
+        walk(root);
+        const file = `${root}/_headers`;
+        let text = readFileSync(file, 'utf8');
+        for (const tag of ['script', 'style']) {
+          const placeholder = `__${tag.toUpperCase()}_HASHES__`;
+          if (!text.includes(placeholder)) throw new Error(`_headers has no ${placeholder}`);
+          text = text.replace(placeholder, [...found[tag]].sort().join(' '));
+        }
+        writeFileSync(file, text);
+      },
+    },
+  };
+}
+
 // https://astro.build/config
 export default defineConfig({
   site: 'https://husnjak.me',
-  integrations: [react(), mdx(), sitemap()],
+  integrations: [react(), mdx(), sitemap(), cspHashes()],
+
+  // No inline <style> blocks: the CSP allows stylesheets from 'self' only.
+  build: { inlineStylesheets: 'never' },
 
   vite: {
     plugins: [tailwindcss()],
