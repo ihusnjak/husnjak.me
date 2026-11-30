@@ -53,7 +53,7 @@ The page is a sheet of paper (`sheet`) lying on a desk (`desk`). `blueline` is t
 - The name appears once: the header shows a small `husnjak.me` wordmark and the hero carries "Ivan Husnjak" (`text-hero`, 44 to 68px fluid).
 - Sections start with a 2px blue key rule and a small square marker on the heading. A project is shown as a drawing "detail": a blue tab showing the project category ("Infrastructure", "Security") on an outlined box (`DetailCallout`).
 - Top nav is plain text links; the current page has `aria-current` and is bold, blue and underlined. On mobile it becomes the `MobileNav` disclosure.
-- Experience reads as a normal CV timeline; a small revision letter (A = oldest) in the margin is the only drawing nod.
+- Experience reads as a normal CV timeline, newest first, with no drawing marks (the margin revision letters were removed, see "Remove revision letters").
 
 **Signature: title block.** Page title, "Drawn by Ivan Husnjak", sheet n of 5, rev = real git short SHA, date = real build date, injected at build time (`__BUILD_SHA__`, `__BUILD_DATE__`).
 
@@ -141,7 +141,7 @@ src/
 ## PR3 — remaining pages with placeholders (merged, #4)
 
 - [x] `content.config.ts` with all three collections; `experience.yaml` with 2 entries made entirely of `TODO(hus)` fields; `site.ts` gets a `contact` object (email, LinkedIn and CV are `null` until supplied)
-- [x] About, Experience (CV-style timeline with margin revision letters, CV download shown as a TODO until the PDF exists), Projects index and `[slug]`, Contact, 404 ("Sheet not found", with links back)
+- [x] About, Experience (CV-style timeline, originally with margin revision letters, CV download shown as a TODO until the PDF exists), Projects index and `[slug]`, Contact, 404 ("Sheet not found", with links back)
 - [x] Placeholder project entry (`homelab.md`), marked `draft`, replaced in PR4
 - [x] Verified: check and build, prettier, contrast; in `preview` all five nav routes return 200 and `/nope/` returns the 404 page; sitemap lists the five pages; exactly one revision cloud per page; `npm run todos` lists the open placeholders
 - [x] Merged (squash) as #4
@@ -177,7 +177,7 @@ src/
 - [x] **Experience:** five positions, no customer names. Eviden title is "Security Engineer & Integration Team Lead"; the audio work is for MCX. Highlights run: team lead, Buildroot and FFmpeg for MCX, high availability, then the rest, with the KVM-on-a-partner's-4G-core line after virtualization (no partner or product names).
 - [x] **Education and courses:** two new collections sharing one credential schema, shown as sections on the Experience page (TVZ degree, electrical engineering technician, CCNA program, MATHOS bootcamp).
 - [x] **About:** skills grouped as in the CV (bio and focus came later, see Phase: content). Bio, focus and "what I'm looking for" are two options each in a code comment, not rendered; the `TODO(hus)` placeholders stay visible until Ivan picks.
-- [x] **Ordering and tests:** experience, education and courses are sorted newest first by start date in `src/lib/chronology.ts`, not by file order; the newest entry gets the highest revision letter. `npm run check` now also runs `node --test` on `src/**/*.test.ts` (8 tests: the sort, the letters, the real content files, and that the page uses the sort).
+- [x] **Ordering and tests:** experience, education and courses are sorted newest first by start date in `src/lib/chronology.ts`, not by file order. `npm run check` now also runs `node --test` on `src/**/*.test.ts` (originally 8 tests; the letter test was dropped later).
 - [x] **Plain zero in body text** (`--font-sans` only).
 - [x] Merged (squash) as #6
 
@@ -300,6 +300,12 @@ Steps 1 to 4 are done. Order was: DNS, then the Pages project and domain, then t
 **Notes**
 
 - `package.json` has no `license` field; the repo is not published to npm, so it is left out.
+
+## Remove revision letters (`fix/remove-revision-letters`)
+
+- [x] Margin letters (A to E) removed from the Experience entries; the dates already show the order. `TimelineItem` loses its `letter` prop and margin column; `revisionLetter()` and its test are deleted as dead code. Education and courses never had letters.
+- [x] Newest-first sort and its tests kept (the unit tests now total 11; the page-uses-the-sort guard no longer checks for letters).
+- [x] The faint A to D zone letters in the page margins are unchanged.
 
 ## Working notes (for a fresh session)
 

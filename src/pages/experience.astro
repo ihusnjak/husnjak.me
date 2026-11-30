@@ -4,10 +4,9 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import TimelineItem from '@/components/TimelineItem.astro';
 import CredentialItem from '@/components/CredentialItem.astro';
 import { contact } from '@/config/site';
-import { revisionLetter, sortNewestFirst } from '@/lib/chronology';
+import { sortNewestFirst } from '@/lib/chronology';
 
-// Sorted here, not by file order: newest start date first, and the newest entry carries the
-// highest revision letter (A = oldest). src/lib/chronology.test.ts guards this.
+// Sorted here, not by file order: newest start date first. src/lib/chronology.test.ts guards this.
 const byStart = <T extends { data: { start: string } }>(list: T[]) =>
   sortNewestFirst(list.map((e) => ({ ...e, start: e.data.start })));
 const entries = byStart(await getCollection('experience'));
@@ -24,9 +23,9 @@ const courses = byStart(await getCollection('courses'));
     </p>
 
     <ol class="mt-s5 space-y-s4">
-      {entries.map(({ data }, i) => (
+      {entries.map(({ data }) => (
         <li>
-          <TimelineItem letter={revisionLetter(i, entries.length)} {...data} />
+          <TimelineItem {...data} />
         </li>
       ))}
     </ol>
