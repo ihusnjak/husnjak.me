@@ -1,22 +1,91 @@
-# Newest first. Every value is a placeholder until Ivan supplies the real entry.
+# Newest first. Source: Ivan's CV. No customer names.
 # `id` is required by the file() loader. Strings starting with "TODO(hus):" render as <Todo>.
-- id: position-1
-  role: 'TODO(hus): job title'
-  company: 'TODO(hus): employer'
-  location: 'TODO(hus): city, country'
-  start: 'TODO(hus): start date'
-  end: 'TODO(hus): end date, or leave out if current'
+- id: eviden
+  role: 'Security Engineer & Integration Team Lead'
+  company: 'Eviden (formerly Atos Convergence Creators d.o.o.)'
+  location: 'Zagreb, Croatia'
+  start: 'Feb 2023'
   highlights:
-    - 'TODO(hus): what you built or operated, and the result'
+    - 'Lead the integration team since 2025: coordinate daily work, run team meetings and onboard new members; support internal and client demo environments.'
+    - 'Earlier role at the company: Software Engineer.'
+    - 'Built and maintained Jenkins CI/CD pipelines and automated deployment and administration tasks with Ansible, Bash and Python.'
+    - 'Containerized and deployed enterprise applications with Docker and Docker Compose, including container networking, persistent storage and service troubleshooting.'
+    - 'Deployed and supported application stacks built on Quarkus and Angular, with Keycloak (OIDC) authentication, Nginx reverse proxy and TLS, PostgreSQL, MariaDB, MongoDB, Apache Kafka and Cassandra.'
+    - 'Built and maintained high-availability setups: PostgreSQL clusters with Patroni and etcd, Keepalived and HAProxy for VIP-based failover, Pacemaker/Corosync/DRBD, MongoDB replica sets, and 3-node Apache Cassandra and Redis deployments.'
+    - 'Managed virtualization and cloud infrastructure on Proxmox VE, VMware ESXi, Microsoft Azure and Oracle Cloud.'
+    - 'Configured networking and security: MikroTik routers with IPsec site-to-site VPNs, OPNsense/pfSense firewalls, OpenVPN and VLAN segmentation.'
+    - 'Administered Linux (Rocky Linux 8/9, RHEL/CentOS, Debian, Ubuntu) and Windows Server, including system hardening and offline/air-gapped and proxy-restricted environments.'
+    - 'Virtualized the application server with KVM inside a proprietary portable 4G core running on Fedora: a complete mobile network compact enough to fit in a backpack with two antennas.'
+    - 'Worked on a custom embedded Linux project (Buildroot), integrating FFmpeg to enable audio for MCX, a mission-critical push-to-talk application.'
+    - 'Monitored and troubleshot systems with Zabbix, ELK, Wireshark and tcpdump, performing root-cause analysis of incidents.'
+    - 'Worked on Java development tasks during a short assignment within the development team.'
   tech:
-    - 'TODO(hus): tools and platforms used'
+    - Linux
+    - Windows Server
+    - Docker
+    - Jenkins
+    - Ansible
+    - Bash
+    - Python
+    - Proxmox VE
+    - VMware ESXi
+    - KVM
+    - Azure
+    - Oracle Cloud
+    - PostgreSQL
+    - Patroni
+    - HAProxy
+    - Keepalived
+    - Pacemaker
+    - MikroTik
+    - OPNsense
+    - IPsec
+    - Zabbix
+    - ELK
 
-- id: position-2
-  role: 'TODO(hus): job title'
-  company: 'TODO(hus): employer'
-  start: 'TODO(hus): start date'
-  end: 'TODO(hus): end date'
+- id: mono
+  role: 'Web Application Developer (Junior)'
+  company: 'Mono d.o.o.'
+  location: 'Osijek, Croatia'
+  start: 'May 2022'
+  end: 'Jul 2022'
   highlights:
-    - 'TODO(hus): what you built or operated, and the result'
+    - 'Implemented one of five core modules of a large fintech application in C# / ASP.NET with relational databases.'
+    - 'Maintained and extended a large legacy codebase as part of daily development work.'
+    - 'Developed front-end features in React.'
+    - 'Worked in an Agile team: daily stand-ups, Git-based workflow, internal Mono Talks.'
   tech:
-    - 'TODO(hus): tools and platforms used'
+    - C#
+    - ASP.NET
+    - React
+    - SQL
+    - Git
+
+- id: vage
+  role: 'Metrologist'
+  company: 'Vage d.o.o.'
+  location: 'Zagreb, Croatia'
+  start: 'May 2018'
+  end: 'Aug 2021'
+  highlights:
+    - 'Verified and calibrated measuring instruments and systems (mainly scales and grain analyzers) in laboratory and field conditions.'
+    - 'Worked in compliance with HRN EN ISO/IEC 17020 and HRN EN ISO/IEC 17025.'
+
+- id: state-office-for-metrology
+  role: 'Senior Metrologist (professional training)'
+  company: 'State Office for Metrology, Regional Unit Osijek'
+  location: 'Osijek, Croatia'
+  start: 'Jun 2015'
+  end: 'Jun 2016'
+  highlights:
+    - 'Completed metrologist training under mentorship: measurement quality assurance, uncertainty evaluation, calibration intervals and traceability, calibration certificates.'
+
+- id: euro-clan
+  role: 'Shop Manager (Tele2)'
+  company: 'Euro-clan d.o.o.'
+  location: 'Osijek, Croatia'
+  start: 'May 2008'
+  end: 'Feb 2015'
+  highlights:
+    - 'Led the store team and daily operations of a Tele2 retail store, handling sales, customer relations and customer complaints.'
+    - 'Completed the Tele2 Academy for shop managers; developed strong communication, leadership and organizational skills.'
