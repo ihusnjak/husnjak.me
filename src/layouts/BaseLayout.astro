@@ -1,0 +1,45 @@
+---
+import BaseHead from '@/components/BaseHead.astro';
+import Header from '@/components/Header.astro';
+import Footer from '@/components/Footer.astro';
+import SheetFrame from '@/components/SheetFrame.astro';
+import TitleBlock from '@/components/TitleBlock.astro';
+import { nav, normalizePath } from '@/config/site';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const { title, description } = Astro.props;
+const currentPath = Astro.url.pathname;
+const index = nav.findIndex((item) => normalizePath(item.href) === normalizePath(currentPath));
+// Pages outside the nav (e.g. 404, project pages) have no sheet number.
+const sheet = index >= 0 ? index + 1 : undefined;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <BaseHead title={title} description={description} />
+  </head>
+  <body>
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-20 focus:bg-sheet focus:px-3 focus:py-2"
+    >
+      Skip to content
+    </a>
+    <div class="mx-auto max-w-5xl md:px-6 md:py-6">
+      <div class="relative flex min-h-dvh flex-col md:min-h-[calc(100dvh-3rem)] md:border md:border-frame">
+        <SheetFrame />
+        <Header currentPath={currentPath} />
+        <main id="main" class="flex-1 px-5 py-10 md:px-16 md:py-12">
+          <slot />
+        </main>
+        <TitleBlock title={title} sheet={sheet} total={nav.length} />
+      </div>
+      <Footer />
+    </div>
+  </body>
+</html>

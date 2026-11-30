@@ -1,0 +1,95 @@
+---
+import { site } from '@/config/site';
+
+interface Props {
+  title: string;
+  sheet?: number;
+  total: number;
+}
+
+const { title, sheet, total } = Astro.props;
+
+// Real build data, injected in astro.config.mjs. Never hard-code these.
+const rev = __BUILD_SHA__;
+const date = __BUILD_DATE__;
+---
+
+<div class="titleblock">
+  <dl>
+    <div class="cell wide">
+      <dt>Title</dt>
+      <dd>{title}</dd>
+    </div>
+    <div class="cell">
+      <dt>Drawn by</dt>
+      <dd>{site.name}</dd>
+    </div>
+    <div class="cell">
+      <dt>Sheet</dt>
+      <dd>{sheet ? `${sheet} of ${total}` : `- of ${total}`}</dd>
+    </div>
+    <div class="cell">
+      <dt>Rev</dt>
+      <dd>{rev}</dd>
+    </div>
+    <div class="cell">
+      <dt>Date</dt>
+      <dd>
+        <time datetime={date}>{date}</time>
+      </dd>
+    </div>
+  </dl>
+</div>
+
+<style>
+  /* Lines are the 1px gaps of a grid sitting on a --grid background. */
+  .titleblock {
+    margin-top: 3rem;
+    animation: draw-in 0.7s ease-out;
+  }
+  dl {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    padding: 1px 0;
+    background-color: var(--grid);
+  }
+  .cell {
+    background-color: var(--sheet);
+    padding: 0.5rem 0.75rem;
+  }
+  .wide {
+    grid-column: span 2;
+  }
+  dt {
+    font-size: var(--text-sm);
+    line-height: 1.3;
+    color: var(--muted);
+  }
+  dd {
+    font-family: var(--font-heading);
+    font-size: 0.9375rem;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+  }
+
+  /* Desktop: sits in the bottom-right corner and shares its right and bottom edges with the frame. */
+  @media (min-width: 48rem) {
+    .titleblock {
+      margin: 3rem -1px -1px auto;
+      width: 22rem;
+    }
+    dl {
+      padding: 1px 0 0 1px;
+    }
+  }
+
+  @keyframes draw-in {
+    from {
+      clip-path: inset(0 100% 0 0);
+    }
+    to {
+      clip-path: inset(0);
+    }
+  }
+</style>
