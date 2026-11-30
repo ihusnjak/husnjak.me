@@ -285,11 +285,21 @@ Steps 1 to 4 are done. Order was: DNS, then the Pages project and domain, then t
 - [x] **README rewritten** as a project README: summary and link, what it is, stack, build and deploy (Cloudflare Pages builds from `main`, PR previews, CI as a required check, protected `main`), how it is developed (link to the agent VM case study), local development, design rules (points to `CLAUDE.md`) and a content note (code reusable; text, photo and CV all rights reserved). It said "deployed with GitHub Actions", which was wrong: Cloudflare Pages builds from GitHub itself. No internal addresses, hostnames or usernames.
 - [x] **Experience:** Eviden entry gets the Wazuh bullet after the Zabbix and ELK one.
 - [x] The "I review every draft before it is published." wording was already on `main` from #21; nothing to change.
-- [ ] **CV PDF.** The updated `public/cv/ivan-husnjak-cv.pdf` is not on the agent VM (the repo copy is unchanged since #11), so it is not in this branch. Ivan copies it in; then check extracted text, link annotations, metadata and raw bytes for a phone number and personal email before committing, as in the Phase: content note.
+- [x] **CV PDF** added in the follow-up branch `docs/license-cv` (see below).
 
 **Notes**
 
-- There is no `LICENSE` file. The README says the code may be reused; add a licence (for example MIT for the code) if that should be explicit. Decision for Ivan.
+- The `LICENSE` file was missing; added in the follow-up (see below).
+
+## MIT licence and CV refresh (`docs/license-cv`)
+
+- [x] **Updated CV PDF** (`public/cv/ivan-husnjak-cv.pdf`, now with the Wazuh bullet). Ivan checked it for a phone number and personal email himself; the agent did not re-run the text, link, metadata and byte check on this export.
+- [x] **MIT `LICENSE`** (Copyright 2026 Ivan Husnjak). The README says the licence covers the code only; the text, photo and CV are all rights reserved.
+- [x] **README "About"** replaces "What this is", in Ivan's wording.
+
+**Notes**
+
+- `package.json` has no `license` field; the repo is not published to npm, so it is left out.
 
 ## Working notes (for a fresh session)
 
