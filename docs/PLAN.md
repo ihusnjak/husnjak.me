@@ -30,19 +30,25 @@ An engineering drawing sheet, the as-built documentation an infra engineer produ
 
 **Palette** (checked by `npm run contrast`, which reads the tokens from `src/styles/global.css`)
 
-| token      | light (drafting film) | dark (cyanotype) | use                                 |
-| ---------- | --------------------- | ---------------- | ----------------------------------- |
-| `sheet`    | `#EEF0EE`             | `#0E1B2C`        | background                          |
-| `graphite` | `#23272A`             | `#DCE6F0`        | text                                |
-| `blueline` | `#1F4E8C`             | `#8FB8E8`        | links, focus ring, active nav       |
-| `muted`    | `#555C62`             | `#9DB0C6`        | secondary text (AA)                 |
-| `grid`     | `#7A8187`             | `#5E7590`        | non-text only: rules, borders (3:1) |
-| `frame`    | `#C5CAC8`             | `#243A55`        | decorative frame lines              |
-| `redline`  | `#C8102E`             | `#FF7A7A`        | TODO markers and the revision cloud |
+The page is a sheet of paper (`sheet`) lying on a desk (`desk`). `blueline` is the single accent: current page, section key rules and markers, primary action, "Detail" tabs.
+
+| token      | light (drafting film) | dark (cyanotype) | use                                                       |
+| ---------- | --------------------- | ---------------- | --------------------------------------------------------- |
+| `desk`     | `#C3CBC7`             | `#050C16`        | page background behind the sheet; footer sits on it       |
+| `sheet`    | `#F8F9F7`             | `#14283F`        | the paper                                                 |
+| `graphite` | `#1B1F22`             | `#DCE6F0`        | text                                                      |
+| `blueline` | `#1A4B8C`             | `#8FB8E8`        | accent: links, focus ring, rules, markers, primary action |
+| `muted`    | `#485056`             | `#A3B5CA`        | secondary text (AA, also on the desk)                     |
+| `grid`     | `#7A8187`             | `#6B84A3`        | non-text: dashed underline, bullets (3:1)                 |
+| `frame`    | `#80908A`             | `#6F8CB0`        | sheet frame, title block lines, toggle outline (3:1)      |
+| `rule`     | `#B6C0BB`             | `#34506F`        | quiet hairlines inside the sheet (decorative)             |
+| `redline`  | `#C8102E`             | `#FF7A7A`        | TODO markers and the revision cloud                       |
 
 **Layout**
 
-- Left-aligned single column. Desktop: thin low-contrast frame with decorative zone references (`aria-hidden`). Mobile (below `md`): no frame or zone marks; the title block stacks at the bottom.
+- Left-aligned single column. The sheet **fits its content** (no fixed height) and closes with a continuous border right after the title block. Desktop: framed sheet on the desk, with decorative zone references (`aria-hidden`). Mobile (below `md`): no side frame or zone marks; the title block stacks at the bottom.
+- The name appears once: the header shows a small `husnjak.me` wordmark and the hero carries "Ivan Husnjak" (`text-hero`, 44 to 68px fluid).
+- Sections start with a 2px blue key rule and a small square marker on the heading. A project is shown as a drawing "detail": a blue "Detail 1" tab on an outlined box (`DetailCallout`).
 - Top nav is plain text links; the current page has `aria-current` and is bold, blue and underlined. On mobile it becomes the `MobileNav` disclosure.
 - Experience reads as a normal CV timeline; a small revision letter (A = oldest) in the margin is the only drawing nod.
 
@@ -115,6 +121,7 @@ src/
 - [x] `Todo` and `RevisionCloud`
 - [x] Home page only, all copy `TODO(hus)`, one revision cloud
 - [x] Verified: check, build, contrast table (both themes), keyboard tab order, no theme flash, 375px layout, real SHA and date in the title block
+- [x] Review round 1 (design feedback): sheet fits content with a continuous frame, desk tone, one blue accent, name once, compact toggle, "Selected work" as a detail callout
 - [ ] Review and merge
 
 **Notes (differed from the plan)**
@@ -122,6 +129,9 @@ src/
 - **New `muted` token.** The plan used `grid` for muted text, but `#7A8187` is only 3.45:1 on the light sheet (AA text needs 4.5:1). `grid` is now limited to non-text uses; `muted` carries secondary text.
 - **Nav links 404 until PR3.** The nav lists all five pages, but only Home exists in PR2.
 - The title block wipes in (a `clip-path` reveal) instead of drawing individual lines.
+- **Review round 1 changed the design after the first push:** the original full-viewport frame, grey-on-grey tones, duplicated name and default-looking toggle were replaced (see Layout and Palette above). New tokens `desk` and `rule`; frame and line contrast raised. The title block's right and bottom edges are now the frame's own border, because overlapping it with a -1px margin broke the border.
+- The compact toggle buttons are 24.4px tall to meet WCAG 2.2 target size (2.5.8).
+- Self-critique against the frontend-design skill: no AI-default tells found (no cream/serif/terracotta, no acid accent, no card kit, gradients, shadows or ALL-CAPS eyebrows). Open points: several blue elements compete (role line, CTA, rule, marker, tab); the dark theme (navy plus pale blue) is the closest to a generic dev dark mode.
 - `Todo.astro` is marked `prettier-ignore` so Prettier doesn't add whitespace inside the underlined span.
 - Verified with headless Chrome from a Docker Hub image (screenshots plus a DevTools-protocol script for the toggle, mobile menu and tab order). The scripts are not in the repo. Lighthouse and a real phone are not done yet.
 
