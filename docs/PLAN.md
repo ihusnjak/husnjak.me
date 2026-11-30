@@ -31,7 +31,7 @@ An engineering drawing sheet, the as-built documentation an infra engineer produ
 - B612 (400/700) for headings, nav and the title block. Atkinson Hyperlegible Next (variable) for body: 18px, line-height 1.6, measure at most 72ch.
 - Scale about 1.25 (18 / 22.5 / 28 / 35 / 44). Sentence case. No ALL-CAPS or mono labels; mono only for real code.
 
-**Palette** (checked by `npm run contrast`, which reads the tokens from `src/styles/global.css`)
+**Palette** (checked by `npm run contrast`: first the token pairs read from `src/styles/global.css`, then every text node of every built page against its real background, in both themes at 1280 and 375px)
 
 The page is a sheet of paper (`sheet`) lying on a desk (`desk`). `blueline` is the single accent: current page, section key rules and markers, primary action, "Detail" tabs.
 
@@ -78,7 +78,7 @@ The page is a sheet of paper (`sheet`) lying on a desk (`desk`). `blueline` is t
 ```
 .nvmrc  CLAUDE.md  astro.config.mjs  tsconfig.json  package.json  .prettierrc
 docs/PLAN.md
-scripts/contrast.mjs
+scripts/contrast.mjs  scripts/contrast-pages.mjs
 public/  favicon.svg  robots.txt  cv/   (Ivan adds the CV PDF)
 src/
   env.d.ts                      # __BUILD_SHA__, __BUILD_DATE__
@@ -193,7 +193,7 @@ Only Ivan can supply these. `npm run todos` lists the open ones. Each is a small
 
 - [x] **Bio.** Three paragraphs on About, in Ivan's own words (#10). The drafted options are removed.
 - [x] **Focus and "what I'm looking for".** "What I work on" is a five-item list; the looking-for line is the last bio paragraph, so that section is gone (#10).
-- [ ] **Public contact email.** Set `contact.email` in `src/config/site.ts` as `{ user, domain }`; `EmailLink` assembles the link in the browser so the full address is never in the HTML. Use a dedicated address, not the personal one; see email routing in the deploy phase.
+- [x] **Public contact email.** `contact.email` is `{ user: 'ivan', domain: 'husnjak.me' }`; `EmailLink` assembles the link in the browser so the full address is never in the HTML. **The link goes live before it works:** mail to it bounces until Email Routing is set up (deploy phase, step 4).
 - [x] **CV PDF without the phone number.** `public/cv/ivan-husnjak-cv.pdf` is a web version (two pages, LibreOffice export): header is location, site and LinkedIn only. Checked before committing: extracted text, link annotations, metadata and raw bytes have no phone number or email. `contact.cv` is set and the Experience page links it (the TODO branch is gone). Re-run that check on every new export.
 - [x] **LinkedIn URL** (`contact.linkedin`).
 - [ ] **Homelab project date** (`date` in `homelab.mdx`), plus the other open items in that case study: what else runs on the cluster, the reasoning behind each decision, what he would do differently, extra roadmap items. Lessons need his review.
@@ -206,13 +206,25 @@ Do after the content phase, or in parallel with it. Order matters: DNS first, th
 1. [ ] **Move `husnjak.me` DNS to Cloudflare.** Add the zone, copy any existing records, change the nameservers at the registrar, wait for the zone to go active. Lower the TTL beforehand.
 2. [ ] **CI check on pull requests** (`.github/workflows/ci.yml`): Node from `.nvmrc`, `npm ci`, `npm run check` (types and tests), `npm run build`. Then set it as a **required status check** on `main` in the branch protection rules, so a failing PR can't be merged.
 3. [ ] **Cloudflare Pages via GitHub Actions on push to `main`** (`deploy.yml`): build, then publish `dist` with Wrangler. Secrets (`CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`) live in GitHub Actions secrets only, with a token scoped to Pages edit. Add the custom domain `husnjak.me` (and decide on `www`).
-4. [ ] **Email routing** (Cloudflare Email Routing) for a contact address such as `hello@husnjak.me`, forwarding to Ivan's own mailbox. Needs MX and SPF records, and a verified destination. Then put the address in `contact.email`.
+4. [ ] **Email routing** (Cloudflare Email Routing) for `ivan@husnjak.me` (already set in `contact.email`), forwarding to Ivan's own mailbox. Needs MX and SPF records, and a verified destination. Then put the address in `contact.email`.
 5. [ ] **Check the live site:** HTTPS, the 404 page, sitemap and `robots.txt` on the real domain, title-block SHA matches the deployed commit, Lighthouse once Chrome is available.
 
 **Open points**
 
 - The VM's proxy allow-list has no Cloudflare domains yet. Wrangler and any Cloudflare API calls from here need `.cloudflare.com` and `.workers.dev` (or similar) added by Ivan; the Actions runners don't use the proxy.
 - The Cloudflare dashboard steps (zone, nameservers, Email Routing, token creation) are done by Ivan; Claude writes the workflows.
+
+## Dark-mode prose fix and page contrast check (`fix/dark-prose`)
+
+- [x] The case study's headings, body, bold and list markers were nearly invisible in dark mode (about 1.2:1 and 1.5:1). Cause: the typography plugin sets its gray `--tw-prose-*` defaults on `.prose` in the **utilities** layer, so our mapping inside `@layer components` lost regardless of selector specificity. The mapping is now unlayered (it beats every layer) and covers all `--tw-prose-*` variables, including the `-invert-` ones.
+- [x] `scripts/contrast-pages.mjs` (run by `npm run contrast`): serves `dist/`, drives headless Chrome (Docker) over the DevTools protocol, and checks every visible text node on every built page in light and dark at 1280 and 375px. 1806 nodes pass. With the old CSS it fails on the case study (1.19:1 and 1.45:1 in dark).
+- [x] `contact.email` set to `ivan@husnjak.me` (parts only).
+
+**Notes**
+
+- The first attempt (a more specific selector, `.prose.prose-sheet`) did not work because of the layer order. The comment in `global.css` explains why the block must stay outside `@layer`.
+- The page check needs Docker, so it is not part of `npm run check`. Add it to the CI check when CI exists (the runner has Docker).
+- SVG text (the topology diagram) is checked against the filled shapes behind it; text in `aria-hidden` elements (zone references) is skipped. Non-text contrast (frame lines) is only checked at token level.
 
 ## Working notes (for a fresh session)
 
@@ -225,7 +237,7 @@ Do after the content phase, or in parallel with it. Order matters: DNS first, th
 
 ## Verification (every PR)
 
-- `npm run check` and `npm run build` clean; `npx prettier --check .`; `npm run contrast`.
+- `npm run check` and `npm run build` clean; `npx prettier --check .`; `npm run contrast` (needs Docker for headless Chrome; builds `dist/` if missing, so rebuild first after changing styles).
 - From PR2 on: `npm run preview` and curl each route for 200; manual keyboard, theme and 375px check.
 - Once Chrome is available: Lighthouse, target 95 or more in every category.
 
