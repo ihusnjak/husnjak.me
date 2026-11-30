@@ -14,7 +14,7 @@ Static portfolio for an infrastructure / DevOps engineer. Audience: recruiters a
 ## Commands
 
 - npm run dev / build / preview
-- npm run check — astro check (types + content schemas)
+- npm run check — astro check (types + content schemas), then the unit tests (`npm test`, Node's built-in runner on `src/**/*.test.ts`)
 - npm run format — prettier --write .
 - npm run todos — list open TODO(hus) placeholders
 
