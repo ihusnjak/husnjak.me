@@ -3,7 +3,11 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import Todo from '@/components/Todo.astro';
 import RevisionCloud from '@/components/RevisionCloud.astro';
 import DetailCallout from '@/components/DetailCallout.astro';
+import Field from '@/components/Field.astro';
+import { getEntry } from 'astro:content';
 import { site } from '@/config/site';
+
+const homelab = await getEntry('projects', 'homelab');
 ---
 
 <BaseLayout title="Home">
@@ -41,7 +45,11 @@ import { site } from '@/config/site';
           href="/projects/homelab/"
           linkText="Read the case study"
         >
-          <Todo>one-line summary of your homelab case study</Todo>
+          <Field
+            value={
+              homelab?.data.summary ?? 'TODO(hus): one-line summary of your homelab case study'
+            }
+          />
         </DetailCallout>
       </div>
     </section>
