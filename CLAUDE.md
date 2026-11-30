@@ -1,6 +1,6 @@
 # husnjak.me — personal portfolio
 
-Static portfolio for an infrastructure / DevOps engineer. Audience: recruiters and hiring managers. English only.
+Static portfolio for an Infrastructure, DevOps & Security Engineer. Audience: recruiters and hiring managers. English only.
 
 ## Stack
 
