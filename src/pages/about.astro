@@ -2,6 +2,32 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Todo from '@/components/Todo.astro';
 import RevisionCloud from '@/components/RevisionCloud.astro';
+
+// Source: Ivan's CV. Grouped the way the CV groups them.
+const skills = [
+  ['Programming', 'C# / .NET (ASP.NET), Java, JavaScript, Python, Bash, SQL'],
+  ['Front-end', 'React, Angular application environments, HTML, CSS'],
+  [
+    'Databases and middleware',
+    'PostgreSQL (Patroni/etcd HA clusters), MariaDB/MySQL, Microsoft SQL Server, MongoDB (replica sets), Redis, Apache Kafka, Apache Cassandra, Keycloak (OIDC), Quarkus-based services',
+  ],
+  [
+    'DevOps and cloud',
+    'Docker, Docker Compose, Jenkins CI/CD, Ansible, Git, Postman, Microsoft Azure, Oracle Cloud, Proxmox VE, VMware ESXi',
+  ],
+  [
+    'Linux and systems',
+    'Rocky Linux, RHEL/CentOS, Fedora, Debian, Ubuntu, Windows Server, KVM, embedded Linux (Buildroot), FFmpeg; high availability with Patroni, etcd, Keepalived, HAProxy, Pacemaker, Corosync, DRBD',
+  ],
+  [
+    'Networking and security',
+    'Cisco routing and switching (CCNA program), MikroTik RouterOS, VLAN/802.1Q, routing, NAT, OPNsense, pfSense, OpenVPN, IPsec site-to-site, Nginx reverse proxy, TLS',
+  ],
+  [
+    'Monitoring and troubleshooting',
+    'Zabbix, ELK/Elasticsearch, Wireshark, tcpdump, log analysis, root-cause analysis',
+  ],
+];
 ---
 
 <BaseLayout title="About" description="About Ivan Husnjak, infrastructure and DevOps engineer.">
@@ -29,11 +55,14 @@ import RevisionCloud from '@/components/RevisionCloud.astro';
       <h2 id="skills" class="section-title text-xl">
         Skills and tools
       </h2>
-      <p class="mt-4">
-        <Todo>
-          the skills and tools you want recruiters to see, grouped the way you think of them
-        </Todo>
-      </p>
+      <dl class="mt-4 space-y-4">
+        {skills.map(([group, items]) => (
+          <div>
+            <dt class="font-heading font-bold">{group}</dt>
+            <dd>{items}</dd>
+          </div>
+        ))}
+      </dl>
     </section>
 
     <section class="section mt-12" aria-labelledby="looking-for">
