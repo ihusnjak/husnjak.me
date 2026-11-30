@@ -6,34 +6,43 @@
 
 /*
  * "As-built" design tokens. Light = drafting film, dark = cyanotype.
- * Every text/background pair is checked by `node scripts/contrast.mjs`:
- *   graphite, blueline, muted, redline  -> text (>= 4.5:1 on sheet)
- *   grid, blueline                      -> non-text: rules, focus ring (>= 3:1 on sheet)
- *   frame                               -> decorative only (drawing frame lines)
+ * The page is a sheet of paper (--sheet) lying on a desk (--desk).
+ * Every pair below is checked by `node scripts/contrast.mjs`:
+ *   graphite, blueline, muted, redline  -> text (>= 4.5:1 on sheet; muted and blueline also on desk)
+ *   grid, frame, blueline               -> non-text: borders, frame, focus ring (>= 3:1 on sheet)
+ *   sheet vs desk                       -> the paper must read as paper
+ *   rule                                -> quiet hairlines inside the sheet (decorative)
+ * blueline is the single accent: current page, section rules and markers, primary action.
  */
 :root {
   color-scheme: light;
-  --sheet: #eef0ee;
-  --graphite: #23272a;
-  --blueline: #1f4e8c;
-  --muted: #555c62;
+  --desk: #c3cbc7;
+  --sheet: #f8f9f7;
+  --graphite: #1b1f22;
+  --blueline: #1a4b8c;
+  --muted: #485056;
   --grid: #7a8187;
-  --frame: #c5cac8;
+  --frame: #80908a;
+  --rule: #b6c0bb;
   --redline: #c8102e;
 }
 
 .dark {
   color-scheme: dark;
-  --sheet: #0e1b2c;
+  --desk: #050c16;
+  --sheet: #14283f;
   --graphite: #dce6f0;
   --blueline: #8fb8e8;
-  --muted: #9db0c6;
-  --grid: #5e7590;
-  --frame: #243a55;
+  --muted: #a3b5ca;
+  --grid: #6b84a3;
+  --frame: #6f8cb0;
+  --rule: #34506f;
   --redline: #ff7a7a;
 }
 
 @theme inline {
+  --color-desk: var(--desk);
+  --color-rule: var(--rule);
   --color-sheet: var(--sheet);
   --color-graphite: var(--graphite);
   --color-blueline: var(--blueline);
@@ -52,13 +61,16 @@
   --text-xl: 1.75rem;
   --text-2xl: 2.1875rem;
   --text-3xl: 2.75rem;
+  /* Hero name: a deliberate jump from the 18px body, fluid between 44px and 68px. */
+  --text-hero: clamp(2.75rem, 1.6rem + 4.4vw, 4.25rem);
+  --text-hero--line-height: 1.02;
 
   --container-measure: 72ch;
 }
 
 @layer base {
   html {
-    background-color: var(--sheet);
+    background-color: var(--desk);
     color: var(--graphite);
     font-family: var(--font-sans);
     font-size: 100%;
@@ -106,23 +118,48 @@
 @layer components {
   /* Theme toggle: pressed state follows <html data-theme>, which is set before first paint,
      so it is correct even before the React island hydrates. */
+  .theme-group {
+    display: inline-flex;
+    border: 1px solid var(--frame);
+  }
   .theme-btn {
-    border: 1px solid var(--grid);
-    padding: 0.125rem 0.625rem;
-    font-size: var(--text-sm);
+    padding: 0.3125rem 0.5rem;
+    font-family: var(--font-heading);
+    font-size: 0.75rem;
+    line-height: 1.2;
     color: var(--graphite);
     background: transparent;
     cursor: pointer;
   }
   .theme-btn + .theme-btn {
-    margin-left: -1px;
+    border-left: 1px solid var(--frame);
+  }
+  .theme-btn:hover {
+    background-color: color-mix(in srgb, var(--blueline) 12%, transparent);
   }
   html[data-theme='light'] .theme-btn[data-value='light'],
   html[data-theme='dark'] .theme-btn[data-value='dark'],
   html[data-theme='system'] .theme-btn[data-value='system'] {
-    background-color: var(--graphite);
-    border-color: var(--graphite);
+    background-color: var(--blueline);
     color: var(--sheet);
+  }
+
+  /* Section: a 2px blue key rule above the heading, plus a small square marker on the heading. */
+  .section {
+    border-top: 2px solid var(--blueline);
+    padding-top: 1.25rem;
+  }
+  .section-title {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+  }
+  .section-title::before {
+    content: '';
+    flex: none;
+    width: 0.5em;
+    height: 0.5em;
+    background-color: var(--blueline);
   }
 
   /* Typography plugin, mapped to the tokens (works in both themes). */
@@ -134,7 +171,7 @@
     --tw-prose-bold: var(--graphite);
     --tw-prose-counters: var(--muted);
     --tw-prose-bullets: var(--grid);
-    --tw-prose-hr: var(--frame);
+    --tw-prose-hr: var(--rule);
     --tw-prose-quotes: var(--graphite);
     --tw-prose-quote-borders: var(--grid);
     --tw-prose-captions: var(--muted);
@@ -142,7 +179,7 @@
     --tw-prose-pre-code: var(--graphite);
     --tw-prose-pre-bg: color-mix(in srgb, var(--graphite) 8%, var(--sheet));
     --tw-prose-th-borders: var(--grid);
-    --tw-prose-td-borders: var(--frame);
+    --tw-prose-td-borders: var(--rule);
   }
 }
 

@@ -35,8 +35,13 @@ const pairs = [
   ['redline', 'sheet', 4.5, 'TODO text'],
   ['sheet', 'graphite', 4.5, 'pressed theme button text'],
   ['sheet', 'blueline', 4.5, 'text selection'],
-  ['grid', 'sheet', 3, 'non-text: rules, dashed underline, button borders'],
-  ['blueline', 'sheet', 3, 'non-text: focus ring'],
+  ['muted', 'desk', 4.5, 'footer text on the desk'],
+  ['blueline', 'desk', 4.5, 'footer link on the desk'],
+  ['grid', 'sheet', 3, 'non-text: dashed underline, bullets'],
+  ['frame', 'sheet', 3, 'non-text: sheet frame, title block lines, toggle outline'],
+  ['blueline', 'sheet', 3, 'non-text: focus ring, section rules'],
+  ['sheet', 'desk', 1.25, 'the sheet must read as paper on the desk'],
+  ['frame', 'desk', 1.5, 'the frame must stay visible against the desk'],
 ];
 
 let failed = false;
