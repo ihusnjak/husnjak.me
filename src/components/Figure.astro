@@ -9,7 +9,7 @@ interface Props {
   maxWidth?: string;
 }
 
-const { caption, maxWidth = '34rem' } = Astro.props;
+const { caption, maxWidth = 'var(--measure)' } = Astro.props;
 ---
 
 <figure class="figure not-prose" style={`max-width: ${maxWidth}`}>
@@ -21,17 +21,17 @@ const { caption, maxWidth = '34rem' } = Astro.props;
 
 <style>
   .figure {
-    margin: 2rem 0;
+    margin: var(--space-4) 0;
   }
   /* A drawing that cannot shrink further scrolls inside its frame instead of overflowing the sheet. */
   .figure-body {
     border: 1px solid var(--frame);
     overflow-x: auto;
-    padding: 0.75rem;
+    padding: var(--space-2);
   }
   @media (min-width: 600px) {
     .figure-body {
-      padding: 1rem;
+      padding: var(--space-2);
     }
   }
   .figure-body :global(svg),
@@ -41,7 +41,7 @@ const { caption, maxWidth = '34rem' } = Astro.props;
     height: auto;
   }
   .figure-caption {
-    margin-top: 0.5rem;
+    margin-top: var(--space-1);
     color: var(--muted);
     font-size: var(--text-sm);
     line-height: 1.5;

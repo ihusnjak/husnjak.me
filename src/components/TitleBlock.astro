@@ -45,7 +45,7 @@ const date = __BUILD_DATE__;
   /* Lines are the 1px gaps of a grid sitting on a --frame background, so they match the sheet
      frame exactly. Only the top edge is drawn here (the sheet border closes the bottom). */
   .titleblock {
-    margin-top: 3rem;
+    margin-top: var(--space-6);
     animation: draw-in 0.7s ease-out;
   }
   dl {
@@ -57,7 +57,7 @@ const date = __BUILD_DATE__;
   }
   .cell {
     background-color: var(--sheet);
-    padding: 0.5rem 0.75rem;
+    padding: var(--space-1) var(--space-2);
   }
   .wide {
     grid-column: span 2;
@@ -78,8 +78,8 @@ const date = __BUILD_DATE__;
      frame's own border (no overlap, so the frame stays continuous); only top and left are drawn here. */
   @media (min-width: 48rem) {
     .titleblock {
-      margin: 3rem 0 0 auto;
-      width: 22rem;
+      margin: var(--space-6) 0 0 auto;
+      width: var(--titleblock-width);
     }
     dl {
       padding: 1px 0 0 1px;

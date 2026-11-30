@@ -16,11 +16,11 @@ const projects = (
 ---
 
 <BaseLayout title="Projects" description="Selected projects by Ivan Husnjak.">
-  <div class="max-w-measure">
+  <div>
     <h1 class="text-3xl">Projects</h1>
 
     {projects.length > 0 ? (
-      <ul class="mt-8 space-y-8">
+      <ul class:list={['mt-s4 grid gap-s3', projects.length > 1 && 'md:grid-cols-2']}>
         {projects.map((project, i) => (
           <li>
             <ProjectCard
@@ -33,7 +33,7 @@ const projects = (
         ))}
       </ul>
     ) : (
-      <div class="mt-8">
+      <div class="mt-s4">
         <RevisionCloud>
           <p>
             <Todo>no published projects yet. The homelab case study arrives in the next step</Todo>

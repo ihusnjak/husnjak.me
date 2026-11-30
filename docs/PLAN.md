@@ -254,6 +254,14 @@ Steps 1 to 4 are done. Order was: DNS, then the Pages project and domain, then t
 - The lesson's wording ("hardware passed through to a VM ties it to one host...") is my summary of the facts supplied; Ivan should read it.
 - The public-safe rule still applies: no hostnames, addresses, device names or room names beyond the generic ones above. The roadmap now has three items (second backup copy, agent VM in the weekly backup, tighter allow-list).
 
+## Layout pass (`feat/standard-footer`)
+
+- [x] Layout rules written into CLAUDE.md ("Layout and spacing"); tokens in global.css (`--space-1..7`, `--gutter`, `--sheet-max`, `--measure`, breakpoints); every margin, padding, gap and width in components and pages uses them.
+- [x] `npm run visual` (playwright-core over CDP to the Docker Chrome): 56 screenshots plus edge, 8px-scale, measure and overflow assertions; runs in CI after the build.
+- [x] Hero: text left, photo right on the content's right edge; bio now follows the role line instead of the photo's height. Portrait loses its "Detail" tab (thin frame stays).
+- Notes: gutter is 48px at 768 and 64px from 1440, not 64 everywhere, because the header overflowed at 768. The header also keeps the Menu button until 1024 (`lg`, the one extra breakpoint). `contrast-pages.mjs` still has its own copy of the server/Chrome helpers; sharing them is a later cleanup. Chrome in Docker needs `--shm-size=1g` or tall full-page captures fail.
+- [ ] TODO(hus): review the new layout on a real phone and a 1920 monitor.
+
 ## Working notes (for a fresh session)
 
 - Load nvm in every command (non-interactive shells skip `~/.bashrc`): `. ~/.nvm/nvm.sh && nvm use >/dev/null && ...`. Set `NODE_USE_ENV_PROXY=1` for tools using Node's `fetch` (already in `~/.claude/settings.json`).

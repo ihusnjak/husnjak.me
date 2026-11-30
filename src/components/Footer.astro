@@ -5,12 +5,12 @@ import { contact, site } from '@/config/site';
 const year = new Date().getFullYear();
 ---
 
-<footer class="flex flex-col gap-2 px-5 py-6 text-sm text-muted md:flex-row md:items-baseline md:justify-between md:px-2">
+<footer class="flex flex-col gap-s1 px-gutter py-s3 text-sm text-muted md:flex-row md:items-baseline md:justify-between md:px-[calc(var(--spacing-gutter)+1px)]">
   <p>
     © {year} {site.name}
   </p>
   <nav aria-label="Footer">
-    <ul class="flex flex-wrap gap-x-5 gap-y-1">
+    <ul class="flex flex-wrap gap-x-s3 gap-y-s1">
       {contact.email && (
         <li>
           <EmailLink user={contact.email.user} domain={contact.email.domain} label="Email" />

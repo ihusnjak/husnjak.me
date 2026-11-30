@@ -33,12 +33,12 @@ const skills = [
   title="About"
   description="About Ivan Husnjak, Infrastructure, DevOps & Security Engineer."
 >
-  <div class="max-w-measure">
+  <div>
     <h1 class="text-3xl">About</h1>
 
-    <div class="mt-8 flex flex-col gap-6 md:flex-row md:items-start md:gap-8">
+    <div class="mt-s4 flex flex-col gap-s3 md:flex-row md:items-start md:gap-s4">
       <div class="min-w-0 md:flex-1">
-        <div class="space-y-4">
+        <div class="space-y-s2">
           <p>
             I started out running a Tele2 retail store, then spent several years as a metrologist,
             calibrating measuring instruments to ISO/IEC 17025. In 2022 I moved into software, and
@@ -62,11 +62,11 @@ const skills = [
       </div>
     </div>
 
-    <section class="section mt-12" aria-labelledby="working-on">
+    <section class="section mt-s6" aria-labelledby="working-on">
       <h2 id="working-on" class="section-title text-xl">
         What I work on
       </h2>
-      <ul class="mt-4 list-disc space-y-2 pl-5 marker:text-grid">
+      <ul class="mt-s2 list-disc space-y-s1 pl-s3 marker:text-grid">
         <li>
           Linux platforms for mission-critical communications: servers and VMs on Proxmox, VMware
           and KVM, from installation to hardening, including offline and proxy-restricted
@@ -88,11 +88,11 @@ const skills = [
       </ul>
     </section>
 
-    <section class="section mt-12" aria-labelledby="skills">
+    <section class="section mt-s6" aria-labelledby="skills">
       <h2 id="skills" class="section-title text-xl">
         Skills and tools
       </h2>
-      <dl class="mt-4 space-y-4">
+      <dl class="mt-s2 space-y-s2">
         {skills.map(([group, items]) => (
           <div>
             <dt class="font-heading font-bold">{group}</dt>

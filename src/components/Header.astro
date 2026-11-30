@@ -11,14 +11,14 @@ const { currentPath } = Astro.props;
 const items = nav.map(({ label, href }) => ({ label, href }));
 ---
 
-<header class="relative flex items-center justify-between gap-4 px-5 py-4 md:px-16 md:pt-10 md:pb-6">
+<header class="relative flex items-center justify-between gap-s2 px-gutter py-s2 md:pt-s5 md:pb-s3">
   <a href="/" class="font-heading text-base font-bold text-graphite no-underline">
     {site.domain}
   </a>
 
-  <div class="hidden items-center gap-8 md:flex">
+  <div class="hidden items-center gap-s4 lg:flex">
     <nav aria-label="Main">
-      <ul class="flex gap-6">
+      <ul class="flex gap-s3">
         {nav.map(({ label, href }) => {
           const active = normalizePath(currentPath) === normalizePath(href);
           return (

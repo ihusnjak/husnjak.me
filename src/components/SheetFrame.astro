@@ -9,26 +9,26 @@ const rows = ['A', 'B', 'C', 'D'];
   aria-hidden="true"
   class="pointer-events-none absolute inset-0 hidden text-grid select-none md:block"
 >
-  <div class="absolute inset-x-16 top-2 flex justify-around font-heading text-[11px]">
+  <div class="absolute inset-x-gutter top-s1 flex justify-around font-heading text-[11px]">
     {columns.map((c) => (
       <span>{c}</span>
     ))}
   </div>
-  <div class="absolute inset-y-24 left-3 flex flex-col justify-around font-heading text-[11px]">
+  <div class="absolute inset-y-s7 left-s2 flex flex-col justify-around font-heading text-[11px]">
     {rows.map((r) => (
       <span>{r}</span>
     ))}
   </div>
   {[20, 40, 60, 80].map((p) => (
     <span
-      class="absolute top-0 h-2 w-px bg-frame"
-      style={`left: calc(4rem + (100% - 8rem) * ${p / 100})`}
+      class="absolute top-0 h-s1 w-px bg-frame"
+      style={`left: calc(var(--spacing-gutter) + (100% - 2 * var(--spacing-gutter)) * ${p / 100})`}
     />
   ))}
   {[25, 50, 75].map((p) => (
     <span
-      class="absolute left-0 h-px w-2 bg-frame"
-      style={`top: calc(6rem + (100% - 12rem) * ${p / 100})`}
+      class="absolute left-0 h-px w-s1 bg-frame"
+      style={`top: calc(var(--spacing-s7) + (100% - 2 * var(--spacing-s7)) * ${p / 100})`}
     />
   ))}
 </div>
