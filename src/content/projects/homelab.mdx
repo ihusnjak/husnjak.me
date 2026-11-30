@@ -21,9 +21,9 @@ featured: true
 draft: false
 ---
 
-import Todo from '@/components/Todo.astro';
 import Figure from '@/components/Figure.astro';
 import HomelabTopology from '@/components/diagrams/HomelabTopology.astro';
+import HomelabZigbee from '@/components/diagrams/HomelabZigbee.astro';
 
 ## Context and goals
 
@@ -80,7 +80,7 @@ High availability is built on ZFS replication, not shared storage:
 
 - Each protected guest replicates to a partner node every 15 minutes, sending only changed blocks.
 - A node that stops answering is fenced by its watchdog, which guarantees the guest is never running twice. The HA manager then starts it on the node that holds the replica.
-- Affinity rules limit each guest to the nodes that have its disks. No rule is strict, so guests stay put and move only when their node fails.
+- Affinity rules limit each guest to the nodes that have its disks. No rule is strict, so guests stay put and move only when their node fails. The one exception is the Home Assistant VM, which is restricted to a single node (see Workloads).
 
 I tested it on a throwaway VM rather than assume it works:
 
@@ -94,10 +94,20 @@ The failover took longer than the usual two minutes because the cut-off node was
 
 Two practical rules came out of testing: never use a graceful shutdown to test failover (it is handled as a clean stop, not a failure), and keep ISO images off replicated guests, because an ISO on node-local storage blocks migration.
 
-<Todo>
-  what runs on the cluster beyond the infrastructure guests, if you want to list it (media server
-  and home automation are in your notes)
-</Todo>
+## Workloads
+
+Besides the infrastructure guests, the cluster runs a few services for the household:
+
+- **Jellyfin**, a media server for the household.
+- **Home Assistant**, in a VM: a smart plug, a camera, temperature and humidity sensors and a presence sensor, shown on dashboards and used in automations.
+- **Zigbee.** A USB Zigbee coordinator is passed through to the Home Assistant VM, which pins the VM to the one node that has the dongle. Its HA rule is therefore restricted to that node. A NIC hang once fenced that node, the VM failed over to a node without the dongle, and every Zigbee device went offline. The fix was the pinning and a NIC offload workaround (see Lessons).
+
+<Figure
+  maxWidth="24rem"
+  caption="The Zigbee mesh: the coordinator at the centre, with three temperature and humidity sensors and one presence sensor as end devices."
+>
+  <HomelabZigbee />
+</Figure>
 
 ## Automation
 
@@ -172,14 +182,8 @@ This site was built inside that VM.
 
 Known limits, stated plainly:
 
-- **Upload speed.** The DSL line uploads at roughly 1.4 Mbit/s, so remote access works but is slow, and the first page load over the VPN takes a while.
 - **One copy of the backups,** on one disk. A second copy and a scheduled verify job are not done yet.
 - **Tailnet access to the lab depends on three guests being up** (firewall, Headscale, subnet router). WireGuard is the fallback when any of them is down.
-
-<Todo>
-  check my wording of each "why" against your actual reasoning; the notes record the decisions but
-  not always the alternatives you rejected
-</Todo>
 
 ## Lessons
 
@@ -191,7 +195,11 @@ Problems I hit and how each was solved:
 - **A firewall rule I had not written yet.** The first join of the subnet router hung because the router had no rule from management to the DMZ. The symptoms were a hung join and a timed-out health check; the cause was a missing forward rule. **Lesson:** under default-deny every new flow needs its own explicit rule, and a timeout is what a missing rule looks like.
 - **A service in a container that would not start.** The backup server's web proxy failed on boot inside an unprivileged container. Two changes fixed it: enabling nesting, which the container's systemd expects, and a systemd drop-in that recreates its runtime directory with the right owner. **Lesson:** an unprivileged container needs the feature flags and file ownership its init system expects, and they have to be set explicitly.
 
-<Todo>what you would do differently if you started again</Todo>
+- **A Zigbee dongle that pinned a VM.** A NIC hang fenced the node that ran Home Assistant. The HA manager started the VM on a node without the Zigbee dongle, so every Zigbee device went offline. The fix was to pin the VM to the node with the dongle, restricting its HA rule to that node, and to apply a NIC offload workaround for the hang. **Lesson:** hardware passed through to a VM ties it to one host, so tell the HA manager and restrict the VM's rule to that node; failover to a host without the device only moves the outage.
+
+### What I would do differently
+
+Start it years earlier. And keep the router passwords somewhere more reliable than my memory.
 
 ## What's next
 
@@ -200,8 +208,3 @@ The notes list these as open:
 - A second copy of the backups on separate hardware, synced from the backup server, and a scheduled verify job.
 - Adding the agent VM to the weekly backup job.
 - Tightening the agent's allow-list from the proxy log after a few weeks of real use.
-- A GitHub token for the agent limited to the project repositories it works on.
-
-<Todo>
-  anything else you want to publish as a roadmap (monitoring, a second site, more services)
-</Todo>
