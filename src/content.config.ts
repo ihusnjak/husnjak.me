@@ -13,7 +13,9 @@ const projects = defineCollection({
       .object({
         title: z.string(),
         summary: z.string(),
-        date: z.string(),
+        // Shown on the card's tab; required so every new project picks one.
+        category: z.string().min(1),
+        date: z.string().optional(),
         tags: z.array(z.string()).default([]),
         stack: z.array(z.string()).default([]),
         cover: image().optional(),

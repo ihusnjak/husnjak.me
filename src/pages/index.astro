@@ -1,12 +1,15 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import DetailCallout from '@/components/DetailCallout.astro';
-import Field from '@/components/Field.astro';
+import ProjectCard from '@/components/ProjectCard.astro';
 import Portrait from '@/components/Portrait.astro';
-import { getEntry } from 'astro:content';
+import { getCollection } from 'astro:content';
 import { site } from '@/config/site';
+import { sortProjects } from '@/lib/projects';
 
-const homelab = await getEntry('projects', 'homelab');
+// The featured projects, in the same order as the Projects page.
+const featured = sortProjects(
+  await getCollection('projects', ({ data }) => data.featured && !data.draft),
+);
 ---
 
 <BaseLayout title="Home">
@@ -42,20 +45,18 @@ const homelab = await getEntry('projects', 'homelab');
       <h2 id="selected-work" class="section-title text-xl">
         Selected work
       </h2>
-      <div class="mt-s3">
-        <DetailCallout
-          label="Detail 1"
-          title="Homelab case study"
-          href="/projects/homelab/"
-          linkText="Read the case study"
-        >
-          <Field
-            value={
-              homelab?.data.summary ?? 'TODO(hus): one-line summary of your homelab case study'
-            }
-          />
-        </DetailCallout>
-      </div>
+      <ul class:list={['card-grid mt-s3 grid gap-s3', featured.length > 1 && 'md:grid-cols-2']}>
+        {featured.map((project) => (
+          <li>
+            <ProjectCard
+              label={project.data.category}
+              title={project.data.title}
+              summary={project.data.summary}
+              href={`/projects/${project.id}/`}
+            />
+          </li>
+        ))}
+      </ul>
     </section>
   </div>
 </BaseLayout>

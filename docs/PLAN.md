@@ -51,7 +51,7 @@ The page is a sheet of paper (`sheet`) lying on a desk (`desk`). `blueline` is t
 
 - Left-aligned single column. The sheet **fits its content** (no fixed height) and closes with a continuous border right after the title block. Desktop: framed sheet on the desk, with decorative zone references (`aria-hidden`). Mobile (below `md`): no side frame or zone marks; the title block stacks at the bottom.
 - The name appears once: the header shows a small `husnjak.me` wordmark and the hero carries "Ivan Husnjak" (`text-hero`, 44 to 68px fluid).
-- Sections start with a 2px blue key rule and a small square marker on the heading. A project is shown as a drawing "detail": a blue "Detail 1" tab on an outlined box (`DetailCallout`).
+- Sections start with a 2px blue key rule and a small square marker on the heading. A project is shown as a drawing "detail": a blue tab showing the project category ("Infrastructure", "Security") on an outlined box (`DetailCallout`).
 - Top nav is plain text links; the current page has `aria-current` and is bold, blue and underlined. On mobile it becomes the `MobileNav` disclosure.
 - Experience reads as a normal CV timeline; a small revision letter (A = oldest) in the margin is the only drawing nod.
 
@@ -210,7 +210,7 @@ Steps 1 to 4 are done. Order was: DNS, then the Pages project and domain, then t
 3. [x] **Cloudflare Pages builds from GitHub** (project `husnjak-me`, connected in the Cloudflare dashboard): build command `npm run build`, output `dist`, `NODE_VERSION=24`. No `deploy.yml`, no Wrangler, and no Cloudflare token or account ID in GitHub. Custom domain `husnjak.me` is attached, and `www` redirects to it.
 4. [x] **Email routing** (Cloudflare Email Routing): `ivan@husnjak.me` forwards to Ivan's own mailbox. `contact.email` already holds the address.
 5. [ ] **Check the live site:** HTTPS, the 404 page, sitemap and `robots.txt` on the real domain, title-block SHA matches the deployed commit, Lighthouse once Chrome is available.
-6. [ ] **Cache headers:** `public/_headers` sets `max-age=0, must-revalidate` on everything and `immutable` for `/_astro/*`. Cloudflare Pages joins headers from all matching rules, so the `/_astro/*` rule detaches the catch-all value with `! Cache-Control`. Verify with `curl -I` on the preview URL after the PR builds.
+6. [x] **Cache headers:** `public/_headers` sets `max-age=0, must-revalidate` on everything and `immutable` for `/_astro/*`. Cloudflare Pages joins headers from all matching rules, so the `/_astro/*` rule detaches the catch-all value with `! Cache-Control`. Verify with `curl -I` on the preview URL after the PR builds.
 
 **Open points**
 
@@ -263,6 +263,22 @@ Steps 1 to 4 are done. Order was: DNS, then the Pages project and domain, then t
 - [x] Hero: text left, photo right on the content's right edge; bio now follows the role line instead of the photo's height. Portrait loses its "Detail" tab (thin frame stays).
 - Notes: gutter is 48px at 768 and 64px from 1440, not 64 everywhere, because the header overflowed at 768. The header also keeps the Menu button until 1024 (`lg`, the one extra breakpoint). `contrast-pages.mjs` still has its own copy of the server/Chrome helpers; sharing them is a later cleanup. Chrome in Docker needs `--shm-size=1g` or tall full-page captures fail.
 - [ ] TODO(hus): review the new layout on a real phone and a 1920 monitor.
+
+## Agent VM project and 2-column Home (`feat/ai-agent-vm-project`)
+
+- [x] **Project entry** `src/content/projects/ai-agent-vm.mdx` ("An AI coding agent in an isolated VM"): goal, isolation, workflow, results, lessons, my role, next. Sources: Ivan's Claude Docs doc (agent VM, project 1, live setup), this plan, git history, the agent's permission lists. Public-safe: no addresses, VLAN numbers, IDs, hostnames (only `husnjak.me`), usernames or tokens, and no dates anywhere on the page.
+- [x] **Diagram** `src/components/diagrams/AgentWorkflow.astro` in a `Figure`: the network path (firewall, egress proxy, allowed domains, everything else blocked and logged) beside the change path (push, PR, CI, review, merge, Cloudflare Pages, husnjak.me). Same 300-unit grid and tokens as the homelab diagrams; checked at 375px in both themes.
+- [x] **Home** shows the featured projects in the same 2-column grid as Projects. `sortProjects()` (`src/lib/projects.ts`, tested) is the one sort for both pages: featured first, then `order`.
+- [x] **Card tabs show the category** instead of "Detail N". New required `category` field in the projects schema (Homelab: Infrastructure, agent VM: Security), so every new project has to pick one.
+- [x] `npm run check`, `build`, `visual` (64 screenshots, 0 problems) and `contrast` (2480 text nodes) pass.
+
+**Notes**
+
+- **The card grid was capped at the reading measure.** The `main ul` rule limited every list to 68ch, so the Projects cards used about two thirds of the width. Card grids now carry `.card-grid` and are exempt, so they end on the content's right edge. `DetailCallout` fills its grid cell, so neighbouring cards share a bottom edge.
+- `date` is optional in the projects schema; the agent VM entry has none. Homelab keeps its `TODO(hus)` date.
+- "20 merged PRs" on the page is a fixed number (the count before this PR), not computed.
+- The lessons on the merged-PR push and the cache headers are my wording of facts from the doc and this plan; Ivan to read them.
+- Still open in Ivan's Claude Docs doc, not in this repo: the "GitHub fine-grained token" item under "Still to do" is now done (token exists, this repo only).
 
 ## Working notes (for a fresh session)
 

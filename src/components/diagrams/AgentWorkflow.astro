@@ -1,0 +1,182 @@
+---
+// How the coding agent reaches the internet (left) and how a change reaches the live site (right).
+// No addresses, VLAN numbers or hostnames on purpose. Colours come from the theme tokens, so it
+// follows light and dark mode. Same 300-unit grid as the homelab diagrams: labels are 13px or
+// more on a phone, and the SVG is never scaled below 280px wide (smaller screens scroll).
+---
+
+<svg
+  viewBox="0 0 300 536"
+  class="agent-flow"
+  role="img"
+  aria-labelledby="aw-title aw-desc"
+  xmlns="http://www.w3.org/2000/svg"
+>
+  <title id="aw-title">Agent network path and change path</title>
+  <desc id="aw-desc">
+    The agent VM has two paths. On the network path, the firewall lets it reach only the egress
+    proxy. The proxy checks each domain against an allow-list and passes allowed ones to the
+    internet. Anything else is blocked and logged. On the change path, the agent pushes a branch,
+    which needs my approval, to a GitHub pull request with a preview URL. Required CI checks run,
+    then I review the pull request and merge it to main. Cloudflare Pages builds from GitHub and
+    publishes husnjak.me.
+  </desc>
+
+  <defs>
+    <marker
+      id="aw-arrow"
+      viewBox="0 0 10 10"
+      refX="9"
+      refY="5"
+      markerWidth="7"
+      markerHeight="7"
+      orient="auto-start-reverse"
+    >
+      <path d="M0 0 L10 5 L0 10 z" fill="var(--graphite)"></path>
+    </marker>
+  </defs>
+
+  <style>
+    .agent-flow {
+      min-width: 280px;
+    }
+    .box {
+      fill: var(--sheet);
+      stroke: var(--frame);
+      stroke-width: 1.5;
+    }
+    .zone {
+      fill: none;
+      stroke: var(--grid);
+      stroke-width: 1.5;
+      stroke-dasharray: 6 4;
+    }
+    .line {
+      fill: none;
+      stroke: var(--graphite);
+      stroke-width: 1.5;
+    }
+    .t-sub {
+      fill: var(--muted);
+      font-family: var(--font-sans);
+      font-size: 13px;
+    }
+    .t-head {
+      fill: var(--graphite);
+      font-family: var(--font-heading);
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .mid {
+      text-anchor: middle;
+    }
+  </style>
+
+  <!-- Agent VM -->
+  <rect class="box" x="30" y="6" width="240" height="50"></rect>
+  <text class="t-head mid" x="150" y="28">
+    Agent VM
+  </text>
+  <text class="t-sub mid" x="150" y="47">
+    Claude Code, no direct internet
+  </text>
+
+  <!-- Network path (left) -->
+  <path class="line" d="M73 56 V112" marker-end="url(#aw-arrow)"></path>
+  <text class="t-sub" x="81" y="78">
+    firewall:
+  </text>
+  <text class="t-sub" x="81" y="95">
+    proxy only
+  </text>
+
+  <rect class="box" x="8" y="114" width="130" height="52"></rect>
+  <text class="t-head mid" x="73" y="137">
+    Egress proxy
+  </text>
+  <text class="t-sub mid" x="73" y="156">
+    domain allow-list
+  </text>
+
+  <path class="line" d="M73 166 V192" marker-end="url(#aw-arrow)"></path>
+
+  <rect class="box" x="8" y="194" width="130" height="52"></rect>
+  <text class="t-head mid" x="73" y="217">
+    Internet
+  </text>
+  <text class="t-sub mid" x="73" y="236">
+    allowed domains
+  </text>
+
+  <rect class="zone" x="8" y="270" width="130" height="52"></rect>
+  <text class="t-sub mid" x="73" y="292">
+    anything else:
+  </text>
+  <text class="t-sub mid" x="73" y="310">
+    blocked, logged
+  </text>
+
+  <!-- Change path (right) -->
+  <path class="line" d="M227 56 V112" marker-end="url(#aw-arrow)"></path>
+  <text class="t-sub" x="235" y="78">
+    git push,
+  </text>
+  <text class="t-sub" x="235" y="95">
+    I approve
+  </text>
+
+  <rect class="box" x="162" y="114" width="130" height="52"></rect>
+  <text class="t-head mid" x="227" y="137">
+    GitHub PR
+  </text>
+  <text class="t-sub mid" x="227" y="156">
+    preview URL
+  </text>
+
+  <path class="line" d="M227 166 V192" marker-end="url(#aw-arrow)"></path>
+
+  <rect class="box" x="162" y="194" width="130" height="52"></rect>
+  <text class="t-head mid" x="227" y="217">
+    CI checks
+  </text>
+  <text class="t-sub mid" x="227" y="236">
+    required
+  </text>
+
+  <path class="line" d="M227 246 V272" marker-end="url(#aw-arrow)"></path>
+
+  <rect class="box" x="162" y="274" width="130" height="52"></rect>
+  <text class="t-head mid" x="227" y="297">
+    My review
+  </text>
+  <text class="t-sub mid" x="227" y="316">
+    every PR
+  </text>
+
+  <path class="line" d="M227 326 V352" marker-end="url(#aw-arrow)"></path>
+
+  <rect class="box" x="162" y="354" width="130" height="52"></rect>
+  <text class="t-head mid" x="227" y="377">
+    Merge
+  </text>
+  <text class="t-sub mid" x="227" y="396">
+    protected main
+  </text>
+
+  <path class="line" d="M227 406 V432" marker-end="url(#aw-arrow)"></path>
+
+  <rect class="box" x="162" y="434" width="130" height="52"></rect>
+  <text class="t-head mid" x="227" y="457">
+    Cloudflare Pages
+  </text>
+  <text class="t-sub mid" x="227" y="476">
+    builds from GitHub
+  </text>
+
+  <path class="line" d="M227 486 V504" marker-end="url(#aw-arrow)"></path>
+
+  <rect class="box" x="162" y="506" width="130" height="26"></rect>
+  <text class="t-head mid" x="227" y="524">
+    husnjak.me
+  </text>
+</svg>
