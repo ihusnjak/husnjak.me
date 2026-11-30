@@ -42,7 +42,8 @@ const date = __BUILD_DATE__;
 </div>
 
 <style>
-  /* Lines are the 1px gaps of a grid sitting on a --grid background. */
+  /* Lines are the 1px gaps of a grid sitting on a --frame background, so they match the sheet
+     frame exactly. Only the top edge is drawn here (the sheet border closes the bottom). */
   .titleblock {
     margin-top: 3rem;
     animation: draw-in 0.7s ease-out;
@@ -51,8 +52,8 @@ const date = __BUILD_DATE__;
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 1px;
-    padding: 1px 0;
-    background-color: var(--grid);
+    padding: 1px 0 0;
+    background-color: var(--frame);
   }
   .cell {
     background-color: var(--sheet);
@@ -73,10 +74,11 @@ const date = __BUILD_DATE__;
     overflow-wrap: anywhere;
   }
 
-  /* Desktop: sits in the bottom-right corner and shares its right and bottom edges with the frame. */
+  /* Desktop: sits inside the frame in the bottom-right corner. Its right and bottom edges are the
+     frame's own border (no overlap, so the frame stays continuous); only top and left are drawn here. */
   @media (min-width: 48rem) {
     .titleblock {
-      margin: 3rem -1px -1px auto;
+      margin: 3rem 0 0 auto;
       width: 22rem;
     }
     dl {

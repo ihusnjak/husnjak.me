@@ -30,11 +30,12 @@ const sheet = index >= 0 ? index + 1 : undefined;
     >
       Skip to content
     </a>
-    <div class="mx-auto max-w-5xl md:px-6 md:py-6">
-      <div class="relative flex min-h-dvh flex-col md:min-h-[calc(100dvh-3rem)] md:border md:border-frame">
+    <div class="mx-auto max-w-5xl md:px-6 md:py-8">
+      <!-- The sheet fits its content (no fixed height), so the frame closes right after the title block. -->
+      <div class="relative flex flex-col border-y border-frame bg-sheet md:border">
         <SheetFrame />
         <Header currentPath={currentPath} />
-        <main id="main" class="flex-1 px-5 py-10 md:px-16 md:py-12">
+        <main id="main" class="px-5 py-10 md:px-16 md:py-12">
           <slot />
         </main>
         <TitleBlock title={title} sheet={sheet} total={nav.length} />
