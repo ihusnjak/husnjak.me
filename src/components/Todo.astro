@@ -1,0 +1,22 @@
+---
+// Visible placeholder for content only Ivan can supply. Never replace with invented text.
+// Usage: <Todo>two-sentence intro about what you build</Todo>
+// Renders "TODO(hus): two-sentence intro about what you build". `npm run todos` finds these.
+---
+
+<!-- prettier-ignore -->
+<span class="todo"><strong class="todo-tag">TODO(hus):</strong> <slot /></span>
+
+<style>
+  .todo {
+    color: var(--muted);
+    text-decoration: underline dashed var(--redline);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.25em;
+  }
+  .todo-tag {
+    color: var(--redline);
+    font-family: var(--font-heading);
+    font-weight: 700;
+  }
+</style>
