@@ -210,6 +210,7 @@ Steps 1 to 4 are done. Order was: DNS, then the Pages project and domain, then t
 3. [x] **Cloudflare Pages builds from GitHub** (project `husnjak-me`, connected in the Cloudflare dashboard): build command `npm run build`, output `dist`, `NODE_VERSION=24`. No `deploy.yml`, no Wrangler, and no Cloudflare token or account ID in GitHub. Custom domain `husnjak.me` is attached, and `www` redirects to it.
 4. [x] **Email routing** (Cloudflare Email Routing): `ivan@husnjak.me` forwards to Ivan's own mailbox. `contact.email` already holds the address.
 5. [ ] **Check the live site:** HTTPS, the 404 page, sitemap and `robots.txt` on the real domain, title-block SHA matches the deployed commit, Lighthouse once Chrome is available.
+6. [ ] **Cache headers:** `public/_headers` sets `max-age=0, must-revalidate` on everything and `immutable` for `/_astro/*`. Cloudflare Pages joins headers from all matching rules, so the `/_astro/*` rule detaches the catch-all value with `! Cache-Control`. Verify with `curl -I` on the preview URL after the PR builds.
 
 **Open points**
 
