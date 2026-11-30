@@ -166,7 +166,8 @@ src/
 **Notes**
 
 - **Public-safe rule.** Excluded: IPs, MACs, VM/CT IDs, node and service hostnames (only `huslab.dev` may appear), usernames, emails, account and zone IDs, token names, DDNS names, router backup names, the change log, customer names. Re-check before every edit of the page.
-- Hardware, motivation, automation (honestly: no Ansible or Terraform) and the Home Assistant / backup-server same-node limitation were supplied by Ivan; the lessons follow directly from the fixes recorded in his doc and are for him to review.
+- Hardware, motivation, automation and the Home Assistant / backup-server same-node limitation were supplied by Ivan; the lessons follow directly from the fixes recorded in his doc and are for him to review.
+- Automation section now lists what runs automatically plus a Next line (Ansible and Terraform); wording that read as an apology in the trade-offs and lessons was reworded as decisions.
 - Still `TODO(hus)`: project date only (the other open items were answered later, see Case study update).
 - `Callout` and `Spec` MDX components from the original plan were not needed and are not built.
 - The topology diagram is drawn on a narrow 300-unit grid so labels render at 12px or more on phones (about 12.8px at 360px wide). The SVG never shrinks below 280px; narrower screens scroll inside the `Figure` frame. `Figure` takes an optional `maxWidth`.
