@@ -10,7 +10,10 @@ Tone: calm, technical and precise, like good engineering documentation. Not a st
 - [x] **PR1** — scaffold, tooling, Node via nvm (merged, #1)
 - [x] **PR2** — design system on the Home page (merged, #2)
 - [x] **PR3** — remaining pages with placeholders (merged, #4)
-- [ ] **PR4** — homelab case study (`feat/homelab-case-study`)
+- [x] **PR4** — homelab case study (merged, #5)
+- [x] **CV content** — experience, education, courses, About skills (merged, #6)
+- [ ] **Content** — remaining `TODO(hus)` items (see Phase: content)
+- [ ] **Deploy** — Cloudflare DNS, Pages, CI, email routing (see Phase: deploy)
 
 ## Ground rules (all PRs)
 
@@ -135,13 +138,13 @@ src/
 - `Todo.astro` is marked `prettier-ignore` so Prettier doesn't add whitespace inside the underlined span.
 - Verified with headless Chrome from a Docker Hub image (screenshots plus a DevTools-protocol script for the toggle, mobile menu and tab order). The scripts are not in the repo. Lighthouse and a real phone are not done yet.
 
-## PR3 — remaining pages with placeholders (`feat/pages`)
+## PR3 — remaining pages with placeholders (merged, #4)
 
 - [x] `content.config.ts` with all three collections; `experience.yaml` with 2 entries made entirely of `TODO(hus)` fields; `site.ts` gets a `contact` object (email, LinkedIn and CV are `null` until supplied)
 - [x] About, Experience (CV-style timeline with margin revision letters, CV download shown as a TODO until the PDF exists), Projects index and `[slug]`, Contact, 404 ("Sheet not found", with links back)
 - [x] Placeholder project entry (`homelab.md`), marked `draft`, replaced in PR4
 - [x] Verified: check and build, prettier, contrast; in `preview` all five nav routes return 200 and `/nope/` returns the 404 page; sitemap lists the five pages; exactly one revision cloud per page; `npm run todos` lists the open placeholders
-- [ ] Review and merge
+- [x] Merged (squash) as #4
 
 **Notes (differed from the plan)**
 
@@ -153,12 +156,12 @@ src/
 - Astro 7 `astro preview` runs as a background daemon (stop with `astro preview stop`) and listens on IPv6 `[::1]` only: curl `http://localhost:PORT`, not `127.0.0.1`. Only one `astro dev` can run per project.
 - A dev server started in your own terminal does not see new content collections until it restarts; restart it to view the new routes.
 
-## PR4 — homelab case study (`feat/homelab-case-study`)
+## PR4 — homelab case study (merged, #5)
 
 - [x] `src/content/projects/homelab.mdx` replaces the placeholder: Context and goals, Architecture, Network and segmentation, Virtualisation, Automation, Security, Decisions and trade-offs, Lessons, What's next. Drafted from Ivan's Claude Docs doc, public-safe only; open questions stay `TODO(hus)`
 - [x] `Figure` component (outlined box plus caption) and an inline SVG topology diagram (`src/components/diagrams/HomelabTopology.astro`), theme-aware, no addresses or VLAN numbers
 - [x] Home card shows the real summary from the collection; the case study is featured and first on Projects
-- [ ] Review and merge
+- [x] Merged (squash) as #5
 
 **Notes**
 
@@ -168,12 +171,56 @@ src/
 - `Callout` and `Spec` MDX components from the original plan were not needed and are not built.
 - The topology diagram is drawn on a narrow 300-unit grid so labels render at 12px or more on phones (about 12.8px at 360px wide). The SVG never shrinks below 280px; narrower screens scroll inside the `Figure` frame. `Figure` takes an optional `maxWidth`.
 
+## CV content (merged, #6, `feat/cv-content`)
+
+- [x] **Experience:** five positions, no customer names. Eviden title is "Security Engineer & Integration Team Lead"; the audio work is for MCX. Highlights run: team lead, the 4G backpack with KVM, Buildroot and FFmpeg for MCX, high availability, then the rest.
+- [x] **Education and courses:** two new collections sharing one credential schema, shown as sections on the Experience page (TVZ degree, electrical engineering technician, CCNA program, MATHOS bootcamp).
+- [x] **About:** skills grouped as in the CV. Bio, focus and "what I'm looking for" are two options each in a code comment, not rendered; the `TODO(hus)` placeholders stay visible until Ivan picks.
+- [x] **Ordering and tests:** experience, education and courses are sorted newest first by start date in `src/lib/chronology.ts`, not by file order; the newest entry gets the highest revision letter. `npm run check` now also runs `node --test` on `src/**/*.test.ts` (8 tests: the sort, the letters, the real content files, and that the page uses the sort).
+- [x] **Plain zero in body text** (`--font-sans` only).
+- [x] Merged (squash) as #6
+
+**Notes**
+
+- **Privacy.** No phone number or personal email in any file. The CV source (`cv-source.md`) stays outside the repo.
+- `yaml` is a new dev dependency, used only by the tests to read the real content files.
+- **Plain zero.** Atkinson Hyperlegible Next has only a slashed zero and no feature to turn it off (`font-feature-settings` and `font-variant-numeric` do nothing), so the digit 0 is borrowed from B612 at 90% size. Headings and code keep their own zero.
+- Dates stay plain strings ("Feb 2023") so a `TODO(hus)` placeholder can still sit in the field; the sort treats a placeholder as no date.
+
+## Phase: content — remaining `TODO(hus)` items
+
+Only Ivan can supply these. `npm run todos` lists the open ones. Each is a small `content/…` PR (or one PR for all of them).
+
+- [ ] **Bio.** Pick one of the two options in the About comment, or write your own, and render it.
+- [ ] **Focus and "what I'm looking for".** Same: pick an option on About.
+- [ ] **Public contact email.** Set `contact.email` in `src/config/site.ts`. Use a dedicated address, not the personal one; see email routing in the deploy phase.
+- [ ] **CV PDF without the phone number.** Add it to `public/cv/` and set `contact.cv`. Check the PDF text and metadata for the phone number before committing.
+- [ ] **LinkedIn URL**, if wanted (`contact.linkedin`).
+- [ ] **Homelab project date** (`date` in `homelab.mdx`), plus the other open items in that case study: what else runs on the cluster, the reasoning behind each decision, what he would do differently, extra roadmap items. Lessons need his review.
+- [ ] Tighten the date fields to real dates once no placeholder is left.
+
+## Phase: deploy
+
+Do after the content phase, or in parallel with it. Order matters: DNS first, then CI, then deploy, then the required check.
+
+1. [ ] **Move `husnjak.me` DNS to Cloudflare.** Add the zone, copy any existing records, change the nameservers at the registrar, wait for the zone to go active. Lower the TTL beforehand.
+2. [ ] **CI check on pull requests** (`.github/workflows/ci.yml`): Node from `.nvmrc`, `npm ci`, `npm run check` (types and tests), `npm run build`. Then set it as a **required status check** on `main` in the branch protection rules, so a failing PR can't be merged.
+3. [ ] **Cloudflare Pages via GitHub Actions on push to `main`** (`deploy.yml`): build, then publish `dist` with Wrangler. Secrets (`CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`) live in GitHub Actions secrets only, with a token scoped to Pages edit. Add the custom domain `husnjak.me` (and decide on `www`).
+4. [ ] **Email routing** (Cloudflare Email Routing) for a contact address such as `hello@husnjak.me`, forwarding to Ivan's own mailbox. Needs MX and SPF records, and a verified destination. Then put the address in `contact.email`.
+5. [ ] **Check the live site:** HTTPS, the 404 page, sitemap and `robots.txt` on the real domain, title-block SHA matches the deployed commit, Lighthouse once Chrome is available.
+
+**Open points**
+
+- The VM's proxy allow-list has no Cloudflare domains yet. Wrangler and any Cloudflare API calls from here need `.cloudflare.com` and `.workers.dev` (or similar) added by Ivan; the Actions runners don't use the proxy.
+- The Cloudflare dashboard steps (zone, nameservers, Email Routing, token creation) are done by Ivan; Claude writes the workflows.
+
 ## Working notes (for a fresh session)
 
 - Load nvm in every command (non-interactive shells skip `~/.bashrc`): `. ~/.nvm/nvm.sh && nvm use >/dev/null && ...`. Set `NODE_USE_ENV_PROXY=1` for tools using Node's `fetch` (already in `~/.claude/settings.json`).
 - `gh pr edit` fails with a GraphQL "Projects (classic)" error. Edit descriptions with `gh api -X PATCH repos/ihusnjak/husnjak.me/pulls/<n> -F body=@file.md`.
 - Visual checks without a local browser: build, serve `dist` with `python3 -I -m http.server --directory <copy> --bind 127.0.0.1`, then screenshot with `docker run --rm --network host -v /tmp/shots:/out zenika/alpine-chrome:latest --no-sandbox --disable-gpu --hide-scrollbars --force-prefers-reduced-motion --window-size=W,H --screenshot=/out/x.png URL`. Dark mode: serve a copy of `dist` with `matchMedia('(prefers-color-scheme: dark)').matches` replaced by `true` in the inline theme script. Behaviour checks: same image with `--remote-debugging-port=9222` driven from Node over CDP (global `WebSocket`). The scripts lived in `/tmp` and are not in the repo.
 - Don't use `pkill -f` or `pgrep -f` with a pattern that appears in your own command line; it kills the shell. Kill by PID.
+- Squash merges leave local branches "not fully merged", so `git branch -d` refuses them. After checking the PR is merged on GitHub, Ivan deletes them with `git branch -D`; Claude must not.
 - Process: one PR per step, ask before every push, stop after each PR for review, never invent facts about Ivan (`TODO(hus)`).
 
 ## Verification (every PR)
@@ -184,8 +231,8 @@ src/
 
 ## Inputs Ivan supplies (any time)
 
-Bio text, experience entries, CV PDF, LinkedIn URL, public contact email, homelab case-study content and diagrams.
+Bio and focus choices, CV PDF (no phone number), LinkedIn URL, public contact email, homelab project date and open case-study answers. The experience entries are done (#6).
 
 ## Later (not v1)
 
-GitHub Actions deploy to Cloudflare Pages (secrets only in GitHub Actions), blog routes for the `posts` collection, contact form.
+Blog routes for the `posts` collection, contact form.
