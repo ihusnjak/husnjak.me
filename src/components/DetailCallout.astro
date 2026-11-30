@@ -1,0 +1,57 @@
+---
+// A project shown as a drawing "detail": a labelled tab on the top edge of an outlined box.
+// The slot holds the one-line summary (use <Todo> until Ivan supplies it).
+interface Props {
+  label: string;
+  title: string;
+  href: string;
+  linkText: string;
+}
+
+const { label, title, href, linkText } = Astro.props;
+---
+
+<article class="detail">
+  <p class="detail-label">{label}</p>
+  <div class="detail-body">
+    <h3 class="detail-title">{title}</h3>
+    <p class="detail-text">
+      <slot />
+    </p>
+    <p class="detail-link">
+      <a href={href}>{linkText}</a>
+    </p>
+  </div>
+</article>
+
+<style>
+  .detail {
+    max-width: 38rem;
+  }
+  /* The tab overlaps the top border of the box by 1px so the two read as one outline. */
+  .detail-label {
+    position: relative;
+    z-index: 1;
+    display: inline-block;
+    margin: 0 0 -1px;
+    padding: 0.25rem 0.75rem;
+    background-color: var(--blueline);
+    color: var(--sheet);
+    font-family: var(--font-heading);
+    font-size: var(--text-sm);
+    line-height: 1.3;
+  }
+  .detail-body {
+    border: 1px solid var(--frame);
+    padding: 1.25rem;
+  }
+  .detail-title {
+    font-size: var(--text-lg);
+  }
+  .detail-text {
+    margin-top: 0.5rem;
+  }
+  .detail-link {
+    margin-top: 1rem;
+  }
+</style>

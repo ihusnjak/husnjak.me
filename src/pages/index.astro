@@ -2,13 +2,14 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Todo from '@/components/Todo.astro';
 import RevisionCloud from '@/components/RevisionCloud.astro';
+import DetailCallout from '@/components/DetailCallout.astro';
 import { site } from '@/config/site';
 ---
 
 <BaseLayout title="Home">
   <div class="max-w-measure">
-    <h1 class="text-2xl md:text-3xl">{site.name}</h1>
-    <p class="mt-2 font-heading text-lg text-muted">{site.role}</p>
+    <h1 class="text-hero">{site.name}</h1>
+    <p class="mt-3 font-heading text-lg text-blueline md:text-xl">{site.role}</p>
 
     <div class="mt-8">
       <RevisionCloud>
@@ -21,7 +22,7 @@ import { site } from '@/config/site';
     <p class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
       <a
         href="/projects/"
-        class="inline-block border border-blueline px-4 py-2 font-heading font-bold no-underline hover:bg-blueline hover:text-sheet"
+        class="inline-block bg-blueline px-5 py-2.5 font-heading font-bold text-sheet no-underline hover:bg-graphite"
       >
         View projects
       </a>
@@ -29,13 +30,20 @@ import { site } from '@/config/site';
       <a href="/contact/">Contact</a>
     </p>
 
-    <section class="mt-14" aria-labelledby="selected-work">
-      <h2 id="selected-work" class="text-xl">
+    <section class="section mt-16" aria-labelledby="selected-work">
+      <h2 id="selected-work" class="section-title text-xl">
         Selected work
       </h2>
-      <p class="mt-3">
-        <Todo>one-line summary of your homelab case study</Todo>
-      </p>
+      <div class="mt-6">
+        <DetailCallout
+          label="Detail 1"
+          title="Homelab case study"
+          href="/projects/homelab/"
+          linkText="Read the case study"
+        >
+          <Todo>one-line summary of your homelab case study</Todo>
+        </DetailCallout>
+      </div>
     </section>
   </div>
 </BaseLayout>
