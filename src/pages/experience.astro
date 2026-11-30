@@ -4,11 +4,17 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import Todo from '@/components/Todo.astro';
 import RevisionCloud from '@/components/RevisionCloud.astro';
 import TimelineItem from '@/components/TimelineItem.astro';
+import CredentialItem from '@/components/CredentialItem.astro';
 import { contact } from '@/config/site';
+import { revisionLetter, sortNewestFirst } from '@/lib/chronology';
 
-// experience.yaml lists the newest job first; revision letters run the other way (A = oldest).
-const entries = await getCollection('experience');
-const letter = (i: number) => String.fromCharCode(65 + entries.length - 1 - i);
+// Sorted here, not by file order: newest start date first, and the newest entry carries the
+// highest revision letter (A = oldest). src/lib/chronology.test.ts guards this.
+const byStart = <T extends { data: { start: string } }>(list: T[]) =>
+  sortNewestFirst(list.map((e) => ({ ...e, start: e.data.start })));
+const entries = byStart(await getCollection('experience'));
+const education = byStart(await getCollection('education'));
+const courses = byStart(await getCollection('courses'));
 ---
 
 <BaseLayout title="Experience" description="Work experience of Ivan Husnjak.">
@@ -31,9 +37,35 @@ const letter = (i: number) => String.fromCharCode(65 + entries.length - 1 - i);
     <ol class="mt-12 space-y-12">
       {entries.map(({ data }, i) => (
         <li>
-          <TimelineItem letter={letter(i)} {...data} />
+          <TimelineItem letter={revisionLetter(i, entries.length)} {...data} />
         </li>
       ))}
     </ol>
+
+    <section class="section mt-16" aria-labelledby="education">
+      <h2 id="education" class="section-title text-xl">
+        Education
+      </h2>
+      <ul class="mt-6 space-y-8">
+        {education.map(({ data }) => (
+          <li>
+            <CredentialItem {...data} />
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="section mt-16" aria-labelledby="courses">
+      <h2 id="courses" class="section-title text-xl">
+        Courses and training
+      </h2>
+      <ul class="mt-6 space-y-8">
+        {courses.map(({ data }) => (
+          <li>
+            <CredentialItem {...data} />
+          </li>
+        ))}
+      </ul>
+    </section>
   </div>
 </BaseLayout>

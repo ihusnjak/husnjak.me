@@ -1,0 +1,16 @@
+# Newest first. Source: Ivan's CV. `id` is required by the file() loader.
+- id: tvz
+  title: 'Professional Bachelor of Engineering in Information Technology (bacc. ing. techn. inf.)'
+  institution: 'Polytechnic of Zagreb (TVZ)'
+  location: 'Zagreb, Croatia'
+  start: '2007'
+  end: '2013'
+  notes:
+    - 'Professional study of Informatics, 180 ECTS.'
+
+- id: electrical-technician
+  title: 'Electrical Engineering Technician'
+  institution: 'Electrical Engineering and Traffic School Osijek'
+  location: 'Osijek, Croatia'
+  start: '2001'
+  end: '2005'

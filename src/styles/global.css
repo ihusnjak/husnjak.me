@@ -1,6 +1,30 @@
 @import 'tailwindcss';
 @plugin '@tailwindcss/typography';
 
+/*
+ * Plain zero in body text. Atkinson Hyperlegible Next draws a slashed zero as its only zero glyph
+ * (the font has no "zero" or stylistic-set feature, so font-feature-settings and
+ * font-variant-numeric cannot switch it off). These faces borrow B612's plain zero for the digit
+ * 0 only, scaled to sit level with Atkinson's digits. They are used only through --font-sans, so
+ * B612 headings and any monospace code keep their own zero.
+ */
+@font-face {
+  font-family: 'Plain zero';
+  src: url('@fontsource/b612/files/b612-latin-400-normal.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+  unicode-range: U+0030;
+  size-adjust: 90%;
+}
+@font-face {
+  font-family: 'Plain zero';
+  src: url('@fontsource/b612/files/b612-latin-700-normal.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+  unicode-range: U+0030;
+  size-adjust: 90%;
+}
+
 /* Dark mode is a class on <html>, set before first paint by the inline script in BaseHead. */
 @custom-variant dark (&:where(.dark, .dark *));
 
@@ -52,7 +76,8 @@
   --color-redline: var(--redline);
 
   --font-heading: 'B612', ui-sans-serif, system-ui, sans-serif;
-  --font-sans: 'Atkinson Hyperlegible Next Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-sans:
+    'Plain zero', 'Atkinson Hyperlegible Next Variable', ui-sans-serif, system-ui, sans-serif;
 
   /* Type scale, ratio ~1.25 from the 18px body size. */
   --text-sm: 0.8125rem;

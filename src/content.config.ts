@@ -56,4 +56,24 @@ const experience = defineCollection({
   }),
 });
 
-export const collections = { projects, posts, experience };
+// Education and courses share one shape. Source: Ivan's CV.
+const credential = z.object({
+  title: z.string(),
+  institution: z.string(),
+  location: z.string().optional(),
+  start: z.string(),
+  end: z.string().optional(),
+  notes: z.array(z.string()).default([]),
+});
+
+const education = defineCollection({
+  loader: file('./src/content/education.yaml'),
+  schema: credential,
+});
+
+const courses = defineCollection({
+  loader: file('./src/content/courses.yaml'),
+  schema: credential,
+});
+
+export const collections = { projects, posts, experience, education, courses };

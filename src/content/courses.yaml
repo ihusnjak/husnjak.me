@@ -1,0 +1,16 @@
+# Newest first. Source: Ivan's CV. `id` is required by the file() loader.
+- id: ccna
+  title: 'Cisco Network Associate (CCNA) program'
+  institution: 'Algebra Bernays University'
+  location: 'Zagreb, Croatia'
+  start: 'Nov 2025'
+  end: 'May 2026'
+  notes:
+    - 'State-accredited partial qualification (275 h, 11 CSVET, CROQF level 4).'
+    - 'Network fundamentals, routing and switching, wireless networks, WAN technologies, security and automation.'
+
+- id: mathos
+  title: 'MATHOS Web Development Bootcamp'
+  institution: 'Department of Mathematics, University of Osijek, and Mono d.o.o.'
+  start: 'Apr 2022'
+  end: 'May 2022'
