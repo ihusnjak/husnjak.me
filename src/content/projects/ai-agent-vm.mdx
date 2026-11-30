@@ -1,0 +1,89 @@
+---
+title: An AI coding agent in an isolated VM
+summary: 'Building and shipping this site with Claude Code inside a locked-down VM: default-deny network, allow-listed egress, and every change through a reviewed, tested PR.'
+tags:
+  - Security
+  - DevOps
+  - AI-assisted development
+stack:
+  - Claude Code
+  - Ubuntu
+  - Squid
+  - OPNsense
+  - Proxmox VE
+  - GitHub Actions
+  - Cloudflare Pages
+  - Astro
+category: Security
+featured: true
+order: 2
+draft: false
+---
+
+import Figure from '@/components/Figure.astro';
+import AgentWorkflow from '@/components/diagrams/AgentWorkflow.astro';
+
+## Goal
+
+Use an AI agent for real development without giving it access to my network, my accounts or anything else it does not need. The agent wrote this site, so the setup had to be safe enough to leave it working, and visible enough that I could check every step.
+
+## Isolation
+
+The agent runs in a dedicated virtual machine in its own network segment behind the lab firewall. Each control below has one reason:
+
+- **Its own VM and segment.** A mistake, or a bad package, stays inside one box that I can snapshot and rebuild.
+- **Default deny, with logging.** Everything the firewall does not explicitly allow is dropped, and blocked attempts show up in the log, so a surprise is visible.
+- **No DNS.** The agent sends hostnames to the proxy, which resolves them. That also closes DNS tunnelling.
+- **An allow-listing forward proxy.** The only way out is a proxy that passes a short list of domains: Anthropic, GitHub, npm and Node.js, Docker and Ubuntu, plus two Java build registries. The proxy is a separate machine in another zone, so the firewall decides who may talk to whom, the proxy decides which domains, and the agent cannot take over the proxy's address. A new domain is added only after I see it denied in the log.
+- **Key-only SSH from my admin networks.** There is no password to guess, and nothing else can open a session.
+- **A GitHub token that is fine-grained and limited to this one repository.** It is least privilege for accounts, the same idea as for the network: a leaked token could touch one repository and nothing else.
+- **Agent permissions that deny sudo, reading SSH keys and credentials, and force push.** The program enforces them, so the agent cannot argue its way past them.
+- **Asking before `git push` and destructive commands** such as `rm -rf` and `docker system prune`. A human sees anything that cannot be undone.
+
+These are layers. The instructions file is guidance the model can drift from. The permissions are enforced by Claude Code. The firewall and proxy are enforced by the network and hold even against root inside the VM.
+
+<Figure
+  maxWidth="24rem"
+  caption="Left: the agent reaches the internet only through the allow-listing proxy. Right: every change goes through a pull request, required checks and my review before it is published."
+>
+  <AgentWorkflow />
+</Figure>
+
+## Workflow
+
+- **Plan mode first.** For each feature the agent proposes a plan, I approve or change it, and only then does it write code.
+- **One pull request per reviewable step.** I review every PR and merge it myself. The agent never merges.
+- **Every `git push` needed my approval.**
+- **The agent read my infrastructure documentation through an MCP connector** to draft the case studies, so the facts come from my own notes. I review every draft before it is published.
+- **Required CI.** Type check and content schemas, unit tests, the build, visual layout checks and formatting must all pass.
+- **A Cloudflare preview URL for every PR**, so I look at the real page before it merges.
+- **A protected `main`.** A PR is required, history stays linear, force push and deletion are blocked, and merges are squashed.
+- **`docs/PLAN.md` is updated in every PR**, so the next session starts from a written state, not from memory.
+- **Instant rollback.** One click in Cloudflare Pages restores the last good deployment, and a revert PR fixes `main` properly.
+
+## Results
+
+- The first version of the site was built in one day, from an empty repository to a live site.
+- 20 merged pull requests, each one reviewed.
+- It ran within a standard Claude subscription, with no extra usage charges.
+- The automated checks cover:
+  - text contrast of every page in both themes, checked against the real rendered background
+  - layout: shared left and right edges, the 8px spacing scale and line length, at four screen widths in both themes
+  - tests for the sorting of the experience, education and courses lists, and for the content files themselves
+
+## Lessons
+
+Each one is a problem, then the fix:
+
+- **A tool ignored the proxy.** Node's built-in `fetch` does not read the proxy settings, so some tools failed their own connection checks. Setting `NODE_USE_ENV_PROXY=1` sends them through the allow-listed proxy. The fix was not to open anything up.
+- **A push to a branch whose PR was already merged.** The commit landed on a branch that no longer had an open PR. The repository rules now say to check the PR state first, and to branch from `main` and open a new PR if it was merged or closed.
+- **Unstyled pages after a deploy.** Visitors who still had an old page loaded it against stylesheets that no longer existed. Cache headers fixed it: HTML is always revalidated, and hashed asset files are cached for a year because their names change with their content.
+- **Personal data in a public file.** A phone number nearly ended up in the CV PDF. The CV PDF is now checked for phone numbers and personal email before every commit.
+
+## My role
+
+I designed the environment and the rules, made every decision and reviewed every change. The agent wrote the code.
+
+## Next
+
+Using the same setup for infrastructure as code: the agent drafts Ansible and Terraform for the lab, reviewed and tested the same way.

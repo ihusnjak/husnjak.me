@@ -25,6 +25,15 @@ const { label, title, href, linkText } = Astro.props;
 </article>
 
 <style>
+  /* In a grid cell the card fills the row, so neighbouring cards share a bottom edge. */
+  .detail {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+  .detail-label {
+    align-self: flex-start;
+  }
   /* The tab overlaps the top border of the box by 1px so the two read as one outline. */
   .detail-label {
     position: relative;
@@ -39,6 +48,7 @@ const { label, title, href, linkText } = Astro.props;
     line-height: 1.3;
   }
   .detail-body {
+    flex: 1;
     border: 1px solid var(--frame);
     padding: var(--space-3);
   }

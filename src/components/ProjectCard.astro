@@ -1,9 +1,10 @@
 ---
-// A project in the Projects list: a drawing "detail" with its sheet-style label.
+// A project in the Projects list: a drawing "detail" whose tab shows the project category.
 import DetailCallout from './DetailCallout.astro';
 import Field from './Field.astro';
 
 interface Props {
+  /** Text on the tab: the project category. */
   label: string;
   title: string;
   summary: string;

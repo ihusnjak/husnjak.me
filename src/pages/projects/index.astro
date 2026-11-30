@@ -4,14 +4,11 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import Todo from '@/components/Todo.astro';
 import RevisionCloud from '@/components/RevisionCloud.astro';
 import ProjectCard from '@/components/ProjectCard.astro';
+import { sortProjects } from '@/lib/projects';
 
 // Drafts are shown while developing and left out of the built site.
-const projects = (
-  await getCollection('projects', ({ data }) => import.meta.env.DEV || !data.draft)
-).sort(
-  (a, b) =>
-    Number(b.data.featured) - Number(a.data.featured) ||
-    (a.data.order ?? 99) - (b.data.order ?? 99),
+const projects = sortProjects(
+  await getCollection('projects', ({ data }) => import.meta.env.DEV || !data.draft),
 );
 ---
 
@@ -20,11 +17,11 @@ const projects = (
     <h1 class="text-3xl">Projects</h1>
 
     {projects.length > 0 ? (
-      <ul class:list={['mt-s4 grid gap-s3', projects.length > 1 && 'md:grid-cols-2']}>
-        {projects.map((project, i) => (
+      <ul class:list={['card-grid mt-s4 grid gap-s3', projects.length > 1 && 'md:grid-cols-2']}>
+        {projects.map((project) => (
           <li>
             <ProjectCard
-              label={`Detail ${i + 1}`}
+              label={project.data.category}
               title={project.data.title}
               summary={project.data.summary}
               href={`/projects/${project.id}/`}

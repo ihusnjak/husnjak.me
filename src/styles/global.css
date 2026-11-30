@@ -304,9 +304,10 @@
 }
 
 /* Reading measure: body text stays at ~70 characters while blocks (rules, cards, figures, the
-   hero photo) use the full content width, so every block shares the same left and right edges. */
+   hero photo, .card-grid) use the full content width, so every block shares the same left and right
+   edges. */
 @layer components {
-  main :is(p, ul, ol, dl):not(.detail *):not(.prose *) {
+  main :is(p, ul, ol, dl):not(.card-grid):not(.detail *):not(.prose *) {
     max-width: var(--container-measure);
   }
   .prose-sheet > :is(p, ul, ol, blockquote, h2, h3, h4) {
