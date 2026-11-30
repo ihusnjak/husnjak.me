@@ -1,0 +1,16 @@
+---
+// Renders a content value. Strings that start with "TODO(hus):" (placeholders in YAML or
+// frontmatter) become a visible <Todo>; anything else is shown as plain text.
+import Todo from './Todo.astro';
+
+interface Props {
+  value: string;
+}
+
+const PREFIX = 'TODO(hus):';
+const { value } = Astro.props;
+const isTodo = value.startsWith(PREFIX);
+const text = isTodo ? value.slice(PREFIX.length).trim() : value;
+---
+
+{isTodo ? <Todo>{text}</Todo> : text}

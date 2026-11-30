@@ -1,0 +1,44 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Field from '@/components/Field.astro';
+
+export async function getStaticPaths() {
+  const projects = await getCollection(
+    'projects',
+    ({ data }) => import.meta.env.DEV || !data.draft,
+  );
+  return projects.map((project) => ({ params: { slug: project.id }, props: { project } }));
+}
+
+const { project } = Astro.props;
+const { Content } = await render(project);
+const { title, summary, draft, stack, repo } = project.data;
+---
+
+<BaseLayout title={title} description={summary.startsWith('TODO(hus):') ? undefined : summary}>
+  <article class="max-w-measure">
+    <p>
+      <a href="/projects/">All projects</a>
+    </p>
+    <h1 class="mt-6 text-3xl">{title}</h1>
+    <p class="mt-4 text-lg text-muted">
+      <Field value={summary} />
+    </p>
+    {draft && <p class="mt-4 text-muted">Draft: only visible in development.</p>}
+    {(stack.length > 0 || repo) && (
+      <p class="mt-4 text-muted">
+        {stack.length > 0 && <>Stack: {stack.join(', ')}</>}
+        {repo && (
+          <>
+            {stack.length > 0 && ' · '}
+            <a href={repo}>Source</a>
+          </>
+        )}
+      </p>
+    )}
+    <div class="prose-sheet prose mt-8 max-w-none">
+      <Content />
+    </div>
+  </article>
+</BaseLayout>

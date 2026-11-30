@@ -7,6 +7,15 @@ export const site = {
   repo: 'https://github.com/ihusnjak/husnjak.me',
 } as const;
 
+// Contact details only Ivan can supply. `null` renders a TODO(hus) placeholder instead of a link.
+// `github` is derived from the repo owner above.
+export const contact = {
+  email: null as string | null, // public address, e.g. 'name@example.com'
+  linkedin: null as string | null, // full profile URL
+  github: 'https://github.com/ihusnjak',
+  cv: null as string | null, // path under /cv/, e.g. '/cv/ivan-husnjak.pdf', once the PDF is in public/cv/
+};
+
 // Order matters: a page's position here is its sheet number in the title block.
 export const nav = [
   { label: 'Home', href: '/' },

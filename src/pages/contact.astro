@@ -1,0 +1,43 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Todo from '@/components/Todo.astro';
+import RevisionCloud from '@/components/RevisionCloud.astro';
+import { contact } from '@/config/site';
+---
+
+<BaseLayout title="Contact" description="How to contact Ivan Husnjak.">
+  <div class="max-w-measure">
+    <h1 class="text-3xl">Contact</h1>
+
+    <dl class="mt-8 space-y-6">
+      <div>
+        <dt class="font-heading font-bold">Email</dt>
+        <dd class="mt-1">
+          {contact.email ? (
+            <a href={`mailto:${contact.email}`}>{contact.email}</a>
+          ) : (
+            <RevisionCloud>
+              <Todo>public contact email address</Todo>
+            </RevisionCloud>
+          )}
+        </dd>
+      </div>
+      <div>
+        <dt class="font-heading font-bold">LinkedIn</dt>
+        <dd class="mt-1">
+          {contact.linkedin ? (
+            <a href={contact.linkedin}>{contact.linkedin}</a>
+          ) : (
+            <Todo>LinkedIn profile URL</Todo>
+          )}
+        </dd>
+      </div>
+      <div>
+        <dt class="font-heading font-bold">GitHub</dt>
+        <dd class="mt-1">
+          <a href={contact.github}>{contact.github}</a>
+        </dd>
+      </div>
+    </dl>
+  </div>
+</BaseLayout>

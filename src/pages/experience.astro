@@ -1,0 +1,39 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Todo from '@/components/Todo.astro';
+import RevisionCloud from '@/components/RevisionCloud.astro';
+import TimelineItem from '@/components/TimelineItem.astro';
+import { contact } from '@/config/site';
+
+// experience.yaml lists the newest job first; revision letters run the other way (A = oldest).
+const entries = await getCollection('experience');
+const letter = (i: number) => String.fromCharCode(65 + entries.length - 1 - i);
+---
+
+<BaseLayout title="Experience" description="Work experience of Ivan Husnjak.">
+  <div class="max-w-measure">
+    <h1 class="text-3xl">Experience</h1>
+
+    <p class="mt-6">
+      {contact.cv ? (
+        <a href={contact.cv}>Download CV (PDF)</a>
+      ) : (
+        <RevisionCloud>
+          <Todo>
+            add the CV PDF to public/cv/ and set contact.cv in src/config/site.ts. The download link
+            appears then
+          </Todo>
+        </RevisionCloud>
+      )}
+    </p>
+
+    <ol class="mt-12 space-y-12">
+      {entries.map(({ data }, i) => (
+        <li>
+          <TimelineItem letter={letter(i)} {...data} />
+        </li>
+      ))}
+    </ol>
+  </div>
+</BaseLayout>
