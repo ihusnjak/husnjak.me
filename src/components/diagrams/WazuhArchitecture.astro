@@ -1,0 +1,169 @@
+---
+// Where the Wazuh agents sit and how they reach the server. No addresses, VLAN numbers or
+// hostnames on purpose. Colours come from the theme tokens, so it follows light and dark mode.
+// Same 300-unit grid as the other diagrams: labels are 13px or more on a phone, and the SVG is
+// never scaled below 280px wide (smaller screens scroll).
+---
+
+<svg
+  viewBox="0 0 300 540"
+  class="wazuh-arch"
+  role="img"
+  aria-labelledby="wz-title wz-desc"
+  xmlns="http://www.w3.org/2000/svg"
+>
+  <title id="wz-title">Wazuh server, agents and alert path</title>
+  <desc id="wz-desc">
+    The Wazuh server sits in the management zone, together with five agents: three Proxmox nodes,
+    the backup server and the Tailscale subnet router. Four more agents sit outside it: the OPNsense
+    firewall itself, the Headscale coordination server and the egress proxy in the DMZ, and the AI
+    coding agent VM in its own VLAN. Their reports travel on TCP 1514 and 1515 through OPNsense and
+    then the MikroTik router to the server. Alerts of level 10 and higher leave the server as an
+    HTTPS webhook to a private Discord channel.
+  </desc>
+
+  <defs>
+    <marker
+      id="wz-arrow"
+      viewBox="0 0 10 10"
+      refX="9"
+      refY="5"
+      markerWidth="7"
+      markerHeight="7"
+      orient="auto-start-reverse"
+    >
+      <path d="M0 0 L10 5 L0 10 z" fill="var(--graphite)"></path>
+    </marker>
+  </defs>
+
+  <style>
+    .wazuh-arch {
+      min-width: 280px;
+    }
+    .box {
+      fill: var(--sheet);
+      stroke: var(--frame);
+      stroke-width: 1.5;
+    }
+    .zone {
+      fill: none;
+      stroke: var(--grid);
+      stroke-width: 1.5;
+      stroke-dasharray: 6 4;
+    }
+    .line {
+      fill: none;
+      stroke: var(--graphite);
+      stroke-width: 1.5;
+    }
+    .t-sub {
+      fill: var(--muted);
+      font-family: var(--font-sans);
+      font-size: 13px;
+    }
+    .t-head {
+      fill: var(--graphite);
+      font-family: var(--font-heading);
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .mid {
+      text-anchor: middle;
+    }
+    .end {
+      text-anchor: end;
+    }
+  </style>
+
+  <!-- Discord and the alert path -->
+  <rect class="box" x="162" y="6" width="130" height="50"></rect>
+  <text class="t-head mid" x="227" y="29">
+    Discord
+  </text>
+  <text class="t-sub mid" x="227" y="47">
+    private channel
+  </text>
+  <path class="line" d="M227 138 V58" marker-end="url(#wz-arrow)"></path>
+  <text class="t-sub end" x="219" y="78">
+    HTTPS webhook,
+  </text>
+  <text class="t-sub end" x="219" y="95">
+    level 10+
+  </text>
+
+  <!-- Management zone -->
+  <rect class="zone" x="4" y="104" width="292" height="176"></rect>
+  <text class="t-head" x="16" y="126">
+    Management zone
+  </text>
+
+  <rect class="box" x="14" y="138" width="272" height="52"></rect>
+  <text class="t-head mid" x="150" y="161">
+    Wazuh server
+  </text>
+  <text class="t-sub mid" x="150" y="180">
+    manager, indexer, dashboard
+  </text>
+
+  <path class="line" d="M73 204 V192" marker-end="url(#wz-arrow)"></path>
+  <rect class="box" x="14" y="204" width="272" height="64"></rect>
+  <text class="t-head mid" x="150" y="227">
+    5 agents
+  </text>
+  <text class="t-sub mid" x="150" y="246">
+    3 Proxmox nodes, backup server,
+  </text>
+  <text class="t-sub mid" x="150" y="262">
+    Tailscale subnet router
+  </text>
+
+  <!-- Outside the management zone -->
+  <path class="line" d="M150 312 V282" marker-end="url(#wz-arrow)"></path>
+  <text class="t-sub" x="158" y="301">
+    TCP 1514/1515
+  </text>
+  <rect class="box" x="14" y="312" width="272" height="40"></rect>
+  <text class="t-head mid" x="150" y="337">
+    MikroTik router
+  </text>
+
+  <path class="line" d="M150 380 V354" marker-end="url(#wz-arrow)"></path>
+  <text class="t-sub" x="158" y="372">
+    TCP 1514/1515
+  </text>
+  <rect class="box" x="14" y="380" width="272" height="52"></rect>
+  <text class="t-head mid" x="150" y="403">
+    OPNsense
+  </text>
+  <text class="t-sub mid" x="150" y="422">
+    firewall, with its own agent
+  </text>
+
+  <path class="line" d="M73 460 V434" marker-end="url(#wz-arrow)"></path>
+  <path class="line" d="M227 460 V434" marker-end="url(#wz-arrow)"></path>
+  <text class="t-sub mid" x="150" y="452">
+    TCP 1514/1515
+  </text>
+
+  <rect class="box" x="14" y="460" width="118" height="74"></rect>
+  <text class="t-head mid" x="73" y="484">
+    DMZ
+  </text>
+  <text class="t-sub mid" x="73" y="504">
+    Headscale,
+  </text>
+  <text class="t-sub mid" x="73" y="521">
+    egress proxy
+  </text>
+
+  <rect class="box" x="168" y="460" width="118" height="74"></rect>
+  <text class="t-head mid" x="227" y="484">
+    Agent VLAN
+  </text>
+  <text class="t-sub mid" x="227" y="504">
+    AI coding
+  </text>
+  <text class="t-sub mid" x="227" y="521">
+    agent VM
+  </text>
+</svg>
