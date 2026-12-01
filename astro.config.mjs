@@ -61,7 +61,7 @@ function cspHashes() {
         for (const tag of ['script', 'style']) {
           const placeholder = `__${tag.toUpperCase()}_HASHES__`;
           if (!text.includes(placeholder)) throw new Error(`_headers has no ${placeholder}`);
-          text = text.replace(placeholder, [...found[tag]].sort().join(' '));
+          text = text.replaceAll(placeholder, [...found[tag]].sort().join(' '));
         }
         writeFileSync(file, text);
       },

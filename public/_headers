@@ -14,3 +14,9 @@
 /_astro/*
   ! Cache-Control
   Cache-Control: public, max-age=31536000, immutable
+
+# The contact page is the one place that loads a third-party script: Cloudflare Turnstile
+# (spam check). Same policy plus its script and frame origin; connect-src stays 'self'.
+/contact/*
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'self'; script-src 'self' __SCRIPT_HASHES__ https://challenges.cloudflare.com; style-src 'self' __STYLE_HASHES__; frame-src https://challenges.cloudflare.com; img-src 'self' data:; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'
