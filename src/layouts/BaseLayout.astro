@@ -48,9 +48,36 @@ const sheet = sheets.sheetOf(currentPath);
         <main id="main" class="px-gutter pt-s4 md:pt-s5">
           <slot />
         </main>
-        <TitleBlock title={title} sheet={sheet} total={sheets.total} />
+        <div class="sheet-foot">
+          <slot name="foot" />
+          <TitleBlock title={title} sheet={sheet} total={sheets.total} />
+        </div>
       </div>
       <Footer />
     </div>
   </body>
 </html>
+
+<style>
+  /* Optional `foot` content (the home page's revisions and notes) sits above the title block, or
+     beside it from 1440, where there is room. Pages without it look as before. */
+  .sheet-foot {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    margin-top: var(--space-6);
+  }
+  .sheet-foot > :global(.drawing-notes) {
+    margin-inline: var(--gutter);
+  }
+  @media (min-width: 90rem) {
+    .sheet-foot {
+      flex-direction: row;
+      align-items: stretch;
+      gap: var(--space-3);
+    }
+    .sheet-foot > :global(.drawing-notes) {
+      margin-inline: var(--gutter) 0;
+    }
+  }
+</style>

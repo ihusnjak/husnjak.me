@@ -1,0 +1,123 @@
+---
+// Home page only: a revisions table and a notes block beside the title block, in the same
+// drawing-sheet style. Revisions come from the case studies' dates at build time; the notes
+// come from src/config/site.ts.
+import { getCollection } from 'astro:content';
+import { drawingNotes, firstIssue } from '@/config/site';
+import { buildRevisions } from '@/lib/revisions';
+
+const projects = await getCollection('projects', ({ data }) => import.meta.env.DEV || !data.draft);
+const revisions = buildRevisions(
+  projects.map((p) => p.data),
+  firstIssue,
+);
+---
+
+<div class="drawing-notes">
+  <div class="cell">
+    <table>
+      <caption class="sr-only">Revisions</caption>
+      <thead>
+        <tr>
+          <th scope="col">Rev</th>
+          <th scope="col">Date</th>
+          <th scope="col">Description</th>
+        </tr>
+      </thead>
+      <tbody>
+        {revisions.map((r) => (
+          <tr>
+            <th scope="row" class="rev">
+              {r.rev}
+            </th>
+            <td class="date">
+              <time datetime={r.date}>{r.date}</time>
+            </td>
+            <td>{r.description}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <div class="cell notes">
+    <h2>Notes</h2>
+    <ol>
+      {drawingNotes.map((note) => (
+        <li>{note}</li>
+      ))}
+    </ol>
+  </div>
+</div>
+
+<style>
+  /* Lines are the 1px gaps of a grid on a --frame background, like the title block. */
+  .drawing-notes {
+    display: grid;
+    gap: 1px;
+    padding: 1px;
+    background-color: var(--frame);
+  }
+  .cell {
+    background-color: var(--sheet);
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--text-sm);
+    line-height: 1.4;
+  }
+  th,
+  td {
+    padding: var(--space-1) var(--space-2);
+    text-align: left;
+    vertical-align: top;
+  }
+  thead th {
+    color: var(--muted);
+    font-weight: 400;
+    line-height: 1.3;
+  }
+  tbody tr {
+    border-top: 1px solid var(--rule);
+  }
+  .rev {
+    font-family: var(--font-heading);
+    font-weight: 400;
+  }
+  .rev,
+  .date {
+    width: 1%;
+    white-space: nowrap;
+  }
+  .notes {
+    padding: var(--space-1) var(--space-2);
+  }
+  h2 {
+    color: var(--muted);
+    font-family: var(--font-sans);
+    font-size: var(--text-sm);
+    font-weight: 400;
+    line-height: 1.3;
+  }
+  ol {
+    margin-top: var(--space-1);
+    padding-left: var(--space-3);
+    list-style: decimal;
+    font-size: var(--text-sm);
+    line-height: 1.4;
+  }
+
+  @media (min-width: 48rem) {
+    .drawing-notes {
+      grid-template-columns: minmax(0, 1fr) minmax(0, var(--notes-width));
+    }
+  }
+  /* Beside the title block: its bottom edge is the sheet's own border, so no bottom line here. */
+  @media (min-width: 90rem) {
+    .drawing-notes {
+      flex: 1;
+      min-width: 0;
+      padding-bottom: 0;
+    }
+  }
+</style>
