@@ -470,3 +470,19 @@ Blog routes for the `posts` collection, contact form.
 - The total grows by one with every new case study, and the numbers of case studies shift when the order changes. That is the point of a real sequence, not a fixed "of 5".
 - The earlier "Sheet n of 5" wording in this file (Signature: title block) is the original design; the code now counts case studies too.
 - The previous PR (#34) is merged; this is a new branch from `main`.
+
+## Revisions and notes beside the title block (`feat/home-sheet-notes`)
+
+- [x] **Home page only:** a revisions table (Rev, Date, Description: the last 3 entries, newest first) and a numbered notes block beside the title block from 1440, stacked above it below that. Same 1px frame lines, fonts and tokens; both themes. At 1440 and 1920 the page is exactly as tall as before (the block is the title block's height); on phones and tablets the stack adds about 316 px (375) and 200 px (768).
+- [x] **Revisions are generated at build time** (`src/lib/revisions.ts`, 4 tests): the fixed first issue (`firstIssue` in `src/config/site.ts`, A, 2026-11-30) plus one entry per case study with an ISO `date`, lettered oldest first (equal dates ordered by `order`). Currently D Wazuh, C AI agent, B Homelab. Nothing to maintain except the `date` in a new case study's frontmatter.
+- [x] **Dates added:** homelab and ai-agent-vm 2026-11-30, wazuh-siem 2026-12-01 (the homelab TODO(hus) date placeholder is gone).
+- [x] **Notes** are `drawingNotes` in `src/config/site.ts`; edit them there.
+- [x] **Verified:** check (40 tests), build, prettier, visual (0 problems), contrast.
+
+**Notes**
+
+- With 3 or more case studies the first issue (A) drops out of the table; it shows again only if there are fewer than 3 case studies.
+- The description is the case study title as is, so the homelab row reads "Homelab case study".
+- A case study with a missing or non-ISO date is skipped, so a TODO placeholder never reaches the table.
+- `TitleBlock` no longer owns its top margin: `BaseLayout` wraps it in `.sheet-foot` (64 px above, same as before) with an optional `foot` slot. Other pages look as before.
+- The previous PR (#35) is merged; this is a new branch from `main`.
