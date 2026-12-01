@@ -11,11 +11,11 @@ My personal site: who I am, what I work on, and case studies of infrastructure a
 - [Astro](https://astro.build) 7 (static output), TypeScript in strict mode
 - React islands only where client state is needed (theme toggle, mobile menu)
 - Tailwind CSS v4 and its typography plugin; MDX for the case studies
-- Fonts self-hosted through Fontsource; no third-party scripts, trackers or font CDNs
+- Fonts self-hosted through Fontsource; no trackers or font CDNs, and the only third-party script is Cloudflare Turnstile on the contact page
 
 ## How it's built and deployed
 
-Cloudflare Pages builds the site from this repository and publishes every merge to `main`. Every pull request gets its own preview URL. A GitHub Actions workflow runs the checks (types and tests, build, visual layout checks, formatting) and is a required status check. `main` is protected: a pull request is required, history stays linear, and force pushes and deletion are blocked. A bad deploy is rolled back in Cloudflare Pages, then fixed with a revert PR. Security headers (HSTS, a strict Content-Security-Policy with build-time hashes, Permissions-Policy) are set in `public/_headers`, and there is a `security.txt`.
+Cloudflare Pages builds the site from this repository and publishes every merge to `main`. Every pull request gets its own preview URL. A GitHub Actions workflow runs the checks (types and tests, build, visual layout checks, formatting) and is a required status check. `main` is protected: a pull request is required, history stays linear, and force pushes and deletion are blocked. A bad deploy is rolled back in Cloudflare Pages, then fixed with a revert PR. Security headers (HSTS, a strict Content-Security-Policy with build-time hashes, Permissions-Policy) are set in `public/_headers`, and there is a `security.txt`. The contact form posts to a Pages Function (`functions/api/contact.ts`) that checks a Turnstile token and forwards the message by email through Cloudflare Email Service; nothing is stored. Its secrets live in the Pages project settings.
 
 ## How it's developed
 

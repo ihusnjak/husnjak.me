@@ -4,7 +4,7 @@ Static portfolio for an Infrastructure, DevOps & Security Engineer. Audience: re
 
 ## Stack
 
-- Astro 7 (static output, no adapter), TypeScript strict
+- Astro 7 (static output, no adapter), TypeScript strict; one Cloudflare Pages Function, `functions/api/contact.ts`
 - React islands only where client state is needed (ThemeToggle, MobileNav)
 - Tailwind CSS v4 via @tailwindcss/vite (config in src/styles/global.css) + @tailwindcss/typography
 - MDX, @astrojs/sitemap; fonts self-hosted via Fontsource (B612, Atkinson Hyperlegible Next)
@@ -29,7 +29,7 @@ own connectivity check, so write scaffold files by hand.
 
 ## Structure
 
-- src/pages/ routes · src/layouts/ · src/components/ (.astro) · src/components/react/ (islands)
+- functions/api/contact.ts (Pages Function; logic and tests in src/lib/contact.ts) · src/pages/ routes · src/layouts/ · src/components/ (.astro) · src/components/react/ (islands)
 - src/content.config.ts schemas: projects, posts (no routes yet), experience
 - src/content/projects/*.md(x) · src/content/experience.yaml · src/config/site.ts · public/cv/
 
@@ -48,7 +48,7 @@ own connectivity check, so write scaffold files by hand.
 - Title block shows real git short SHA + build date (`__BUILD_SHA__` / `__BUILD_DATE__`), never fake data.
 - No gradients, shadows, glassmorphism, emoji bullets, centered hero + cards, stock imagery, numbering on non-sequences.
 - WCAG AA contrast in both themes, visible focus, labelled controls, reduced motion respected.
-- Default to .astro; React only for client state. No third-party scripts, trackers or font CDNs.
+- Default to .astro; React only for client state. No third-party scripts, trackers or font CDNs. One exception: Cloudflare Turnstile on /contact/ only (the CSP in public/_headers allows `challenges.cloudflare.com` for that path alone).
 
 ## Layout and spacing
 

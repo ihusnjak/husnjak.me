@@ -363,3 +363,28 @@ Blog routes for the `posts` collection, contact form.
 **Notes**
 
 - Wording is Ivan's; the agent did not re-check the PDF text.
+
+## Contact form (`feat/contact-form`)
+
+- [x] **Form on /contact/:** name, email, message and a hidden honeypot. Intro text, the form, a one-line privacy note, then the existing email, LinkedIn and GitHub entries under "Other ways". Labels, `aria-describedby` and `aria-invalid` errors, a `role="status"` message, focus moves to the first bad field or to the result. Styled only with existing tokens (new `.form` and `.btn-primary` rules, `--turnstile-height`).
+- [x] **`functions/api/contact.ts`** (Pages Function) is a thin wrapper; the logic is in `src/lib/contact.ts`: validation (name 1-100, email up to 254 and a strict address pattern, message 10-5000, no control characters), 16 KB body limit, honeypot, Turnstile `siteverify`, then the send. Responses are generic JSON; only Cloudflare error codes are logged. Nothing is stored.
+- [x] **Email:** Pages Functions cannot use the `send_email` binding, so the function calls the Email Service REST API (`POST /accounts/{CF_ACCOUNT_ID}/email/sending/send`). From `ivan@husnjak.me` ("husnjak.me contact form"), to the `CONTACT_TO` secret, `reply_to` is the visitor's validated address.
+- [x] **CSP:** a `/contact/*` rule in `public/_headers` replaces the catch-all CSP with the same policy plus `https://challenges.cloudflare.com` in `script-src` and `frame-src`. No `unsafe-inline`; `connect-src` stays `'self'` (falls back to `default-src`). `cspHashes` now fills the placeholders on every line.
+- [x] **Tests:** 11 new unit tests in `src/lib/contact.test.ts` (validation boundaries, header injection, and the whole handler with a mocked `fetch`: honeypot, 400, 403, 502, 500, 405, 413, exact email payload). The Turnstile test secrets are Cloudflare's official ones.
+- [ ] **Dashboard setup and live test (Ivan):** see the checklist below. Until the secrets and the sending domain exist, the form shows the generic failure message.
+
+**Dashboard checklist**
+
+1. **Turnstile** (done): the widget's hostnames must include `husnjak.me` and the project's `pages.dev` hostname, so previews work. Site key is in `src/config/site.ts` (public); the secret `TURNSTILE_SECRET_KEY` is in Pages for Production and Preview.
+2. **Sending domain:** Compute > Email Service > Email Sending > Onboard Domain > `husnjak.me`. It adds records on `cf-bounce.husnjak.me` (MX, SPF, DKIM) and proposes a DMARC record. With `p=reject` and strict alignment, DKIM passes aligned (`d=husnjak.me`, From `ivan@husnjak.me`); SPF does not align under `aspf=s` (the envelope sender is `cf-bounce.husnjak.me`), which is fine because DMARC needs only one. Keep **exactly one** `_dmarc` TXT record: keep your own and do not add a second. Root SPF for Email Routing is untouched. Check with `dig TXT cf-bounce.husnjak.me`, `dig TXT cf-bounce._domainkey.husnjak.me`, `dig MX cf-bounce.husnjak.me`.
+3. **Destination:** your Gmail address is _Verified_ under Email Routing > Destination addresses.
+4. **API token:** Profile > API Tokens > Create custom token. Permission: Account > **Email Sending: Edit**. Account resources: include only this account. No other permissions. Optional expiry.
+5. **Pages > Settings > Variables and Secrets**, for **Production and Preview**: `TURNSTILE_SECRET_KEY` (secret), `EMAIL_API_TOKEN` (secret), `CF_ACCOUNT_ID` (plain text), `CONTACT_TO` (secret, your Gmail address). Redeploy afterwards. No bindings are needed.
+6. **Rate limiting rule:** Security > Security rules > Create rule > Rate limiting. Expression `http.request.uri.path eq "/api/contact" and http.request.method eq "POST"`, characteristic IP. The Free plan allows one rule with a 10 second period and a 10 second block: 5 requests per 10 seconds. "5 per 10 minutes" needs the Business plan (Pro: periods up to 1 minute). Turnstile is the main spam protection either way.
+7. **Test on the PR preview:** send a message (arrives in Gmail with Reply-To set to the visitor; "Show original" shows `DKIM: PASS with domain husnjak.me` and `DMARC: PASS`); submit empty fields (field errors); check the browser console for CSP errors.
+
+**Notes**
+
+- `_headers` rules only apply to static files, not to Function responses, so the JSON responses set `cache-control: no-store` themselves.
+- Turnstile loads only on /contact/. The site key is read at build time: the real key on Cloudflare builds (`CF_PAGES` is set), Cloudflare's always-pass test key locally and in CI.
+- Checked in headless Chrome with a throw-away script (not in the repo): Turnstile and `/api/contact` stubbed, `/contact/*` CSP applied. Keyboard-only use, focus handling, error and success states and the widget reset work; inline scripts are still blocked. The real widget and the real send could not be tested from the VM (`challenges.cloudflare.com`, `api.cloudflare.com` and `*.pages.dev` are not on the proxy allow-list).
