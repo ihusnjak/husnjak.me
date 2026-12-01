@@ -13,6 +13,7 @@
     "format": "prettier --write .",
     "todos": "grep -rn 'TODO(hus)' src || true",
     "visual": "node scripts/visual.mjs",
+    "og": "node scripts/og-image.mjs",
     "contrast": "node scripts/contrast.mjs && node scripts/contrast-pages.mjs"
   },
   "dependencies": {

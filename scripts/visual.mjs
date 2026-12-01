@@ -53,6 +53,7 @@ const types = {
   '.avif': 'image/avif',
   '.webp': 'image/webp',
   '.jpg': 'image/jpeg',
+  '.png': 'image/png',
   '.pdf': 'application/pdf',
 };
 const server = createServer((req, res) => {
@@ -101,6 +102,35 @@ async function waitForChrome() {
     await new Promise((r) => setTimeout(r, 500));
   }
   throw new Error('headless Chrome did not start (is Docker running?)');
+}
+
+// Runs inside the page: social tags on every page, Person JSON-LD on the home page only.
+function headProblems(isHome) {
+  const problems = [];
+  const meta = (sel) => document.head.querySelector(sel)?.getAttribute('content');
+  const image = 'https://husnjak.me/og.png';
+  if (meta('meta[property="og:image"]') !== image)
+    problems.push('og:image missing or not absolute');
+  if (meta('meta[property="og:image:width"]') !== '1200') problems.push('og:image:width != 1200');
+  if (meta('meta[property="og:image:height"]') !== '630') problems.push('og:image:height != 630');
+  if (!meta('meta[property="og:image:alt"]')) problems.push('og:image:alt missing');
+  if (meta('meta[name="twitter:card"]') !== 'summary_large_image')
+    problems.push('twitter:card is not summary_large_image');
+  if (meta('meta[name="twitter:image"]') !== image) problems.push('twitter:image missing');
+  const ld = [...document.querySelectorAll('script[type="application/ld+json"]')];
+  if (ld.length !== (isHome ? 1 : 0))
+    problems.push(`${ld.length} JSON-LD block(s), expected ${isHome ? 1 : 0}`);
+  for (const el of ld) {
+    try {
+      const data = JSON.parse(el.textContent);
+      if (data['@type'] !== 'Person') problems.push('JSON-LD is not a Person');
+      if (/@[a-z0-9-]+\.|mailto|"email"|"telephone"/i.test(el.textContent))
+        problems.push('JSON-LD contains an email or phone field');
+    } catch {
+      problems.push('JSON-LD does not parse');
+    }
+  }
+  return problems;
 }
 
 // Runs inside the page. Returns a list of problems (strings).
@@ -247,6 +277,8 @@ try {
           tol: TOL,
           maxCh: MAX_CH,
         });
+        if (theme === 'light' && width === 1440)
+          problems.push(...(await page.evaluate(headProblems, path === '/')));
         if (dark !== (theme === 'dark')) problems.push(`theme did not switch to ${theme}`);
         const slug =
           path === '/' ? 'home' : path.replace(/^\/|\/$|\.html$/g, '').replace(/\//g, '-');

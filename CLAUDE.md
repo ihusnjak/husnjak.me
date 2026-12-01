@@ -17,6 +17,7 @@ Static portfolio for an Infrastructure, DevOps & Security Engineer. Audience: re
 - npm run check — astro check (types + content schemas), then the unit tests (`npm test`, Node's built-in runner on `src/**/*.test.ts`)
 - npm run format — prettier --write .
 - npm run visual — screenshots + layout assertions for every page at 375/768/1440/1920, both themes (headless Chrome in Docker, playwright-core as client; run `npm run build` first; also runs in CI)
+- npm run og — regenerate public/og.png, the social preview image (headless Chrome in Docker; run after changing the name, role or tokens)
 - npm run contrast — token pairs, then every built page in both themes (headless Chrome in Docker; run `npm run build` first)
 - npm run todos — list open TODO(hus) placeholders
 

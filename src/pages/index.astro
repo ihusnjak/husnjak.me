@@ -5,6 +5,7 @@ import Portrait from '@/components/Portrait.astro';
 import { getCollection } from 'astro:content';
 import { site } from '@/config/site';
 import { sortProjects } from '@/lib/projects';
+import { jsonLdText, personJsonLd } from '@/lib/seo';
 
 // The featured projects, in the same order as the Projects page.
 const featured = sortProjects(
@@ -13,6 +14,7 @@ const featured = sortProjects(
 ---
 
 <BaseLayout title="Home">
+  <script slot="head" type="application/ld+json" is:inline set:html={jsonLdText(personJsonLd())} />
   <div>
     <div class="grid gap-s3 md:grid-cols-[1fr_auto] md:gap-x-s4">
       <div class="md:col-start-2 md:row-span-1 md:row-start-1">
