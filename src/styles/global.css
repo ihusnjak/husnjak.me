@@ -73,6 +73,7 @@
   --sheet-max: 72rem; /* the sheet; content is this minus 2 x --gutter and the 1px frame */
   --measure: 68ch; /* body text line length, 60-75 characters */
   --titleblock-width: 22rem;
+  --turnstile-height: 4.0625rem; /* 65px: the Turnstile widget, reserved so the layout does not jump */
   --portrait-small-mobile: 8rem;
   --portrait-small: 11rem;
   --portrait-large-mobile: 12rem;
@@ -242,6 +243,84 @@
     width: 0.5em;
     height: 0.5em;
     background-color: var(--blueline);
+  }
+
+  /* Contact form: sheet-coloured controls with a frame border; the focus ring is the global one. */
+  .form {
+    display: grid;
+    gap: var(--space-3);
+    max-width: var(--measure);
+  }
+  .form-field {
+    display: grid;
+    gap: var(--space-1);
+  }
+  .form label {
+    font-family: var(--font-heading);
+    font-weight: 700;
+  }
+  .form input,
+  .form textarea {
+    width: 100%;
+    padding: var(--space-1) var(--space-2);
+    border: 1px solid var(--frame);
+    background-color: var(--sheet);
+    color: var(--graphite);
+    font: inherit;
+  }
+  .form textarea {
+    resize: vertical;
+  }
+  .form [aria-invalid='true'] {
+    border-color: var(--blueline);
+    border-width: 2px;
+  }
+  .form-hint,
+  .form-error {
+    margin: 0;
+    font-size: 0.875rem;
+    color: var(--muted);
+  }
+  .form-error {
+    color: var(--graphite);
+    border-left: 2px solid var(--blueline);
+    padding-left: var(--space-1);
+  }
+  .form-trap {
+    position: absolute;
+    left: -10000px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .form-turnstile {
+    min-height: var(--turnstile-height);
+  }
+  .form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+  }
+  .form-status {
+    margin: 0;
+  }
+  .btn-primary {
+    padding: var(--space-1) var(--space-3);
+    border: 1px solid var(--blueline);
+    background-color: var(--blueline);
+    color: var(--sheet);
+    font-family: var(--font-heading);
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .btn-primary:hover:not(:disabled) {
+    background-color: transparent;
+    color: var(--blueline);
+  }
+  .btn-primary:disabled {
+    opacity: 0.6;
+    cursor: progress;
   }
 }
 
