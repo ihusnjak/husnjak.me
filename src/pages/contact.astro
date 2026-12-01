@@ -3,6 +3,7 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import Todo from '@/components/Todo.astro';
 import RevisionCloud from '@/components/RevisionCloud.astro';
 import EmailLink from '@/components/EmailLink.astro';
+import ContactForm from '@/components/ContactForm.astro';
 import { contact } from '@/config/site';
 ---
 
@@ -10,35 +11,53 @@ import { contact } from '@/config/site';
   <div>
     <h1 class="text-3xl">Contact</h1>
 
-    <dl class="mt-s4 space-y-s3">
-      <div>
-        <dt class="font-heading font-bold">Email</dt>
-        <dd class="mt-s1">
-          {contact.email ? (
-            <EmailLink user={contact.email.user} domain={contact.email.domain} />
-          ) : (
-            <RevisionCloud>
-              <Todo>public contact email address</Todo>
-            </RevisionCloud>
-          )}
-        </dd>
-      </div>
-      <div>
-        <dt class="font-heading font-bold">LinkedIn</dt>
-        <dd class="mt-s1">
-          {contact.linkedin ? (
-            <a href={contact.linkedin}>{contact.linkedin}</a>
-          ) : (
-            <Todo>LinkedIn profile URL</Todo>
-          )}
-        </dd>
-      </div>
-      <div>
-        <dt class="font-heading font-bold">GitHub</dt>
-        <dd class="mt-s1">
-          <a href={contact.github}>{contact.github}</a>
-        </dd>
-      </div>
-    </dl>
+    <p class="mt-s4">
+      Open to infrastructure, DevOps and security roles: on-site in Osijek, hybrid or remote. I
+      usually reply within two working days.
+    </p>
+
+    <div class="mt-s4">
+      <ContactForm />
+      <p class="mt-s2 text-sm text-muted">
+        Messages are forwarded to me by email and not stored. Spam protection by Cloudflare
+        Turnstile.
+      </p>
+    </div>
+
+    <section class="section mt-s6" aria-labelledby="other-ways">
+      <h2 id="other-ways" class="section-title text-xl">
+        Other ways
+      </h2>
+      <dl class="mt-s2 space-y-s3">
+        <div>
+          <dt class="font-heading font-bold">Email</dt>
+          <dd class="mt-s1">
+            {contact.email ? (
+              <EmailLink user={contact.email.user} domain={contact.email.domain} />
+            ) : (
+              <RevisionCloud>
+                <Todo>public contact email address</Todo>
+              </RevisionCloud>
+            )}
+          </dd>
+        </div>
+        <div>
+          <dt class="font-heading font-bold">LinkedIn</dt>
+          <dd class="mt-s1">
+            {contact.linkedin ? (
+              <a href={contact.linkedin}>{contact.linkedin}</a>
+            ) : (
+              <Todo>LinkedIn profile URL</Todo>
+            )}
+          </dd>
+        </div>
+        <div>
+          <dt class="font-heading font-bold">GitHub</dt>
+          <dd class="mt-s1">
+            <a href={contact.github}>{contact.github}</a>
+          </dd>
+        </div>
+      </dl>
+    </section>
   </div>
 </BaseLayout>

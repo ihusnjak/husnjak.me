@@ -18,6 +18,16 @@ export const contact = {
   cv: '/cv/ivan-husnjak-cv.pdf', // path under /cv/ (file in public/cv/)
 };
 
+// Contact form. The Turnstile site key is public by design; the secret key lives only in the
+// Cloudflare Pages settings. Local builds and CI use Cloudflare's official always-pass test key.
+export const contactForm = {
+  turnstileSiteKey: '0x4AAAAAAGa7F4X-OUNX52RL',
+  turnstileTestSiteKey: '1x00000000000000000000AA',
+  // One address only, so SPF/DKIM/DMARC alignment is simple. The destination is not in the repo:
+  // it is the CONTACT_TO secret in the Pages settings.
+  from: { address: 'ivan@husnjak.me', name: 'husnjak.me contact form' },
+};
+
 // Order matters: a page's position here is its sheet number in the title block.
 export const nav = [
   { label: 'Home', href: '/' },
