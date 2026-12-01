@@ -185,3 +185,44 @@ test('only POST is allowed, and oversized bodies are refused', async () => {
   assert.equal(big.status, 413);
   assert.equal(calls.length, 0);
 });
+
+test('the send request body has exactly the shape the Email Sending API documents', async () => {
+  const { fn, calls } = mockFetch(true);
+  await handleContact(post(full), env, settings, fn);
+  const mail = JSON.parse(String(calls[1].init?.body));
+  // from is an object; to and reply_to are plain strings; no html and no custom headers.
+  assert.deepEqual(mail, {
+    from: { address: 'ivan@husnjak.me', name: 'husnjak.me contact form' },
+    to: 'me@example.com',
+    reply_to: 'ada@example.org',
+    subject: 'Portfolio contact: Ada',
+    text: `Name: Ada\nEmail: ada@example.org\n\n${good.message}\n`,
+  });
+  assert.deepEqual(Object.keys(mail).sort(), ['from', 'reply_to', 'subject', 'text', 'to']);
+});
+
+test('a failed send logs the status, code and API message but no private data', async () => {
+  const logged: string[] = [];
+  const original = console.error;
+  console.error = (...args: unknown[]) => void logged.push(args.join(' '));
+  try {
+    const fn = async (url: string) =>
+      url.includes('turnstile')
+        ? new Response(JSON.stringify({ success: true }))
+        : new Response(
+            JSON.stringify({
+              success: false,
+              errors: [{ code: 10202, message: 'email.sending.error.email.invalid' }],
+            }),
+            { status: 400 },
+          );
+    const res = await handleContact(post(full), env, settings, fn);
+    assert.equal(res.status, 502);
+  } finally {
+    console.error = original;
+  }
+  assert.deepEqual(logged, ['contact: send failed 400 10202 email.sending.error.email.invalid']);
+  for (const secret of ['token', 'ada@example.org', 'me@example.com', good.message]) {
+    assert.ok(!logged.join('\n').includes(secret), secret);
+  }
+});
