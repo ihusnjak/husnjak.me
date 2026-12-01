@@ -438,3 +438,11 @@ Blog routes for the `posts` collection, contact form.
 - `jsonLdText` escapes `<` as `<` so the content can never close the script element.
 - The image has no SHA or build date: it is static, so those would go stale.
 - The previous branch's PR (#31) was merged; this is a new branch from `main`.
+
+## Home page description (`fix/home-description`)
+
+- [x] The Home page passes its own description (about 150 characters: role, Osijek, main skills, case studies and CV) to `BaseLayout`, so `meta description` and `og:description` are no longer the short site default. LinkedIn Post Inspector warned the old one was under 100 characters. Other pages keep `site.description`.
+
+**Notes**
+
+- The previous PR (#32) is merged; this is a new branch from `main`.

@@ -7,13 +7,17 @@ import { site } from '@/config/site';
 import { sortProjects } from '@/lib/projects';
 import { jsonLdText, personJsonLd } from '@/lib/seo';
 
+// Longer than the site default: LinkedIn warns about home page descriptions under 100 characters.
+const description =
+  'Ivan Husnjak, Infrastructure, DevOps & Security Engineer in Osijek, Croatia: Linux, Proxmox, high availability, CI/CD and network security. Case studies and CV.';
+
 // The featured projects, in the same order as the Projects page.
 const featured = sortProjects(
   await getCollection('projects', ({ data }) => data.featured && !data.draft),
 );
 ---
 
-<BaseLayout title="Home">
+<BaseLayout title="Home" description={description}>
   <script slot="head" type="application/ld+json" is:inline set:html={jsonLdText(personJsonLd())} />
   <div>
     <div class="grid gap-s3 md:grid-cols-[1fr_auto] md:gap-x-s4">
