@@ -28,7 +28,8 @@ export const contactForm = {
   from: { address: 'ivan@husnjak.me', name: 'husnjak.me contact form' },
 };
 
-// Order matters: a page's position here is its sheet number in the title block.
+// Order matters: a page's position here is its sheet number in the title block (the case studies
+// are numbered after these, see src/lib/sheets.ts).
 export const nav = [
   { label: 'Home', href: '/' },
   { label: 'About', href: '/about/' },
