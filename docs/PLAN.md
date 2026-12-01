@@ -486,3 +486,11 @@ Blog routes for the `posts` collection, contact form.
 - A case study with a missing or non-ISO date is skipped, so a TODO placeholder never reaches the table.
 - `TitleBlock` no longer owns its top margin: `BaseLayout` wraps it in `.sheet-foot` (64 px above, same as before) with an optional `foot` slot. Other pages look as before.
 - The previous PR (#35) is merged; this is a new branch from `main`.
+
+### Bottom strip (same branch)
+
+- [x] **One continuous strip:** Revisions, Notes and the title block run edge to edge along the bottom of the sheet; the sheet's own frame is the strip's left, right and bottom edge. Each box draws only its top line, and a box to the right of another also draws the line between them, so no border is doubled. Same height, tops aligned (the title block's rows stretch to fit).
+- [x] **Notes:** only "Currently building: a kill switch for my AI coding agent." Notes takes the width left over beside Revisions and the title block (two lines at 1440).
+- [x] **Below 1440 the boxes stack,** Revisions, Notes, title block, each full width with shared borders. On Home the title block is full width when stacked; other pages keep it right-aligned.
+- [x] **Zone references (A-D, 1-5)** now cover the sheet above the strip only (`BaseLayout` wraps them with the header and main), so they no longer land on the table. This shifts their positions slightly on every page.
+- [x] **Verified:** check (40 tests), build, prettier, visual (0 problems), contrast. Home is exactly as tall as before at 1440 and 1920.

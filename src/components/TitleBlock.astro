@@ -45,9 +45,11 @@ const date = __BUILD_DATE__;
   /* Lines are the 1px gaps of a grid sitting on a --frame background, so they match the sheet
      frame exactly. Only the top edge is drawn here (the sheet border closes the bottom). */
   .titleblock {
+    display: flex; /* stretches to the revisions and notes beside it on Home */
     animation: draw-in 0.7s ease-out;
   }
   dl {
+    flex: 1;
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 1px;

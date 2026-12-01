@@ -13,7 +13,7 @@ const revisions = buildRevisions(
 );
 ---
 
-<div class="drawing-notes">
+<div class="strip-box revisions">
   <div class="cell">
     <table>
       <caption class="sr-only">Revisions</caption>
@@ -39,7 +39,9 @@ const revisions = buildRevisions(
       </tbody>
     </table>
   </div>
-  <div class="cell notes">
+</div>
+<div class="strip-box notes">
+  <div class="cell notes-cell">
     <h2>Notes</h2>
     <ol>
       {drawingNotes.map((note) => (
@@ -50,14 +52,17 @@ const revisions = buildRevisions(
 </div>
 
 <style>
-  /* Lines are the 1px gaps of a grid on a --frame background, like the title block. */
-  .drawing-notes {
-    display: grid;
-    gap: 1px;
-    padding: 1px;
+  /* Same construction as the title block: a --frame background shows through as 1px lines. Each
+     box draws its top line only; Notes also draws the line to its left (from 1440, where it sits
+     beside Revisions). Left, right and bottom edges are the sheet's own frame. */
+  .strip-box {
+    display: flex;
+    padding-top: 1px;
     background-color: var(--frame);
   }
   .cell {
+    flex: 1;
+    min-width: 0;
     background-color: var(--sheet);
   }
   table {
@@ -89,7 +94,7 @@ const revisions = buildRevisions(
     width: 1%;
     white-space: nowrap;
   }
-  .notes {
+  .notes-cell {
     padding: var(--space-1) var(--space-2);
   }
   h2 {
@@ -107,17 +112,18 @@ const revisions = buildRevisions(
     line-height: 1.4;
   }
 
-  @media (min-width: 48rem) {
-    .drawing-notes {
-      grid-template-columns: minmax(0, 1fr) minmax(0, var(--notes-width));
-    }
-  }
-  /* Beside the title block: its bottom edge is the sheet's own border, so no bottom line here. */
   @media (min-width: 90rem) {
-    .drawing-notes {
+    .revisions {
+      flex: none;
+    }
+    .revisions table {
+      width: auto;
+    }
+    /* Notes takes the width Revisions and the title block leave. */
+    .notes {
       flex: 1;
       min-width: 0;
-      padding-bottom: 0;
+      padding-left: 1px;
     }
   }
 </style>

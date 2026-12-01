@@ -25,6 +25,7 @@ const sheets = sheetNumbering(
   projects.map((project) => project.id),
 );
 const sheet = sheets.sheetOf(currentPath);
+const hasFoot = Astro.slots.has('foot');
 ---
 
 <!doctype html>
@@ -43,12 +44,15 @@ const sheet = sheets.sheetOf(currentPath);
     <div class="mx-auto max-w-sheet md:px-s3 md:py-s4">
       <!-- The sheet fits its content (no fixed height), so the frame closes right after the title block. -->
       <div class="relative flex flex-col border-y border-frame bg-sheet md:border">
-        <SheetFrame />
-        <Header currentPath={currentPath} />
-        <main id="main" class="px-gutter pt-s4 md:pt-s5">
-          <slot />
-        </main>
-        <div class="sheet-foot">
+        <!-- The zone references cover this part only, so they never sit over the bottom strip. -->
+        <div class="relative">
+          <SheetFrame />
+          <Header currentPath={currentPath} />
+          <main id="main" class="px-gutter pt-s4 md:pt-s5">
+            <slot />
+          </main>
+        </div>
+        <div class:list={['sheet-foot', { 'has-foot': hasFoot }]}>
           <slot name="foot" />
           <TitleBlock title={title} sheet={sheet} total={sheets.total} />
         </div>
@@ -59,25 +63,34 @@ const sheet = sheets.sheetOf(currentPath);
 </html>
 
 <style>
-  /* Optional `foot` content (the home page's revisions and notes) sits above the title block, or
-     beside it from 1440, where there is room. Pages without it look as before. */
+  /* The bottom strip: optional `foot` boxes (the home page's revisions and notes) and the title
+     block share one row along the bottom of the sheet, edge to edge, so the sheet's own frame is
+     the strip's left, right and bottom edge. Each box draws only its top line, and the box to the
+     right of another also draws the line between them, so no border is doubled. Below 1440 the
+     boxes stack, each full width. Pages without `foot` keep the right-aligned title block. */
   .sheet-foot {
     display: flex;
     flex-direction: column;
-    gap: var(--space-3);
     margin-top: var(--space-6);
   }
-  .sheet-foot > :global(.drawing-notes) {
-    margin-inline: var(--gutter);
+  .sheet-foot.has-foot > :global(.titleblock) {
+    width: 100%;
+    margin: 0;
+  }
+  .sheet-foot.has-foot > :global(.titleblock) :global(dl) {
+    padding-left: 0;
   }
   @media (min-width: 90rem) {
-    .sheet-foot {
+    .sheet-foot.has-foot {
       flex-direction: row;
       align-items: stretch;
-      gap: var(--space-3);
     }
-    .sheet-foot > :global(.drawing-notes) {
-      margin-inline: var(--gutter) 0;
+    .sheet-foot.has-foot > :global(.titleblock) {
+      width: var(--titleblock-width);
+      flex: none;
+    }
+    .sheet-foot.has-foot > :global(.titleblock) :global(dl) {
+      padding-left: 1px;
     }
   }
 </style>

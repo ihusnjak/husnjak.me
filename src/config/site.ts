@@ -32,10 +32,7 @@ export const contactForm = {
 // `date` fields (src/lib/revisions.ts); only the first issue is fixed here. The notes are numbered
 // in the order listed.
 export const firstIssue = { date: '2026-11-30', description: 'First issue' };
-export const drawingNotes = [
-  'Currently building: a kill switch for my AI coding agent.',
-  'Open to infrastructure, DevOps and security roles.',
-];
+export const drawingNotes = ['Currently building: a kill switch for my AI coding agent.'];
 
 // Order matters: a page's position here is its sheet number in the title block (the case studies
 // are numbered after these, see src/lib/sheets.ts).
