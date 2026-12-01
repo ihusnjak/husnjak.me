@@ -1,6 +1,12 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { handleContact, LIMITS, MAX_BODY_BYTES, validateContact } from './contact.ts';
+import {
+  describeValue,
+  handleContact,
+  LIMITS,
+  MAX_BODY_BYTES,
+  validateContact,
+} from './contact.ts';
 
 // Cloudflare's official Turnstile test secrets: the first always passes, the second always fails.
 const PASS = '1x0000000000000000000000000000000AA';
@@ -201,28 +207,103 @@ test('the send request body has exactly the shape the Email Sending API document
   assert.deepEqual(Object.keys(mail).sort(), ['from', 'reply_to', 'subject', 'text', 'to']);
 });
 
-test('a failed send logs the status, code and API message but no private data', async () => {
+function captureErrors() {
   const logged: string[] = [];
   const original = console.error;
   console.error = (...args: unknown[]) => void logged.push(args.join(' '));
+  return { logged, restore: () => (console.error = original) };
+}
+
+const rejectingFetch = (errors: object[]) => async (url: string) =>
+  url.includes('turnstile')
+    ? new Response(JSON.stringify({ success: true }))
+    : new Response(JSON.stringify({ success: false, errors }), { status: 400 });
+
+test('describeValue reports length, edge whitespace and control char codes only', () => {
+  assert.deepEqual(describeValue('abc'), { length: 3, edgeWhitespace: false, controlChars: [] });
+  assert.deepEqual(describeValue(' abc'), { length: 4, edgeWhitespace: true, controlChars: [] });
+  assert.deepEqual(describeValue('abc\n'), { length: 4, edgeWhitespace: true, controlChars: [10] });
+  // A newline is normal in the body, so it is not reported there; other control characters are.
+  assert.deepEqual(describeValue('a\nb\tc\r\u0000', true), {
+    length: 7,
+    edgeWhitespace: false, // trim() does not strip NUL, so only the control char list shows it
+    controlChars: [0, 9, 13],
+  });
+  assert.deepEqual(describeValue('a\nb', false).controlChars, [10]);
+});
+
+test('a failed send logs every API error field and the shape of the values', async () => {
+  const cap = captureErrors();
   try {
-    const fn = async (url: string) =>
-      url.includes('turnstile')
-        ? new Response(JSON.stringify({ success: true }))
-        : new Response(
-            JSON.stringify({
-              success: false,
-              errors: [{ code: 10202, message: 'email.sending.error.email.invalid' }],
-            }),
-            { status: 400 },
-          );
-    const res = await handleContact(post(full), env, settings, fn);
+    const errors = [
+      {
+        code: 10202,
+        message: 'email.sending.error.email.invalid',
+        source: { pointer: '/to' },
+      },
+    ];
+    // The destination secret has a trailing newline, as if pasted with one.
+    const res = await handleContact(
+      post(full),
+      { ...env, CONTACT_TO: 'me@example.com\n' },
+      settings,
+      rejectingFetch(errors),
+    );
     assert.equal(res.status, 502);
   } finally {
-    console.error = original;
+    cap.restore();
   }
-  assert.deepEqual(logged, ['contact: send failed 400 10202 email.sending.error.email.invalid']);
-  for (const secret of ['token', 'ada@example.org', 'me@example.com', good.message]) {
-    assert.ok(!logged.join('\n').includes(secret), secret);
+  assert.equal(cap.logged.length, 1);
+  const [, status, json] = cap.logged[0].match(/^contact: send failed (\d+) (.*)$/s)!;
+  assert.equal(status, '400');
+  assert.deepEqual(JSON.parse(json), {
+    errors: [
+      {
+        code: 10202,
+        message: 'email.sending.error.email.invalid',
+        source: { pointer: '/to' },
+      },
+    ],
+    fields: {
+      to: { length: 15, edgeWhitespace: true, controlChars: [10] },
+      reply_to: { length: 15, edgeWhitespace: false, controlChars: [] },
+      subject: { length: 22, edgeWhitespace: false, controlChars: [] },
+      // The body always ends with a newline, so edgeWhitespace is true for text by design.
+      text: { length: 64, edgeWhitespace: true, controlChars: [] },
+    },
+  });
+});
+
+test('the failure log never contains the token, addresses or message text', async () => {
+  const cap = captureErrors();
+  try {
+    await handleContact(post(full), env, settings, rejectingFetch([{ code: 1, message: 'x' }]));
+  } finally {
+    cap.restore();
   }
+  const all = cap.logged.join('\n');
+  for (const secret of ['token', 'ada@example.org', 'me@example.com', 'Ada', good.message]) {
+    assert.ok(!all.includes(secret), secret);
+  }
+});
+
+test('to and reply_to are trimmed before sending', async () => {
+  const { fn, calls } = mockFetch(true);
+  const res = await handleContact(
+    post(full),
+    { ...env, CONTACT_TO: '  me@example.com\n' },
+    settings,
+    fn,
+  );
+  assert.equal(res.status, 200);
+  const mail = JSON.parse(String(calls[1].init?.body));
+  assert.equal(mail.to, 'me@example.com');
+  assert.equal(mail.reply_to, 'ada@example.org');
+});
+
+test('a destination secret that is only whitespace counts as missing', async () => {
+  const { fn, calls } = mockFetch(true);
+  const res = await handleContact(post(full), { ...env, CONTACT_TO: ' \n' }, settings, fn);
+  assert.equal(res.status, 500);
+  assert.equal(calls.length, 0);
 });

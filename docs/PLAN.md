@@ -407,3 +407,17 @@ Blog routes for the `posts` collection, contact form.
 **Notes**
 
 - The docs list 10202 only as "Invalid email content" and do not say which field. One suspect, not confirmed: the display name `husnjak.me contact form` contains a dot, and an unquoted dot is not valid in an RFC 5322 display name, so the API may build an invalid `From` header. If the logged message points at `from`, try a name without a dot (for example `Contact form`) in `src/config/site.ts`.
+
+## Email send diagnostics and trimming (`fix/email-send-diagnostics`)
+
+- [x] **Real fix: `to` and `reply_to` are trimmed** before the body is built (a secret pasted into the dashboard can carry a trailing space or newline, which would make the address invalid). A `CONTACT_TO` that is only whitespace counts as missing configuration (500, nothing sent).
+- [x] **Failure log, privacy-safe:** a rejected send logs `contact: send failed <status> <json>`. The JSON has every field of each API error (code, message, `source.pointer` and anything else, strings cut to 200 characters) and, for `to`, `reply_to`, `subject` and `text`, only `{ length, edgeWhitespace, controlChars }`. Never the values, the token or the visitor's address.
+- [x] **Tests (17 in `contact.test.ts`):** `describeValue`, the exact log shape (with a `CONTACT_TO` that ends in a newline), a check that no private string appears in the log, the trimming, and the whitespace-only secret.
+- [ ] **Read the log after the next failed send (Ivan):** Pages > project > Functions > Real-time logs.
+
+**Notes**
+
+- `to` is described as it came from the secret, before trimming, so the log shows what is actually stored. `reply_to`, `subject` and `text` are described as sent.
+- `text` always ends with a newline, so its `edgeWhitespace` is always true; that is expected, not a finding. A newline inside `text` is not listed in `controlChars`; in the other fields it is.
+- `edgeWhitespace` uses `trim()`, which does not strip NUL and other non-whitespace control characters; those show up in `controlChars`.
+- The previous PR (#30) is merged; this is a new branch from `main`.

@@ -75,6 +75,32 @@ const json = (status: number, body: { ok: boolean; message?: string; errors?: ob
     headers: { 'content-type': 'application/json', 'cache-control': 'no-store' },
   });
 
+/**
+ * Privacy-safe description of a value for the failure log: its length, whether it has leading or
+ * trailing whitespace, and the char codes (below 32) of any control characters. Never the value.
+ * A newline is normal in the email body, so it is allowed there.
+ */
+export function describeValue(value: string, allowNewline = false) {
+  const codes = new Set<number>();
+  for (const ch of value) {
+    const code = ch.charCodeAt(0);
+    if (code < 32 && !(allowNewline && code === 10)) codes.add(code);
+  }
+  return {
+    length: value.length,
+    edgeWhitespace: value !== value.trim(),
+    controlChars: [...codes].sort((a, b) => a - b),
+  };
+}
+
+/** One error object from the API, with every field kept (code, message, source.pointer, ...). */
+function describeError(error: unknown) {
+  if (typeof error !== 'object' || error === null) return String(error).slice(0, 200);
+  return JSON.parse(
+    JSON.stringify(error, (_key, v) => (typeof v === 'string' ? v.slice(0, 200) : v)),
+  );
+}
+
 const FAILED = 'Sending failed. Please try again later or use one of the other ways to contact me.';
 
 export async function handleContact(
@@ -120,7 +146,7 @@ export async function handleContact(
   if (!result.ok) return json(400, { ok: false, errors: result.errors });
 
   const { TURNSTILE_SECRET_KEY, EMAIL_API_TOKEN, CF_ACCOUNT_ID, CONTACT_TO } = env;
-  if (!TURNSTILE_SECRET_KEY || !EMAIL_API_TOKEN || !CF_ACCOUNT_ID || !CONTACT_TO) {
+  if (!TURNSTILE_SECRET_KEY || !EMAIL_API_TOKEN || !CF_ACCOUNT_ID || !CONTACT_TO?.trim()) {
     console.error('contact: missing configuration');
     return json(500, { ok: false, message: FAILED });
   }
@@ -145,6 +171,15 @@ export async function handleContact(
   }
 
   const { name, email, message } = result.data;
+  // The secret can carry a stray space or newline from pasting it into the dashboard, so both
+  // addresses are trimmed before they are sent. (email was already trimmed by validateContact.)
+  const mail = {
+    from: settings.from,
+    to: CONTACT_TO.trim(),
+    reply_to: email.trim(),
+    subject: `Portfolio contact: ${name}`,
+    text: `Name: ${name}\nEmail: ${email}\n\n${message}\n`,
+  };
   try {
     const res = await fetchFn(sendUrl(CF_ACCOUNT_ID), {
       method: 'POST',
@@ -152,24 +187,24 @@ export async function handleContact(
         authorization: `Bearer ${EMAIL_API_TOKEN}`,
         'content-type': 'application/json',
       },
-      body: JSON.stringify({
-        from: settings.from,
-        to: CONTACT_TO,
-        reply_to: email,
-        subject: `Portfolio contact: ${name}`,
-        text: `Name: ${name}\nEmail: ${email}\n\n${message}\n`,
-      }),
+      body: JSON.stringify(mail),
     });
     if (!res.ok) {
-      // Log Cloudflare's error codes and messages only: never the token, the visitor's address
-      // or the message text.
-      const body = (await res.json().catch(() => null)) as {
-        errors?: { code?: number; message?: string }[];
-      } | null;
-      const reasons = (body?.errors ?? [])
-        .map((e) => `${e.code} ${String(e.message).slice(0, 200)}`)
-        .join('; ');
-      console.error(`contact: send failed ${res.status} ${reasons}`);
+      const body = (await res.json().catch(() => null)) as { errors?: unknown[] } | null;
+      // Diagnostics for a rejected send. Only Cloudflare's own error fields and the shape of our
+      // values are logged: never the token, the addresses or the message text.
+      // `to` is described as it came from the secret (before trimming), to show what was stored.
+      console.error(
+        `contact: send failed ${res.status} ${JSON.stringify({
+          errors: (body?.errors ?? []).map(describeError),
+          fields: {
+            to: describeValue(CONTACT_TO),
+            reply_to: describeValue(mail.reply_to),
+            subject: describeValue(mail.subject),
+            text: describeValue(mail.text, true),
+          },
+        })}`,
+      );
       return json(502, { ok: false, message: FAILED });
     }
   } catch {
