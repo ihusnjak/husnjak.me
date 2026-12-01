@@ -446,3 +446,16 @@ Blog routes for the `posts` collection, contact form.
 **Notes**
 
 - The previous PR (#32) is merged; this is a new branch from `main`.
+
+## Wazuh case study (`feat/wazuh-case-study`)
+
+- [x] **Case study:** `src/content/projects/wazuh-siem.mdx` (category Security, featured, order 3). It shows on Home and on Projects through `sortProjects`, so no page changed.
+- [x] **Two diagrams:** `WazuhArchitecture.astro` (zones, both firewalls, agent arrows, alert path to Discord) and `WazuhPath.astro` (one DMZ agent through OPNsense and the router, allow rule and default deny at each hop). Build-time SVG, theme tokens, `<title>` and `<desc>`, no `style=""` attributes.
+- [x] **Code excerpt:** 12 lines of payload building from the real `custom-discord` script (no URL or token; Wazuh passes the webhook URL as an argument).
+- [x] **Verified:** check, build, prettier, visual (0 problems), contrast; no `style="` and no IP or webhook strings in the built page.
+- [ ] **Media server agent (Ivan):** add the agent once the server is back on, then update the case study (9 agents becomes 10) and its Next section.
+
+**Notes**
+
+- `markdown.syntaxHighlight` is off in `astro.config.mjs`: Shiki writes `style=""` attributes on code blocks, which the CSP forbids. This is the first fenced code block on the site; it is plain `<pre><code>` styled by the typography tokens.
+- The previous branch's PR (#33) was merged; this is a new branch from `main`.
