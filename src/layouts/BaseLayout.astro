@@ -4,7 +4,10 @@ import Header from '@/components/Header.astro';
 import Footer from '@/components/Footer.astro';
 import SheetFrame from '@/components/SheetFrame.astro';
 import TitleBlock from '@/components/TitleBlock.astro';
-import { nav, normalizePath } from '@/config/site';
+import { getCollection } from 'astro:content';
+import { nav } from '@/config/site';
+import { sortProjects } from '@/lib/projects';
+import { sheetNumbering } from '@/lib/sheets';
 
 interface Props {
   title: string;
@@ -13,9 +16,15 @@ interface Props {
 
 const { title, description } = Astro.props;
 const currentPath = Astro.url.pathname;
-const index = nav.findIndex((item) => normalizePath(item.href) === normalizePath(currentPath));
-// Pages outside the nav (e.g. 404, project pages) have no sheet number.
-const sheet = index >= 0 ? index + 1 : undefined;
+// Sheets: the nav pages, then the case studies in Projects-page order. 404 has no number.
+const projects = sortProjects(
+  await getCollection('projects', ({ data }) => import.meta.env.DEV || !data.draft),
+);
+const sheets = sheetNumbering(
+  nav.map((item) => item.href),
+  projects.map((project) => project.id),
+);
+const sheet = sheets.sheetOf(currentPath);
 ---
 
 <!doctype html>
@@ -39,7 +48,7 @@ const sheet = index >= 0 ? index + 1 : undefined;
         <main id="main" class="px-gutter pt-s4 md:pt-s5">
           <slot />
         </main>
-        <TitleBlock title={title} sheet={sheet} total={nav.length} />
+        <TitleBlock title={title} sheet={sheet} total={sheets.total} />
       </div>
       <Footer />
     </div>

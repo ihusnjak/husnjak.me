@@ -459,3 +459,14 @@ Blog routes for the `posts` collection, contact form.
 
 - `markdown.syntaxHighlight` is off in `astro.config.mjs`: Shiki writes `style=""` attributes on code blocks, which the CSP forbids. This is the first fenced code block on the site; it is plain `<pre><code>` styled by the typography tokens.
 - The previous branch's PR (#33) was merged; this is a new branch from `main`.
+
+## Sheet numbering and wording (`fix/sheet-numbering`)
+
+- [x] **Title block counts the case studies:** sheets 1-5 are the nav pages, then the case studies in Projects-page order (Homelab 6, AI agent 7, Wazuh 8), so every page shows "Sheet N of 8". 404 still shows "- of 8". Logic and tests in `src/lib/sheets.ts` and `sheets.test.ts`; `BaseLayout` reads the projects collection (drafts only in dev, like the Projects page).
+- [x] **Wazuh case study:** "The cost..." now appears once (the firewall host list); the all-in-one sentence and the other one are rephrased.
+
+**Notes**
+
+- The total grows by one with every new case study, and the numbers of case studies shift when the order changes. That is the point of a real sequence, not a fixed "of 5".
+- The earlier "Sheet n of 5" wording in this file (Signature: title block) is the original design; the code now counts case studies too.
+- The previous PR (#34) is merged; this is a new branch from `main`.

@@ -30,7 +30,7 @@ I know Wazuh well enough to trust it, and my lab had grown to an internet-facing
 
 ## The server
 
-Wazuh 4.14 all-in-one: manager, indexer and dashboard on one dedicated Ubuntu 24.04 VM in the management zone of the 3-node Proxmox cluster. I sized it for fewer than 25 agents. The cost of all-in-one is that one VM holds collection, search and the dashboard together.
+Wazuh 4.14 all-in-one: manager, indexer and dashboard on one dedicated Ubuntu 24.04 VM in the management zone of the 3-node Proxmox cluster. I sized it for fewer than 25 agents. All-in-one means one VM holds collection, search and the dashboard together, so a problem with that VM affects all three.
 
 The VM has 4 vCPU, 6 GB of RAM and 80 GB of disk, and I raised the indexer's JVM heap from 1 GB to 2 GB. The easy answer was to give the VM 8 GB. The host has no swap, so I checked how much memory was really free first, then capped the ZFS ARC at 2 GiB to make room instead.
 
@@ -61,7 +61,7 @@ Two of them needed more thought than `apt install`:
 
 Agents outside the management zone pass two firewalls: OPNsense, then the MikroTik router. Each one allows TCP 1514 (events) and 1515 (enrolment), only from the listed agent hosts, only to the Wazuh server. Default deny stays in place on both.
 
-The cost is that the host list lives on two devices, so a new agent outside the management zone needs a rule change on both.
+The host list lives on two devices, so a new agent outside the management zone needs a rule change on both.
 
 <Figure
   narrow
