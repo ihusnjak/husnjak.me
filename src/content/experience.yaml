@@ -18,6 +18,7 @@
     - 'Administered Linux (Rocky Linux 8/9, RHEL/CentOS, Debian, Ubuntu) and Windows Server, including system hardening and offline/air-gapped and proxy-restricted environments.'
     - 'Monitored and troubleshot systems with Zabbix, ELK, Wireshark and tcpdump, performing root-cause analysis of incidents.'
     - 'Set up Wazuh security monitoring: a Wazuh server VM, agents on the virtual machines and the OPNsense integration, for threat detection and log analysis.'
+    - 'Generated container SBOMs with Syft, tracked vulnerabilities in Dependency-Track and ran SonarQube code analysis.'
     - 'Worked on Java development tasks during a short assignment within the development team.'
     - 'Earlier role at the company: Software Engineer.'
   tech:

@@ -353,3 +353,13 @@ CV PDF (no phone number), LinkedIn URL, public contact email, homelab project da
 ## Later (not v1)
 
 Blog routes for the `posts` collection, contact form.
+
+## Supply chain skills and CV (`docs/supply-chain-cv`)
+
+- [x] **Updated CV PDF** (`public/cv/ivan-husnjak-cv.pdf`), committed as exported by Ivan.
+- [x] **Experience:** Eviden entry gets a bullet after the Wazuh one: SBOMs with Syft, Dependency-Track, SonarQube.
+- [x] **About skills:** new "Software supply chain" group (Anchore Syft in Docker, OWASP Dependency-Track, SonarQube).
+
+**Notes**
+
+- Wording is Ivan's; the agent did not re-check the PDF text.
