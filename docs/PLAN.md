@@ -388,3 +388,11 @@ Blog routes for the `posts` collection, contact form.
 - `_headers` rules only apply to static files, not to Function responses, so the JSON responses set `cache-control: no-store` themselves.
 - Turnstile loads only on /contact/. The site key is read at build time: the real key on Cloudflare builds (`CF_PAGES` is set), Cloudflare's always-pass test key locally and in CI.
 - Checked in headless Chrome with a throw-away script (not in the repo): Turnstile and `/api/contact` stubbed, `/contact/*` CSP applied. Keyboard-only use, focus handling, error and success states and the widget reset work; inline scripts are still blocked. The real widget and the real send could not be tested from the VM (`challenges.cloudflare.com`, `api.cloudflare.com` and `*.pages.dev` are not on the proxy allow-list).
+
+## Privacy note wording (`fix/privacy-note`)
+
+- [x] The note under the contact form now reads "Messages are forwarded to me by email and not stored. Spam protection by Cloudflare." (shorter; no longer names Turnstile).
+
+**Notes**
+
+- PR #28 was already merged when this change was requested, so it is a new branch and PR instead of a push to #28.
