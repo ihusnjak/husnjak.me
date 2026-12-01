@@ -73,6 +73,7 @@
   --sheet-max: 72rem; /* the sheet; content is this minus 2 x --gutter and the 1px frame */
   --measure: 68ch; /* body text line length, 60-75 characters */
   --titleblock-width: 22rem;
+  --notes-width: 14rem; /* the notes block beside the title block */
   --turnstile-height: 4.0625rem; /* 65px: the Turnstile widget, reserved so the layout does not jump */
   --portrait-small-mobile: 8rem;
   --portrait-small: 11rem;

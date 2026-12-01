@@ -1,0 +1,129 @@
+---
+// Home page only: a revisions table and a notes block beside the title block, in the same
+// drawing-sheet style. Revisions come from the case studies' dates at build time; the notes
+// come from src/config/site.ts.
+import { getCollection } from 'astro:content';
+import { drawingNotes, firstIssue } from '@/config/site';
+import { buildRevisions } from '@/lib/revisions';
+
+const projects = await getCollection('projects', ({ data }) => import.meta.env.DEV || !data.draft);
+const revisions = buildRevisions(
+  projects.map((p) => p.data),
+  firstIssue,
+);
+---
+
+<div class="strip-box revisions">
+  <div class="cell">
+    <table>
+      <caption class="sr-only">Revisions</caption>
+      <thead>
+        <tr>
+          <th scope="col">Rev</th>
+          <th scope="col">Date</th>
+          <th scope="col">Description</th>
+        </tr>
+      </thead>
+      <tbody>
+        {revisions.map((r) => (
+          <tr>
+            <th scope="row" class="rev">
+              {r.rev}
+            </th>
+            <td class="date">
+              <time datetime={r.date}>{r.date}</time>
+            </td>
+            <td>{r.description}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+</div>
+<div class="strip-box notes">
+  <div class="cell notes-cell">
+    <h2>Notes</h2>
+    <ol>
+      {drawingNotes.map((note) => (
+        <li>{note}</li>
+      ))}
+    </ol>
+  </div>
+</div>
+
+<style>
+  /* Same construction as the title block: a --frame background shows through as 1px lines. Each
+     box draws its top line only; Notes also draws the line to its left (from 1440, where it sits
+     beside Revisions). Left, right and bottom edges are the sheet's own frame. */
+  .strip-box {
+    display: flex;
+    padding-top: 1px;
+    background-color: var(--frame);
+  }
+  .cell {
+    flex: 1;
+    min-width: 0;
+    background-color: var(--sheet);
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--text-sm);
+    line-height: 1.4;
+  }
+  th,
+  td {
+    padding: var(--space-1) var(--space-2);
+    text-align: left;
+    vertical-align: top;
+  }
+  thead th {
+    color: var(--muted);
+    font-weight: 400;
+    line-height: 1.3;
+  }
+  tbody tr {
+    border-top: 1px solid var(--rule);
+  }
+  .rev {
+    font-family: var(--font-heading);
+    font-weight: 400;
+  }
+  .rev,
+  .date {
+    width: 1%;
+    white-space: nowrap;
+  }
+  .notes-cell {
+    padding: var(--space-1) var(--space-2);
+  }
+  h2 {
+    color: var(--muted);
+    font-family: var(--font-sans);
+    font-size: var(--text-sm);
+    font-weight: 400;
+    line-height: 1.3;
+  }
+  ol {
+    margin-top: var(--space-1);
+    padding-left: var(--space-3);
+    list-style: decimal;
+    font-size: var(--text-sm);
+    line-height: 1.4;
+  }
+
+  @media (min-width: 90rem) {
+    .revisions {
+      flex: none;
+    }
+    .revisions table {
+      width: auto;
+    }
+    /* Notes takes the width Revisions and the title block leave. */
+    .notes {
+      flex: 1;
+      min-width: 0;
+      padding-left: 1px;
+    }
+  }
+</style>
