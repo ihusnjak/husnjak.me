@@ -396,3 +396,14 @@ Blog routes for the `posts` collection, contact form.
 **Notes**
 
 - PR #28 was already merged when this change was requested, so it is a new branch and PR instead of a push to #28.
+
+## Email send 400 / 10202 (`fix/email-send-body`)
+
+- [x] **Request body checked against the Email Service docs:** `from` is already an object (`{ address, name }`), `to` and `reply_to` are plain strings, and the body has only `subject` and `text` (no `html`, no custom `headers`). So the shape was already what the docs show; nothing in the body had to change.
+- [x] **Logging:** a failed send now logs the HTTP status plus each error's code and message (message cut to 200 characters). The token, the visitor's address, the destination and the message text are never logged.
+- [x] **Tests (13 in `contact.test.ts`):** one asserts the exact body (keys and types), one asserts the log line and that no private data is in it.
+- [ ] **Find the real cause of 10202 (Ivan):** the next failed send will log the API's message in the Pages Functions logs (Pages > project > Functions > Real-time logs).
+
+**Notes**
+
+- The docs list 10202 only as "Invalid email content" and do not say which field. One suspect, not confirmed: the display name `husnjak.me contact form` contains a dot, and an unquoted dot is not valid in an RFC 5322 display name, so the API may build an invalid `From` header. If the logged message points at `from`, try a name without a dot (for example `Contact form`) in `src/config/site.ts`.

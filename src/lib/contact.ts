@@ -161,13 +161,15 @@ export async function handleContact(
       }),
     });
     if (!res.ok) {
-      // Log only the Cloudflare error codes, never the message content.
+      // Log Cloudflare's error codes and messages only: never the token, the visitor's address
+      // or the message text.
       const body = (await res.json().catch(() => null)) as {
-        errors?: { code?: number }[];
+        errors?: { code?: number; message?: string }[];
       } | null;
-      console.error(
-        `contact: send failed ${res.status} ${(body?.errors ?? []).map((e) => e.code).join(',')}`,
-      );
+      const reasons = (body?.errors ?? [])
+        .map((e) => `${e.code} ${String(e.message).slice(0, 200)}`)
+        .join('; ');
+      console.error(`contact: send failed ${res.status} ${reasons}`);
       return json(502, { ok: false, message: FAILED });
     }
   } catch {
