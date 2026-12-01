@@ -74,6 +74,10 @@ export default defineConfig({
   site: 'https://husnjak.me',
   integrations: [react(), mdx(), sitemap(), cspHashes()],
 
+  // Shiki would write style="" attributes on code blocks, which the CSP forbids. Plain <pre><code>
+  // is styled by the typography tokens instead.
+  markdown: { syntaxHighlight: false },
+
   // No inline <style> blocks: the CSP allows stylesheets from 'self' only.
   build: { inlineStylesheets: 'never' },
 
