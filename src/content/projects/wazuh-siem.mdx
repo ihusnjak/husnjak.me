@@ -1,0 +1,112 @@
+---
+title: Wazuh SIEM across a segmented homelab
+summary: 'One Wazuh server watching 9 agents in three network zones, added without weakening the segmentation: two narrow firewall paths, 30-day retention and high-severity alerts on my phone.'
+tags:
+  - Security
+  - Monitoring
+  - Networking
+stack:
+  - Wazuh
+  - Ubuntu
+  - Proxmox VE
+  - ZFS
+  - OPNsense
+  - MikroTik RouterOS
+  - Python
+  - Discord
+category: Security
+featured: true
+order: 3
+draft: false
+---
+
+import Figure from '@/components/Figure.astro';
+import WazuhArchitecture from '@/components/diagrams/WazuhArchitecture.astro';
+import WazuhPath from '@/components/diagrams/WazuhPath.astro';
+
+## Goal
+
+I know Wazuh well enough to trust it, and my lab had grown to an internet-facing coordination server, a firewall and an AI coding agent with its own VLAN, with no single place that would tell me when something on any of them changed. I wanted that visibility without weakening the segmentation I had built (see the [homelab case study](/projects/homelab/)), so every monitoring path had to fit through the existing firewalls rather than around them.
+
+## The server
+
+Wazuh 4.14 all-in-one: manager, indexer and dashboard on one dedicated Ubuntu 24.04 VM in the management zone of the 3-node Proxmox cluster. I sized it for fewer than 25 agents. The cost of all-in-one is that one VM holds collection, search and the dashboard together.
+
+The VM has 4 vCPU, 6 GB of RAM and 80 GB of disk, and I raised the indexer's JVM heap from 1 GB to 2 GB. The easy answer was to give the VM 8 GB. The host has no swap, so I checked how much memory was really free first, then capped the ZFS ARC at 2 GiB to make room instead.
+
+## Agents
+
+There are 9 agents, in every zone that matters:
+
+| Zone       | Agents                                                  |
+| ---------- | ------------------------------------------------------- |
+| Management | 3 Proxmox nodes, backup server, Tailscale subnet router |
+| DMZ        | Headscale coordination server, egress proxy             |
+| Agent VLAN | The isolated AI coding agent VM                         |
+| Firewall   | OPNsense itself, through the os-wazuh-agent plugin      |
+
+Two of them needed more thought than `apt install`:
+
+- **The AI agent VM** reaches the internet only through an allow-listed Squid proxy. I did not want to add packages.wazuh.com to that list for one install. I downloaded the agent package on my PC, copied it in and installed it offline.
+- **OPNsense.** An agent must not be newer than the manager, so I checked the plugin's agent version before installing it: 4.14.10 against the manager's 4.14.11. Remote commands and active response stay off. A firewall should not run commands sent to it from another machine.
+
+<Figure
+  narrow
+  caption="Agents in three zones report to one server in the management zone. Alerts of level 10 and higher leave as an HTTPS webhook to Discord."
+>
+  <WazuhArchitecture />
+</Figure>
+
+## Two firewalls, one narrow path
+
+Agents outside the management zone pass two firewalls: OPNsense, then the MikroTik router. Each one allows TCP 1514 (events) and 1515 (enrolment), only from the listed agent hosts, only to the Wazuh server. Default deny stays in place on both.
+
+The cost is that the host list lives on two devices, so a new agent outside the management zone needs a rule change on both.
+
+<Figure
+  narrow
+  caption="One DMZ agent's path. At each hop a single rule lets it through; everything else falls to default deny."
+>
+  <WazuhPath />
+</Figure>
+
+## Retention
+
+An index lifecycle policy deletes alert, monitoring and statistics indices after 30 days. The inventory indices are excluded on purpose. They hold each agent's current state, so deleting them by age would delete the present.
+
+## Alerts
+
+Alerts of level 10 and higher go to a private Discord channel through a short custom integration that I added, about 40 lines of Python. It sends Discord's native embed: rule, level, agent, log line, MITRE technique, and a colour by severity. Wazuh passes the webhook URL in as an argument from its own configuration, so the script holds no secret. This is the part that builds the payload:
+
+```python
+rule, agent = alert.get("rule", {}), alert.get("agent", {})
+level = int(rule.get("level", 0))
+color = 0xC0392B if level >= 12 else 0xE67E22 if level >= 10 else 0xF1C40F
+
+fields = [
+    {"name": "Agent", "value": f"{agent.get('id', '?')} - {agent.get('name', '?')}", "inline": True},
+    {"name": "Rule", "value": f"{rule.get('id', '?')} (level {level})", "inline": True},
+    {"name": "Location", "value": str(alert.get("location", "?"))[:256] or "?", "inline": True},
+]
+mitre = rule.get("mitre", {})
+if mitre.get("technique"):
+    fields.append({"name": "MITRE ATT&CK", "value": ", ".join(mitre["technique"])[:256], "inline": False})
+```
+
+To test it I set off the SSH brute-force rule on purpose: 10 logins with a non-existent user, which fires rule 5712 at level 10. The alert reached my phone within a minute.
+
+## Results
+
+- All 9 agents were active on day one.
+- 2 ports are open on each firewall, from a fixed list of hosts, to one server. Default deny is unchanged.
+- Alerts are kept for 30 days. The current inventory is kept.
+- A staged brute-force attempt reached my phone in under a minute.
+
+## Lessons
+
+- **Check how the bridge carries a network before copying its VLAN number.** The new VM was unreachable because I gave its NIC tag 10, while on the node bridges the management network is the untagged (native) traffic. Removing the tag fixed it; reading the bridge's VLAN table first would have saved the detour.
+- **"Compatible" is a claim, not a test.** Discord's Slack-compatible endpoint rejected Wazuh's real Slack payload with a 400. A plain test message that went through showed which half was broken, and a 40-line custom integration replaced the shortcut.
+
+## Next
+
+An agent on the media server once it is back on.
