@@ -45,7 +45,9 @@ const revisions = buildRevisions(
     <h2>Notes</h2>
     <ol>
       {drawingNotes.map((note) => (
-        <li>{note}</li>
+        <li>
+          {note.lead} <a href={note.href}>{note.label}</a>.
+        </li>
       ))}
     </ol>
   </div>

@@ -500,3 +500,16 @@ Blog routes for the `posts` collection, contact form.
 - [x] **postcss-selector-parser override:** `@tailwindcss/typography@0.5.20` (latest) pins `postcss-selector-parser@6.0.10` exactly, which is vulnerable (<6.1.5, CVE-2026-104844). `package.json` now has `"overrides": { "postcss-selector-parser": "^6.1.5" }`; it resolves to 6.1.6.
 - [x] **Verified:** `dist` is byte-identical before and after (`diff -r`), so the prose styles did not change. check (40 tests), prettier, visual (0 problems), contrast and `npm audit` (0 vulnerabilities) pass.
 - [ ] **Remove the override** once a `@tailwindcss/typography` release depends on `postcss-selector-parser` >=6.1.5. Check with `npm view @tailwindcss/typography dependencies`, then delete the override and run `npm ls postcss-selector-parser`.
+
+## Kill switch case study (`feat/kill-switch-case-study`)
+
+- [x] **Case study:** `src/content/projects/ai-agent-kill-switch.mdx` (category Security, featured, order 4, date 2026-12-02). It shows on Home and Projects through `sortProjects`, gets sheet 9 and a Revisions row (E) automatically.
+- [x] **Two diagrams:** `KillSwitchChain.astro` (canary read to Discord timeline; stage 1 solid, stage 3 fallback dashed, "Wazuh channel stays open") and `KillSwitchTimeline.astro` (live test: 0 / 2.7 / ~19 s; fallback test: 0 / 9.1 s). Build-time SVG, theme tokens, `<title>` and `<desc>`, no `style=""`.
+- [x] **Home note:** "Latest: a kill switch for my AI coding agent." now links to the case study (`drawingNotes` entries are `{ lead, label, href }`).
+- [x] **Verified:** check, build, prettier, visual, contrast; leak grep on the built pages (IP-like strings, node name, lab name, webhooks, `style="`).
+
+**Notes**
+
+- The decoy file names and paths are deliberately not on the page or in the repo, so they could not be grepped for by name; only generic patterns (`.aws`, `id_rsa`, `id_ed25519`) were checked.
+- The kill switch scripts and the Wazuh rule live on the lab hosts, not in this repo; the page describes them without code.
+- The previous PR (#37) is merged; this is a new branch from `main`.

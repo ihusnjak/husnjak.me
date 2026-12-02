@@ -1,0 +1,118 @@
+---
+title: A kill switch for my AI coding agent
+summary: 'Decoy credential files, auditd and Wazuh turn one forbidden read into automatic containment: the agent VM is fenced off at the firewall and snapshotted with its RAM within 2.7 to 9.1 seconds, and stays cut off until I release it.'
+tags:
+  - Security
+  - Monitoring
+  - Automation
+stack:
+  - Wazuh
+  - auditd
+  - OPNsense
+  - Proxmox VE
+  - Ubuntu
+  - Discord
+category: Security
+date: '2026-12-02'
+featured: true
+order: 4
+draft: false
+---
+
+import Figure from '@/components/Figure.astro';
+import KillSwitchChain from '@/components/diagrams/KillSwitchChain.astro';
+import KillSwitchTimeline from '@/components/diagrams/KillSwitchTimeline.astro';
+
+## Goal
+
+My AI coding agent runs in an isolated VM (see the [AI agent case study](/projects/ai-agent-vm/)), and its configuration denies reading SSH keys and credentials. Those deny rules are promises. A prompt injection, a malicious install script in a package, or a plain shell command instead of the agent's file-read tool could ignore them, and nothing would notice.
+
+I wanted the lab to notice within seconds and contain the VM on its own, the way enterprise EDR isolates a host: cut it off, keep watching it, preserve evidence, and restore it only by hand.
+
+## Canaries
+
+The trap is a few decoy credential files that nothing legitimate reads: a fake cloud credentials file and a spare SSH key in the agent's home folder. I checked first that nothing on the VM had a reason to touch them: no cloud CLIs are installed and there is no git credential store. Their exact paths and names are not on this page, because that would tell an attacker which files to avoid.
+
+The agent's deny rules apply to its Read tool. A shell command that reads the same file is a separate path, and that is the gap the canaries cover.
+
+auditd watches the files for opens by processes in a login session only (audit user ID 1000 or higher), so system daemons cannot set it off. The first version used auditd's read-permission filter, which also covers the calls that read extended attributes. A plain directory listing fired 4 events. I narrowed it to the open calls (open, openat, openat2): a listing now gives 0 hits, a read gives 1.
+
+## Detection
+
+The VM's Wazuh agent ships the audit log to the server from the [Wazuh case study](/projects/wazuh-siem/). A custom rule, 100200, raises a level 15 alert, the top of Wazuh's scale, mapped to MITRE ATT&CK T1552.001 (credentials in files). The alert lands in the same private Discord channel as the rest. The rule matches a file-access event type as well as the canary's audit key. The first version checked only the key, and the tamper alerts below show what that cost.
+
+## Containment
+
+An active response on the Wazuh server runs one script with three stages:
+
+1. **Isolate.** Through the OPNsense API the script puts the VM into a quarantine alias. A block rule for that alias is already in place, just below the rule that lets the VM's Wazuh agent reach the server, so the VM loses everything except its line to the SIEM. The script then kills the VM's existing firewall states, because open connections would otherwise continue.
+2. **Evidence.** Through the Proxmox API it takes a snapshot of the VM including RAM.
+3. **Fallback, only if stage 1 fails.** Through the Proxmox API it disconnects the VM's virtual NIC. Nothing inside the VM can bypass a link that is down, but I also lose all visibility into it.
+
+The script then posts a timeline to Discord, with the time to containment measured from the audit timestamp of the read. If the VM is already quarantined it does nothing more, so repeated alerts do not pile up snapshots. Restore is one manual release command, run after the investigation.
+
+<Figure
+  narrow
+  caption="A read of a decoy file travels from auditd through Wazuh to one active response script. Stage 1 keeps the Wazuh channel open; stage 3 cuts the network entirely and runs only if stage 1 fails."
+>
+  <KillSwitchChain />
+</Figure>
+
+## Least privilege
+
+The kill switch holds credentials for the firewall and the hypervisor, so I made them as narrow as I could:
+
+- **OPNsense API user:** can change the contents of pf tables and kill states. It cannot change a rule. I had also granted alias-edit privileges; they turned out unnecessary and I removed them.
+- **Proxmox API token:** can read the config, take a snapshot and change the NIC of this one VM, allocate space for the RAM state, and use the agent VLAN on the bridge. Any other VM returns a 403. Privilege-separated tokens get only the overlap of the user's and the token's permissions, so both need the same grants. My first attempt granted them on one side only, and the token saw nothing.
+- **Verified TLS on both APIs.** The firewall's self-signed certificate is pinned.
+
+One path had to be added. The management network had no route through the router to the firewall's API, so one narrow rule now allows the Wazuh server to reach the firewall over HTTPS, and nothing else.
+
+## Testing
+
+A dry run came first. It reads what the script needs and changes nothing.
+
+Then the main path, live. The VM was isolated 2.7 s after the canary read, with 10 connections killed, and the RAM snapshot finished 16 s later. The VM could not reach the internet. A fresh SSH login for investigation still worked, the Wazuh agent stayed active, and the firewall's own Wazuh agent reported the dropped session hitting default deny.
+
+Then the fallback, with stage 1 broken on purpose. It failed with a 403 for SDN.Use on the VLAN: newer Proxmox treats bridges and VLANs as SDN resources with their own permission. The script reported "NOT CONTAINED" instead of pretending. After I granted SDN.Use on exactly that VLAN, the NIC was disconnected and the VM was contained in 9.1 s. Most of that was alert delivery; the disconnect itself took about a second.
+
+<Figure
+  narrow
+  caption="Seconds from the canary read, by its audit timestamp. Top: the live test of the main path. Bottom: the fallback test, where most of the 9.1 s was alert delivery."
+>
+  <KillSwitchTimeline />
+</Figure>
+
+## Tamper alerts
+
+Root inside the VM could try to blind the canaries instead of reading them. Three level 12 alerts go to Discord without setting off the kill switch:
+
+- the VM's Wazuh agent stopped or disconnected
+- auditd stopped
+- audit rules removed by a logged-in user (reloads at boot are ignored)
+
+I tested all three, and the test set off the kill switch for real. Restarting auditd reloads its rules, and the reload events carry the canary key. The detection rule checked only the key, so it took a rule reload for a file read. The VM was isolated and snapshotted on a false alarm. The "already quarantined" check at least stopped a fresh snapshot for every repeated alert.
+
+Two fixes: the rule now also requires a file-access event type, and the script refuses to act on an alert without a file name and a program. In the re-test the tamper actions raised their alerts without containment, and a real read still contained the VM in 4.1 s.
+
+## Results
+
+- Contained in 2.7 to 9.1 s across five tests, 4.1 s in the final re-test.
+- 10 open connections killed in the live test, while the Wazuh channel and a new SSH login kept working.
+- A RAM snapshot 16 s after isolation, before anyone has looked.
+- 0 alerts from a directory listing, 1 from a read.
+- 2 API credentials: one that can only change pf table contents and kill states, one limited to this VM.
+- 3 tamper alerts that warn without containing.
+
+## Limits
+
+- The canaries catch only what touches them. Anything that reads other files and leaves the decoys alone passes unseen.
+- Root inside the VM could still stop auditd or the Wazuh agent, but it would raise an alert.
+- Detection latency depends on when the Wazuh agent reads the audit log.
+
+## Lessons
+
+- **My own tamper test set off my kill switch.** A rule that matched a label instead of an event type mistook a rule reload for a file read. Match what happened, not what it was tagged with.
+- **An untested fallback is a hope, not a control.** The main path worked first time; only breaking it on purpose showed the fallback lacked a permission, and the script said so instead of pretending.
+- **Listing is not reading.** A broad audit filter turned every directory listing into an alarm; narrowing it to file opens made the signal trustworthy.
+- **Isolate, don't unplug.** Cutting the network entirely is the fallback, not the plan, because the first thing you need after containment is to keep watching.
