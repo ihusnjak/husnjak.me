@@ -1,0 +1,182 @@
+---
+// The kill switch chain: a canary read to Discord. Stage 1 (isolate) is the plan; stage 3 (fallback)
+// is dashed because it runs only if stage 1 fails. No addresses, hostnames or file names on purpose.
+// Colours come from the theme tokens. Same 300-unit grid as the other diagrams (never scaled below
+// 280px wide).
+---
+
+<svg
+  viewBox="0 0 300 534"
+  class="kill-chain"
+  role="img"
+  aria-labelledby="kc-title kc-desc"
+  xmlns="http://www.w3.org/2000/svg"
+>
+  <title id="kc-title">From a canary read to containment</title>
+  <desc id="kc-desc">
+    A shell command opens a decoy credentials file. auditd records the open and the Wazuh agent on
+    the VM ships the audit log to the Wazuh server. Rule 100200, level 15, matches it and starts one
+    active response script. Stage 1 isolates the VM through the firewall API and keeps the Wazuh
+    channel open. Stage 3, a dashed fallback that runs only if stage 1 fails, disconnects the
+    virtual network card through the hypervisor API. Stage 2 then takes a snapshot of the VM
+    including RAM through the hypervisor API. Last, a timeline is posted to Discord.
+  </desc>
+
+  <defs>
+    <marker
+      id="kc-arrow"
+      viewBox="0 0 10 10"
+      refX="9"
+      refY="5"
+      markerWidth="7"
+      markerHeight="7"
+      orient="auto-start-reverse"
+    >
+      <path d="M0 0 L10 5 L0 10 z" fill="var(--graphite)"></path>
+    </marker>
+  </defs>
+
+  <style>
+    .kill-chain {
+      min-width: 280px;
+    }
+    .box {
+      fill: var(--sheet);
+      stroke: var(--frame);
+      stroke-width: 1.5;
+    }
+    .main {
+      fill: var(--sheet);
+      stroke: var(--blueline);
+      stroke-width: 2;
+    }
+    .alt {
+      fill: var(--sheet);
+      stroke: var(--grid);
+      stroke-width: 1.5;
+      stroke-dasharray: 6 4;
+    }
+    .line {
+      fill: none;
+      stroke: var(--graphite);
+      stroke-width: 1.5;
+    }
+    .line-alt {
+      fill: none;
+      stroke: var(--graphite);
+      stroke-width: 1.5;
+      stroke-dasharray: 6 4;
+    }
+    .t-sub {
+      fill: var(--muted);
+      font-family: var(--font-sans);
+      font-size: 13px;
+    }
+    .t-head {
+      fill: var(--graphite);
+      font-family: var(--font-heading);
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .mid {
+      text-anchor: middle;
+    }
+  </style>
+
+  <!-- Detection -->
+  <rect class="box" x="8" y="6" width="284" height="42"></rect>
+  <text class="t-head mid" x="150" y="26">
+    Canary read
+  </text>
+  <text class="t-sub mid" x="150" y="42">
+    a shell opens a decoy credentials file
+  </text>
+
+  <path class="line" d="M150 48 V68" marker-end="url(#kc-arrow)"></path>
+
+  <rect class="box" x="8" y="70" width="284" height="42"></rect>
+  <text class="t-head mid" x="150" y="90">
+    auditd
+  </text>
+  <text class="t-sub mid" x="150" y="106">
+    open calls by login sessions only
+  </text>
+
+  <path class="line" d="M150 112 V132" marker-end="url(#kc-arrow)"></path>
+
+  <rect class="box" x="8" y="134" width="284" height="42"></rect>
+  <text class="t-head mid" x="150" y="154">
+    Wazuh agent on the VM
+  </text>
+  <text class="t-sub mid" x="150" y="170">
+    ships the audit log to the server
+  </text>
+
+  <path class="line" d="M150 176 V196" marker-end="url(#kc-arrow)"></path>
+
+  <rect class="box" x="8" y="198" width="284" height="42"></rect>
+  <text class="t-head mid" x="150" y="218">
+    Wazuh rule 100200
+  </text>
+  <text class="t-sub mid" x="150" y="234">
+    level 15, MITRE T1552.001
+  </text>
+
+  <path class="line" d="M150 240 V260" marker-end="url(#kc-arrow)"></path>
+
+  <rect class="box" x="8" y="262" width="284" height="42"></rect>
+  <text class="t-head mid" x="150" y="282">
+    Active response
+  </text>
+  <text class="t-sub mid" x="150" y="298">
+    one script on the server, three stages
+  </text>
+
+  <!-- Stage 1 and stage 3 -->
+  <path class="line" d="M150 304 V316 H76 V328" marker-end="url(#kc-arrow)"></path>
+  <path class="line-alt" d="M150 316 H224 V328" marker-end="url(#kc-arrow)"></path>
+
+  <rect class="main" x="8" y="330" width="136" height="80"></rect>
+  <text class="t-head mid" x="76" y="351">
+    1 Isolate
+  </text>
+  <text class="t-sub mid" x="76" y="368">
+    firewall API
+  </text>
+  <text class="t-sub mid" x="76" y="385">
+    Wazuh channel
+  </text>
+  <text class="t-sub mid" x="76" y="401">
+    stays open
+  </text>
+
+  <rect class="alt" x="156" y="330" width="136" height="80"></rect>
+  <text class="t-head mid" x="224" y="351">
+    3 Fallback
+  </text>
+  <text class="t-sub mid" x="224" y="368">
+    hypervisor API
+  </text>
+  <text class="t-sub mid" x="224" y="385">
+    only if 1 fails
+  </text>
+
+  <!-- Both lead to the evidence stage -->
+  <path class="line" d="M76 410 V418 H150 V428" marker-end="url(#kc-arrow)"></path>
+  <path class="line-alt" d="M224 410 V418 H150"></path>
+
+  <rect class="box" x="8" y="430" width="284" height="42"></rect>
+  <text class="t-head mid" x="150" y="450">
+    2 RAM snapshot
+  </text>
+  <text class="t-sub mid" x="150" y="466">
+    hypervisor API
+  </text>
+
+  <path class="line" d="M150 472 V490" marker-end="url(#kc-arrow)"></path>
+
+  <rect class="box" x="8" y="492" width="284" height="38"></rect>
+  <text class="t-head mid" x="150" y="516">
+    Discord timeline
+  </text>
+</svg>
