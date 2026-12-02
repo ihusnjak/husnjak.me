@@ -494,3 +494,9 @@ Blog routes for the `posts` collection, contact form.
 - [x] **Below 1440 the boxes stack,** Revisions, Notes, title block, each full width with shared borders. On Home the title block is full width when stacked; other pages keep it right-aligned.
 - [x] **Zone references (A-D, 1-5)** now cover the sheet above the strip only (`BaseLayout` wraps them with the header and main), so they no longer land on the table. This shifts their positions slightly on every page.
 - [x] **Verified:** check (40 tests), build, prettier, visual (0 problems), contrast. Home is exactly as tall as before at 1440 and 1920.
+
+## Dependabot alert #1 (`fix/postcss-selector-parser-override`)
+
+- [x] **postcss-selector-parser override:** `@tailwindcss/typography@0.5.20` (latest) pins `postcss-selector-parser@6.0.10` exactly, which is vulnerable (<6.1.5, CVE-2026-104844). `package.json` now has `"overrides": { "postcss-selector-parser": "^6.1.5" }`; it resolves to 6.1.6.
+- [x] **Verified:** `dist` is byte-identical before and after (`diff -r`), so the prose styles did not change. check (40 tests), prettier, visual (0 problems), contrast and `npm audit` (0 vulnerabilities) pass.
+- [ ] **Remove the override** once a `@tailwindcss/typography` release depends on `postcss-selector-parser` >=6.1.5. Check with `npm view @tailwindcss/typography dependencies`, then delete the override and run `npm ls postcss-selector-parser`.
