@@ -1,0 +1,100 @@
+---
+title: Hardening a public Headscale server with Ansible and Wazuh
+summary: 'An internet-facing Headscale server went from 109 to 89 to 55 failed CIS checks over two waves, and the score from 54% to 62% to 80%, with no regressions. Ansible roles, a reviewed check run before every change and a rollback path for the risky ones.'
+tags:
+  - Security
+  - Automation
+  - Infrastructure
+stack:
+  - Ansible
+  - Wazuh
+  - Headscale
+  - Caddy
+  - Ubuntu
+  - Proxmox VE
+  - OPNsense
+  - GitHub Actions
+  - Claude Code
+category: Security
+date: '2026-12-07'
+featured: true
+order: 5
+draft: false
+---
+
+## Result
+
+On 2026-12-02, before any hardening, the server passed 128 checks of the CIS Ubuntu 26.04 benchmark, failed 109 and had 42 not applicable: a score of 54%. After two waves of changes it fails 55 and passes 214 of 279 (80%). Nothing that passed before fails now. The remaining failures are mostly deliberate, and the list of what I left alone, with reasons, is further down.
+
+| Stage        | Failed | Passed | Score |
+| ------------ | ------ | ------ | ----- |
+| Baseline     | 109    | 128    | 54%   |
+| After wave 1 | 89     | 148    | 62%   |
+| After wave 2 | 55     | 214    | 80%   |
+
+Wave 2 fixed 41 checks. Another 25 checks that did not apply before, because auditd and AppArmor were not installed, now pass.
+
+## Target and measurement
+
+The target is Headscale, a self-hosted Tailscale control server. It runs on an Ubuntu 26.04 VM on a three-node Proxmox cluster, in a DMZ behind OPNsense, and is reachable from the internet behind Caddy. It is the one machine in my lab that anyone on the internet can talk to, so it is the one to harden first. The lab is described in the [homelab case study](/projects/homelab/).
+
+I measured with the Wazuh Security Configuration Assessment (SCA) and its CIS Ubuntu 26.04 policy, 279 checks. The agent is the same one the [Wazuh case study](/projects/wazuh-siem/) sets up. Using one scanner before and after meant the numbers were comparable, and I did not have to trust my own idea of what "hardened" means.
+
+## One Ansible role per area
+
+Everything is Ansible, in a private repository, one role per area: `system_basics`, `auth_hardening`, `logging_audit`, `apparmor` and `boot_params`, plus the roles from wave 1. Each role can be run, reviewed and rolled back on its own.
+
+Wave 2 did this:
+
+- **System basics.** Unused kernel modules disabled and unneeded packages removed. Cron restricted. A login banner. Root umask 0027, a shell idle timeout, and `noexec` on `/tmp` and `/dev/shm`.
+- **Authentication.** PAM configured through `pam-auth-update`: faillock (5 attempts, 15 minute lockout), pwquality, pwhistory, no empty passwords, `su` restricted to a group and a sudo timeout. The host runs sudo-rs, so the sudo settings are written for that rather than for classic sudo.
+- **Logging and audit.** journald limits, rsyslog file mode 0640, log file permissions, and auditd with 49 rules.
+- **AppArmor and boot.** The AppArmor tools, and the kernel parameters `audit=1 audit_backlog_limit=8192 apparmor=1 security=apparmor`, added through a GRUB drop-in that appends to the existing command line instead of replacing it.
+
+## Rolling out without locking myself out
+
+It is a single server that is reachable from the internet, so a broken change means an outage. The process was the same for every role.
+
+In CI, on every pull request: ansible-lint, gitleaks, and container tests. The container tests run the roles twice, and the second run must report `changed=0`, which proves the roles are idempotent.
+
+On the real host, per role:
+
+1. A check run with `--diff`, and a review of that diff.
+2. A Proxmox snapshot.
+3. The real run.
+4. Another check run, which must report `changed=0`.
+
+The PAM change got more safeguards, because a wrong PAM stack can lock everyone out. It had a 300 second automatic restore, a root session kept open, and a proof that sudo still works under the new PAM stack. Only after that proof was the automatic restore cancelled.
+
+At the end there was a single reboot, followed by checks of the services, the kernel command line, the list of active Linux security modules, auditd and AppArmor.
+
+## Problems found during the rollout
+
+- **A verify task was too strict.** It parsed the output of `modprobe` and failed on dependency `insmod` lines and on `fuse`, which is built into the kernel. I fixed the check.
+- **Check mode cannot start a service whose package is not installed yet.** In a check run the package is only simulated, so starting its service fails. I fixed the role so the check run stays usable.
+- **apt rewrites its own logs as 0644 after every run.** That undoes the log permission fix each time apt runs. I fixed it in the role.
+
+## What I chose not to do
+
+Some CIS checks cost more than they give on a single server. I left these failing on purpose.
+
+| Not done                                 | Reason                                                                                                                                                           |
+| ---------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Separate partitions (18 checks)          | Needs a reinstall of the VM.                                                                                                                                     |
+| nftables and iptables checks             | The host uses ufw, so those checks do not describe its firewall.                                                                                                 |
+| Immutable audit rules, halt on full disk | On a single server, either one can turn a log problem into an outage.                                                                                            |
+| Bootloader password                      | The console is reachable only through the Proxmox admin UI, which already gives full control of the VM, so a GRUB password adds little and complicates recovery. |
+| AIDE (file integrity)                    | Wazuh's file integrity monitoring already watches the system files and alerts on changes.                                                                        |
+| Remote log shipping                      | The Wazuh agent already forwards logs off the host to the Wazuh manager; a second pipeline would be redundant for now.                                           |
+| Egress deny                              | Needs an allow-list decision first.                                                                                                                              |
+
+## Built with an AI agent
+
+I wrote the roles with Claude Code, running in an isolated VM (see the [AI agent case study](/projects/ai-agent-vm/)). I reviewed every diff myself before it touched the host.
+
+## Lessons
+
+- **Check mode is a test, so keep it usable.** A role that cannot pass a check run stops being reviewable. Fix the role, not the habit.
+- **Measure with something you did not write.** The CIS policy in Wazuh does not know which checks I find convenient.
+- **Do the risky change last and with an exit.** The PAM change came with an automatic restore, and I cancelled it only after sudo was proven.
+- **Leaving a check failing is a decision.** Writing down why is part of the result.
