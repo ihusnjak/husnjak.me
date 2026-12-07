@@ -3,6 +3,9 @@ import '@fontsource/b612/latin-400.css';
 import '@fontsource/b612/latin-700.css';
 import '@fontsource-variable/atkinson-hyperlegible-next/wght.css';
 import '../styles/global.css';
+import b612400 from '@fontsource/b612/files/b612-latin-400-normal.woff2?url';
+import b612700 from '@fontsource/b612/files/b612-latin-700-normal.woff2?url';
+import atkinson from '@fontsource-variable/atkinson-hyperlegible-next/files/atkinson-hyperlegible-next-latin-wght-normal.woff2?url';
 import { site } from '@/config/site';
 import { ogImage } from '@/lib/seo';
 
@@ -22,6 +25,11 @@ const ogImageUrl = new URL(ogImage.path, Astro.site);
 <title>{fullTitle}</title>
 <meta name="description" content={description} />
 <link rel="canonical" href={canonical} />
+{
+  [b612400, b612700, atkinson].map((href) => (
+    <link rel="preload" as="font" type="font/woff2" href={href} crossorigin />
+  ))
+}
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <meta name="color-scheme" content="light dark" />
 <meta name="theme-color" content="#eef0ee" media="(prefers-color-scheme: light)" />

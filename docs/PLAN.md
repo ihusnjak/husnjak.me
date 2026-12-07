@@ -534,3 +534,15 @@ Blog routes for the `posts` collection, contact form.
 **Notes**
 
 - There are 5 case studies, not 6, so `/projects/` shows 5 and Home drops one. Ties on `date` (homelab and ai-agent-vm, both 2026-11-30) keep the `sortProjects` order, so ai-agent-vm is the one that drops off Home, not the homelab.
+
+## Fix CLS from web fonts (`fix/cls`)
+
+- [x] **Measured:** Lighthouse on the built Home, desktop: Performance 78, CLS 0.567 (the whole sheet shifted when the web fonts swapped in). Mobile was already 0.0002.
+- [x] **Fix:** `<link rel="preload" as="font">` for the three above-the-fold font files (B612 400/700, Atkinson latin variable) in `BaseHead.astro`, using `?url` imports so the hashed paths stay correct.
+- [x] **After:** desktop Performance 100, CLS 0; mobile 100, CLS 0. The profile photo already had `aspect-ratio` and astro:assets width/height, so it was not a culprit.
+- [x] **Verified:** check, build, visual (all 4 widths), 0 problems.
+
+**Notes**
+
+- No metric-matched fallback or `font-display: optional` was needed; preload alone removed the shift. If it returns on a slow network, add `size-adjust` fallback faces next.
+- The photo box looked empty in the PageSpeed mobile filmstrip because of the image load delay, not a layout shift (no shift attributed to it).
