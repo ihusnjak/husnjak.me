@@ -40,6 +40,9 @@ export const drawingNotes: { lead: string; label: string; href: string }[] = [
   },
 ];
 
+// Most featured case studies on Home (newest first); /projects/ lists all of them.
+export const HOME_FEATURED_LIMIT = 4;
+
 // Order matters: a page's position here is its sheet number in the title block (the case studies
 // are numbered after these, see src/lib/sheets.ts).
 export const nav = [
