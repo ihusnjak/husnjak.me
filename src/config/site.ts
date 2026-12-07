@@ -35,8 +35,8 @@ export const firstIssue = { date: '2026-11-30', description: 'First issue' };
 export const drawingNotes: { lead: string; label: string; href: string }[] = [
   {
     lead: 'Latest:',
-    label: 'a kill switch for my AI coding agent',
-    href: '/projects/ai-agent-kill-switch/',
+    label: 'hardening a public Headscale server',
+    href: '/projects/headscale-hardening/',
   },
 ];
 

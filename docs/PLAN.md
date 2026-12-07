@@ -513,3 +513,14 @@ Blog routes for the `posts` collection, contact form.
 - The decoy file names and paths are deliberately not on the page or in the repo, so they could not be grepped for by name; only generic patterns (`.aws`, `id_rsa`, `id_ed25519`) were checked.
 - The kill switch scripts and the Wazuh rule live on the lab hosts, not in this repo; the page describes them without code.
 - The previous PR (#37) is merged; this is a new branch from `main`.
+
+## Headscale hardening case study (`feat/headscale-hardening-case-study`)
+
+- [x] **Case study:** `src/content/projects/headscale-hardening.mdx` (category Security, featured, order 5, date 2026-12-07). Shows on Home and Projects, gets its sheet number and a Revisions row automatically.
+- [x] **Before/after:** a Markdown table, no new component or chart.
+- [x] **Home note:** "Latest:" now links to this page.
+- [x] **Verified:** check, build, prettier, visual, contrast; leak grep on the diff and built pages.
+
+**Notes**
+
+- The Ansible repo is private and is not linked; no hosts, addresses, VLANs or snapshot names appear.
