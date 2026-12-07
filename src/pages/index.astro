@@ -4,17 +4,18 @@ import ProjectCard from '@/components/ProjectCard.astro';
 import Portrait from '@/components/Portrait.astro';
 import DrawingNotes from '@/components/DrawingNotes.astro';
 import { getCollection } from 'astro:content';
-import { site } from '@/config/site';
-import { sortProjects } from '@/lib/projects';
+import { site, HOME_FEATURED_LIMIT } from '@/config/site';
+import { newestProjects } from '@/lib/projects';
 import { jsonLdText, personJsonLd } from '@/lib/seo';
 
 // Longer than the site default: LinkedIn warns about home page descriptions under 100 characters.
 const description =
   'Ivan Husnjak, Infrastructure, DevOps & Security Engineer in Osijek, Croatia: Linux, Proxmox, high availability, CI/CD and network security. Case studies and CV.';
 
-// The featured projects, in the same order as the Projects page.
-const featured = sortProjects(
+// The newest featured projects; the rest are on the Projects page.
+const featured = newestProjects(
   await getCollection('projects', ({ data }) => data.featured && !data.draft),
+  HOME_FEATURED_LIMIT,
 );
 ---
 
@@ -65,6 +66,9 @@ const featured = sortProjects(
           </li>
         ))}
       </ul>
+      <p class="mt-s3">
+        <a href="/projects/">All projects →</a>
+      </p>
     </section>
   </div>
 </BaseLayout>

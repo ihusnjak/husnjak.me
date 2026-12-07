@@ -524,3 +524,13 @@ Blog routes for the `posts` collection, contact form.
 **Notes**
 
 - The Ansible repo is private and is not linked; no hosts, addresses, VLANs or snapshot names appear.
+
+## Home featured limit (`feat/home-featured-limit`)
+
+- [x] **Limit:** Home shows the newest `HOME_FEATURED_LIMIT` (4, in `src/config/site.ts`) featured case studies by `date`, in the existing 2-column grid, then an "All projects →" link to `/projects/`. New `newestProjects()` in `src/lib/projects.ts`, with a unit test.
+- [x] **Unchanged:** card design, sheet numbering (still `sortProjects`), Revisions row, Notes "Latest:" entry, `/projects/` (lists everything).
+- [x] **Verified:** check, build, prettier, visual, contrast; built Home has 4 cards plus the link.
+
+**Notes**
+
+- There are 5 case studies, not 6, so `/projects/` shows 5 and Home drops one. Ties on `date` (homelab and ai-agent-vm, both 2026-11-30) keep the `sortProjects` order, so ai-agent-vm is the one that drops off Home, not the homelab.
